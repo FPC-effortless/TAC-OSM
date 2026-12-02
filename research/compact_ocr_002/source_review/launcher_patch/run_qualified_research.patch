@@ -1,0 +1,46 @@
+--- a/scripts/run_qualified_research.py
++++ b/scripts/run_qualified_research.py
+@@ -60,7 +60,30 @@
+     "PATH", "PYTHONPATH", "VIRTUAL_ENV", "HOME", "LANG", "LC_ALL",
+     "TMPDIR", "TEMP", "TMP", "OMP_NUM_THREADS", "MKL_NUM_THREADS",
+     "OPENBLAS_NUM_THREADS", "ATEN_CPU_CAPABILITY", "CUDA_VISIBLE_DEVICES",
++    "CUBLAS_WORKSPACE_CONFIG",
+ ))
++
++
++def _actor_environment(environ, *, verified_public_key_hex: str) -> dict[str, str]:
++    """Preserve deterministic CUDA config and the already-verified public key.
++
++    The public key is verification material, not a signing credential. It comes
++    from the outer operator-controlled configuration AFTER signed preflight;
++    no actor manifest or inherited receipt variable can replace it. Signed
++    evidence is provided through explicit command paths, never a blanket
++    environment pass-through. Evaluator and provider secrets remain excluded.
++    """
++    if (type(verified_public_key_hex) is not str
++            or len(verified_public_key_hex) != 64
++            or any(char not in "0123456789abcdefABCDEF" for char in verified_public_key_hex)):
++        raise ValueError("verified 64-hex-character Ed25519 public key required")
++    clean_env = {key: value for key, value in environ.items()
++                 if key in _ACTOR_ENV_ALLOWLIST}
++    config = clean_env.get("CUBLAS_WORKSPACE_CONFIG")
++    if config not in (None, ":16:8", ":4096:8"):
++        raise ValueError("unsupported deterministic CUBLAS workspace configuration")
++    clean_env["TAC_OSM_REWARD_VERIFIER_PUBLIC_KEY_HEX"] = verified_public_key_hex
++    return clean_env
+ 
+ 
+ def guarded_execute(args) -> dict:
+@@ -81,9 +104,9 @@
+     executable = command[1:]
+     # Default-deny: inherited CI/host/cloud variables may contain signing,
+     # evaluator, source, repository or scoring credentials. No model receives
+-    # any of them through this launcher.
+-    clean_env = {key: value for key, value in os.environ.items()
+-                 if key in _ACTOR_ENV_ALLOWLIST}
++    # any secret credentials through this launcher. The verified public key
++    # enables a nested worker to recheck the same signed prefit evidence.
++    clean_env = _actor_environment(os.environ, verified_public_key_hex=public)
+     finished = subprocess.run(executable, check=False, shell=False, env=clean_env,
+                               cwd=ROOT)
+     if finished.returncode:

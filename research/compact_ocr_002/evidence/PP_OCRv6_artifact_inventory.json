@@ -1,0 +1,423 @@
+{
+  "observed_date": "2026-12-02",
+  "purpose": "read-only competitor artifact inventory; no fitting, model inference, or quality/latency benchmark performed",
+  "models": [
+    {
+      "name": "PP-OCRv6_tiny_rec",
+      "scope": "cropped-text recognizer only; detector and orientation modules excluded",
+      "publisher_reported_recognition_millions": 1.1,
+      "tensor_inventory": {
+        "model": "tiny",
+        "state_elements": 1113470,
+        "non_buffer_elements": 1106702,
+        "buffer_elements": 6768,
+        "groups": {
+          "backbone": {
+            "state_elements": 513524,
+            "non_buffer_elements": 507396
+          },
+          "ctc_classifier": {
+            "state_elements": 559386,
+            "non_buffer_elements": 559386
+          },
+          "recognition_head_other": {
+            "state_elements": 40560,
+            "non_buffer_elements": 39920
+          }
+        },
+        "class_count": 6906,
+        "paddle_static_state_elements": 1104494,
+        "paddle_static_tensor_count": 90
+      },
+      "artifacts": {
+        "paddle_static": {
+          "repo_id": "PaddlePaddle/PP-OCRv6_tiny_rec",
+          "revision": "0736086f72f666350ebcdc0c3a504eeac89cdfad",
+          "license_metadata": "apache-2.0",
+          "file": "inference.pdiparams",
+          "weight_file_bytes": 4420410,
+          "sha256_reported_by_hub": "bb2f8f54d1e25f28c71b6fa4fe23f5940e159cae27fbee96155c99f822156e57",
+          "pinned_url": "https://huggingface.co/PaddlePaddle/PP-OCRv6_tiny_rec/resolve/0736086f72f666350ebcdc0c3a504eeac89cdfad/inference.pdiparams",
+          "metadata_url": "https://huggingface.co/api/models/PaddlePaddle/PP-OCRv6_tiny_rec?blobs=true",
+          "full_weight_sha_locally_verified": false,
+          "local_validation": "Paddle inference.json parameter declarations parsed; no tensor values loaded",
+          "all_repository_files": [
+            {
+              "file": ".gitattributes",
+              "bytes": 1575
+            },
+            {
+              "file": "README.md",
+              "bytes": 23488
+            },
+            {
+              "file": "inference.json",
+              "bytes": 108959
+            },
+            {
+              "file": "inference.pdiparams",
+              "bytes": 4420410
+            },
+            {
+              "file": "inference.yml",
+              "bytes": 55571
+            }
+          ]
+        },
+        "safetensors": {
+          "repo_id": "PaddlePaddle/PP-OCRv6_tiny_rec_safetensors",
+          "revision": "6f2d2d51b4b4226d7a2329a02f416f4994106f3a",
+          "license_metadata": "apache-2.0",
+          "file": "model.safetensors",
+          "weight_file_bytes": 4474264,
+          "sha256_reported_by_hub": "cc3892aba0fbd89afbf6a76d8b7817bb58802668be7a1384ca761ce65612f3f7",
+          "pinned_url": "https://huggingface.co/PaddlePaddle/PP-OCRv6_tiny_rec_safetensors/resolve/6f2d2d51b4b4226d7a2329a02f416f4994106f3a/model.safetensors",
+          "metadata_url": "https://huggingface.co/api/models/PaddlePaddle/PP-OCRv6_tiny_rec_safetensors?blobs=true",
+          "full_weight_sha_locally_verified": true,
+          "local_validation": "Complete file byte count and SHA-256 verified; safetensors header and classifier tensor values read for static spectral analysis; no model forward",
+          "all_repository_files": [
+            {
+              "file": ".gitattributes",
+              "bytes": 1519
+            },
+            {
+              "file": "README.md",
+              "bytes": 23800
+            },
+            {
+              "file": "config.json",
+              "bytes": 788
+            },
+            {
+              "file": "inference.yml",
+              "bytes": 55571
+            },
+            {
+              "file": "model.safetensors",
+              "bytes": 4474264
+            },
+            {
+              "file": "preprocessor_config.json",
+              "bytes": 75758
+            }
+          ],
+          "local_weight_path": "/workspace/scratch/a8afdf33fe2e/ocr_competitive_targets_v2/tiny_model.safetensors"
+        },
+        "onnx": {
+          "repo_id": "PaddlePaddle/PP-OCRv6_tiny_rec_onnx",
+          "revision": "2612ab37152ae0a677521bae4e1e3d4fb4cf7c30",
+          "license_metadata": "apache-2.0",
+          "file": "inference.onnx",
+          "weight_file_bytes": 4462639,
+          "sha256_reported_by_hub": "9ef676d6ed3c88256a2d92c640c44f25b0c40947e111b14b8be8f594091563e6",
+          "pinned_url": "https://huggingface.co/PaddlePaddle/PP-OCRv6_tiny_rec_onnx/resolve/2612ab37152ae0a677521bae4e1e3d4fb4cf7c30/inference.onnx",
+          "metadata_url": "https://huggingface.co/api/models/PaddlePaddle/PP-OCRv6_tiny_rec_onnx?blobs=true",
+          "full_weight_sha_locally_verified": false,
+          "local_validation": "Hub file metadata only",
+          "all_repository_files": [
+            {
+              "file": ".gitattributes",
+              "bytes": 1519
+            },
+            {
+              "file": "README.md",
+              "bytes": 16600
+            },
+            {
+              "file": "inference.json",
+              "bytes": 108959
+            },
+            {
+              "file": "inference.onnx",
+              "bytes": 4462639
+            },
+            {
+              "file": "inference.yml",
+              "bytes": 55571
+            }
+          ]
+        }
+      },
+      "pretrained_training_checkpoint_url": "https://paddle-model-ecology.bj.bcebos.com/paddlex/official_pretrained_model/PP-OCRv6_tiny_rec_pretrained.pdparams",
+      "training_checkpoint_loaded": false,
+      "original_training_parameter_count": null,
+      "original_training_corpus_exposure": "not established from public configuration, model card, and documentation inspected",
+      "alphabet_summary": {
+        "model": "tiny",
+        "classes": 6906,
+        "first": [
+          "blank",
+          "!",
+          "\"",
+          "#",
+          "$",
+          "%",
+          "&",
+          "'"
+        ],
+        "last": [
+          "ｗ",
+          "ｘ",
+          "ｙ",
+          "ｚ",
+          "｜",
+          "～",
+          "￥",
+          " "
+        ],
+        "space_indices": [
+          6905
+        ],
+        "non_single_character_tokens": [
+          [
+            0,
+            "blank"
+          ]
+        ],
+        "duplicate_tokens": [],
+        "missing_printable_ascii": [],
+        "character_list_json_sha256": "5f7ae51107ffe113e3dcbf45d776f01b966b37412850eadcc9361cfd38837117",
+        "preprocessor": {
+          "size": {
+            "height": 48,
+            "width": 320
+          },
+          "pad_size": {
+            "height": 48,
+            "width": 320
+          },
+          "do_resize": true,
+          "do_rescale": true,
+          "do_convert_rgb": true,
+          "do_normalize": true,
+          "do_pad": true,
+          "max_image_width": 3200
+        }
+      }
+    },
+    {
+      "name": "PP-OCRv6_small_rec",
+      "scope": "cropped-text recognizer only; detector and orientation modules excluded",
+      "publisher_reported_recognition_millions": 5.2,
+      "tensor_inventory": {
+        "model": "small",
+        "state_elements": 5292614,
+        "non_buffer_elements": 5275238,
+        "buffer_elements": 17376,
+        "groups": {
+          "backbone": {
+            "state_elements": 2700984,
+            "non_buffer_elements": 2684328
+          },
+          "ctc_classifier": {
+            "state_elements": 2263910,
+            "non_buffer_elements": 2263910
+          },
+          "recognition_head_other": {
+            "state_elements": 327720,
+            "non_buffer_elements": 327000
+          }
+        },
+        "class_count": 18710,
+        "paddle_static_state_elements": 5267630,
+        "paddle_static_tensor_count": 151
+      },
+      "artifacts": {
+        "paddle_static": {
+          "repo_id": "PaddlePaddle/PP-OCRv6_small_rec",
+          "revision": "bd619643acac4b9650c040234da8d944476ee3f1",
+          "license_metadata": "apache-2.0",
+          "file": "inference.pdiparams",
+          "weight_file_bytes": 21074618,
+          "sha256_reported_by_hub": "406e1e689c9a7fbb04178007a3fe10cf852afe7bf8bb3bc6dbb9d532b13bd907",
+          "pinned_url": "https://huggingface.co/PaddlePaddle/PP-OCRv6_small_rec/resolve/bd619643acac4b9650c040234da8d944476ee3f1/inference.pdiparams",
+          "metadata_url": "https://huggingface.co/api/models/PaddlePaddle/PP-OCRv6_small_rec?blobs=true",
+          "full_weight_sha_locally_verified": false,
+          "local_validation": "Paddle inference.json parameter declarations parsed; no tensor values loaded",
+          "all_repository_files": [
+            {
+              "file": ".gitattributes",
+              "bytes": 1575
+            },
+            {
+              "file": "README.md",
+              "bytes": 23473
+            },
+            {
+              "file": "inference.json",
+              "bytes": 208004
+            },
+            {
+              "file": "inference.pdiparams",
+              "bytes": 21074618
+            },
+            {
+              "file": "inference.yml",
+              "bytes": 150579
+            }
+          ]
+        },
+        "safetensors": {
+          "repo_id": "PaddlePaddle/PP-OCRv6_small_rec_safetensors",
+          "revision": "fe049fb103f57443fe8840c54ed06b702f3c1de5",
+          "license_metadata": "apache-2.0",
+          "file": "model.safetensors",
+          "weight_file_bytes": 21204736,
+          "sha256_reported_by_hub": "f65a332afe5aa663f0b9d5706f4ae8457b5b4058a842d5c1eb22df505c27d642",
+          "pinned_url": "https://huggingface.co/PaddlePaddle/PP-OCRv6_small_rec_safetensors/resolve/fe049fb103f57443fe8840c54ed06b702f3c1de5/model.safetensors",
+          "metadata_url": "https://huggingface.co/api/models/PaddlePaddle/PP-OCRv6_small_rec_safetensors?blobs=true",
+          "full_weight_sha_locally_verified": true,
+          "local_validation": "Complete file byte count and SHA-256 verified; safetensors header and classifier tensor values read for static spectral analysis; no model forward",
+          "all_repository_files": [
+            {
+              "file": ".gitattributes",
+              "bytes": 1519
+            },
+            {
+              "file": "README.md",
+              "bytes": 23785
+            },
+            {
+              "file": "config.json",
+              "bytes": 1083
+            },
+            {
+              "file": "inference.yml",
+              "bytes": 150579
+            },
+            {
+              "file": "model.safetensors",
+              "bytes": 21204736
+            },
+            {
+              "file": "preprocessor_config.json",
+              "bytes": 206177
+            }
+          ],
+          "local_weight_path": "/workspace/scratch/a8afdf33fe2e/ocr_competitive_targets_v2/small_model.safetensors"
+        },
+        "onnx": {
+          "repo_id": "PaddlePaddle/PP-OCRv6_small_rec_onnx",
+          "revision": "b8f84f0b80c529de40b4fbb3544b84fa7233a513",
+          "license_metadata": "apache-2.0",
+          "file": "inference.onnx",
+          "weight_file_bytes": 21159378,
+          "sha256_reported_by_hub": "5435fd747c9e0efe15a96d0b378d5bd157e9492ed8fd80edf08f30d02fa24634",
+          "pinned_url": "https://huggingface.co/PaddlePaddle/PP-OCRv6_small_rec_onnx/resolve/b8f84f0b80c529de40b4fbb3544b84fa7233a513/inference.onnx",
+          "metadata_url": "https://huggingface.co/api/models/PaddlePaddle/PP-OCRv6_small_rec_onnx?blobs=true",
+          "full_weight_sha_locally_verified": false,
+          "local_validation": "Hub file metadata only",
+          "all_repository_files": [
+            {
+              "file": ".gitattributes",
+              "bytes": 1519
+            },
+            {
+              "file": "README.md",
+              "bytes": 16585
+            },
+            {
+              "file": "inference.json",
+              "bytes": 208004
+            },
+            {
+              "file": "inference.onnx",
+              "bytes": 21159378
+            },
+            {
+              "file": "inference.yml",
+              "bytes": 150579
+            }
+          ]
+        }
+      },
+      "pretrained_training_checkpoint_url": "https://paddle-model-ecology.bj.bcebos.com/paddlex/official_pretrained_model/PP-OCRv6_small_rec_pretrained.pdparams",
+      "training_checkpoint_loaded": false,
+      "original_training_parameter_count": null,
+      "original_training_corpus_exposure": "not established from public configuration, model card, and documentation inspected",
+      "alphabet_summary": {
+        "model": "small",
+        "classes": 18710,
+        "first": [
+          "blank",
+          "!",
+          "\"",
+          "#",
+          "$",
+          "%",
+          "&",
+          "'"
+        ],
+        "last": [
+          "🚿",
+          "🛀",
+          "🛁",
+          "🛂",
+          "🛃",
+          "🛄",
+          "🛅",
+          " "
+        ],
+        "space_indices": [
+          18709
+        ],
+        "non_single_character_tokens": [
+          [
+            0,
+            "blank"
+          ]
+        ],
+        "duplicate_tokens": [],
+        "missing_printable_ascii": [],
+        "character_list_json_sha256": "9c89db8aa95ad30c83ee305d53d366c6bba3f85ff2eab0375ef345fd50b0674a",
+        "preprocessor": {
+          "size": {
+            "height": 48,
+            "width": 320
+          },
+          "pad_size": {
+            "height": 48,
+            "width": 320
+          },
+          "do_resize": true,
+          "do_rescale": true,
+          "do_convert_rgb": true,
+          "do_normalize": true,
+          "do_pad": true,
+          "max_image_width": 3200
+        }
+      }
+    }
+  ],
+  "source_pins": {
+    "PaddleOCR": "dab3fe35379033fdcb2d0e9572fac0b36c9a9ebf",
+    "transformers": "2036246671d5b6ef627385f31a2d7f6477eb5d50",
+    "doctr": "5fc160542af7a3c0cf0d04ff063dca83a77aea2f"
+  },
+  "counting_notes": [
+    "Safetensors Hub total counts BN running statistics as tensor elements. They are reported separately from non-buffer learned-weight elements.",
+    "Static Paddle export includes structural reparameterization/fusion; do not equate its stored state with train-time parameter count.",
+    "No NRTR auxiliary head or distillation teacher is present in the deployment inventories. Public training config includes both CTC and NRTR heads.",
+    "A model weight file byte count excludes tokenizer/dictionary, preprocessor, runtime, activation memory, detection, and auxiliary pipeline modules.",
+    "Repository metadata license is Apache-2.0. This is not an audit of all original training data rights.",
+    "Safetensors complete files are locally byte-count and SHA-256 verified. ONNX and Paddle binary hashes remain metadata only."
+  ],
+  "transformers_compatibility": {
+    "5.8.0": "Official PyPI wheel downloaded and SHA-verified: relevant model modules absent.",
+    "5.25.0": "Official PyPI wheel downloaded and SHA-verified. Native tiny/small recognition and LCNetV4 classes imported successfully in Python3.12/Torch2.9.1+cpu; pinned backbone weights loaded. Exact native frontend feature parity on constructed random pixels. No real OCR sample scoring or optimizer updates."
+  },
+  "follow_on_engineering": {
+    "module": "pretrained_paddle_frontend.py",
+    "evidence": "frontend_engineering_evidence.json",
+    "tests_passed": 7,
+    "input": "normalized BGR48 with explicit true widths",
+    "horizontal_pool_policies": [
+      1,
+      2
+    ],
+    "default_horizontal_pool": 2,
+    "full_ocr_sample_inference": false,
+    "optimizer_updates": 0,
+    "quality_benchmark_performed": false
+  }
+}

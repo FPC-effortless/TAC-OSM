@@ -1,0 +1,33 @@
+{
+  "repository": "FPC-effortless/TAC-OSM",
+  "commit": "d2700f9b3864dab0d71a59a96643bbb72635f144",
+  "files": [
+    {
+      "path": "upstream/langcache104/kernels.py",
+      "sha256": "1c2782bbaaac7aa54722f420bbbad8c5215f260ed591a6cef154c0540f41b8d1",
+      "source_url": "https://github.com/FPC-effortless/TAC-OSM/blob/d2700f9b3864dab0d71a59a96643bbb72635f144/research/langcache104/kernels.py"
+    },
+    {
+      "path": "upstream/langcache104/model.py",
+      "sha256": "84507fd17ace7eb2e880d5f15ee7a3a80c41543041eee103ca926966bcd1e882",
+      "source_url": "https://github.com/FPC-effortless/TAC-OSM/blob/d2700f9b3864dab0d71a59a96643bbb72635f144/research/langcache104/model.py"
+    }
+  ],
+  "retained_operators": [
+    "Block104",
+    "RMSNorm104",
+    "associative_read",
+    "rotary_scan"
+  ],
+  "changed_components": [
+    "visual feature input instead of byte embedding",
+    "output hidden features rather than byte logits",
+    "optional shared-weight bidirectional full-crop passes",
+    "counted learned bias-free concatenation fusion initialized as mean"
+  ],
+  "new_fits": 0,
+  "scientific_evaluations": 0,
+  "adapter_variant": "visual-tac104-hybrid.v1",
+  "operator_source_modified": false,
+  "mathematical_status": "SOURCE_AND_INDEPENDENT_FUNCTIONAL_REFERENCE_CHECKS_PASS_WHOLE_RECOGNIZER_LEAN_GATE_OPEN"
+}

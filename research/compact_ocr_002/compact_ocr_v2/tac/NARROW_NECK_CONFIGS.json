@@ -1,0 +1,304 @@
+{
+  "status": "PASS_INSTANTIATED_COMPLETE_NECK_COUNTS_AND_SYNTHETIC_BACKWARD",
+  "proposals": [
+    {
+      "name": "tiny_tac104_visual_neck",
+      "scope": "replacement_neck_only_stem_and_original_classifier_excluded",
+      "input_projection": {
+        "in_features": 160,
+        "out_features": 48,
+        "bias": false,
+        "parameters": 7680
+      },
+      "mixer_config": {
+        "d_model": 48,
+        "n_layers": 1,
+        "n_heads": 2,
+        "key_dim": 4,
+        "value_dim": 6,
+        "write_rank": 1,
+        "ffn_dim": 96,
+        "window": 16,
+        "chunk_size": 16,
+        "rotary": true,
+        "local_rope": true,
+        "direction": "bidirectional",
+        "fusion": "concat"
+      },
+      "mixer_counts": {
+        "trainable": 27628,
+        "deployed": 27628,
+        "fixed_buffer_bytes": 8,
+        "shared_stack_passes": 2,
+        "parameter_breakdown": {
+          "associative_banks": 3080,
+          "rotary_field": 980,
+          "local_attention": 1344,
+          "comparison_projection": 3648,
+          "feed_forward": 13824,
+          "normalization": 144,
+          "fusion": 4608
+        }
+      },
+      "output_projection": {
+        "in_features": 48,
+        "out_features": 80,
+        "bias": false,
+        "parameters": 3840
+      },
+      "neck_trainable_parameters": 39148,
+      "neck_deployed_parameters": 39148,
+      "neck_budget_parameters": 39920,
+      "under_budget_parameters": 772,
+      "under_budget_fraction": 0.01933867735470942,
+      "ffn_width_ratio": 2.0,
+      "shared_stack_passes": 2,
+      "forward_state_maximum_bytes_fp32_batch1": 1696,
+      "bidirectional_reusable_state": null,
+      "synthetic_shape_and_backward": "PASS_NO_OPTIMIZER",
+      "independent_literal_reference": "PASS_VALUES_CARRY_AND_ALL_INPUT_PARAMETER_GRADIENTS",
+      "reference_maximum_absolute_errors_fp64": {
+        "values": 6.661338147750939e-16,
+        "input_gradient": 5.551115123125783e-16,
+        "all_parameter_gradients": 1.0658141036401503e-14,
+        "causal_carried_values": 8.881784197001252e-16,
+        "causal_carried_states": 8.326672684688674e-17
+      }
+    },
+    {
+      "name": "small_tac104_visual_neck",
+      "scope": "replacement_neck_only_stem_and_original_classifier_excluded",
+      "input_projection": {
+        "in_features": 384,
+        "out_features": 64,
+        "bias": false,
+        "parameters": 24576
+      },
+      "mixer_config": {
+        "d_model": 64,
+        "n_layers": 3,
+        "n_heads": 4,
+        "key_dim": 16,
+        "value_dim": 16,
+        "write_rank": 1,
+        "ffn_dim": 128,
+        "window": 16,
+        "chunk_size": 16,
+        "rotary": true,
+        "local_rope": true,
+        "direction": "bidirectional",
+        "fusion": "concat"
+      },
+      "mixer_counts": {
+        "trainable": 290844,
+        "deployed": 290844,
+        "fixed_buffer_bytes": 96,
+        "shared_stack_passes": 2,
+        "parameter_breakdown": {
+          "associative_banks": 76848,
+          "rotary_field": 19500,
+          "local_attention": 36864,
+          "comparison_projection": 75264,
+          "feed_forward": 73728,
+          "normalization": 448,
+          "fusion": 8192
+        }
+      },
+      "output_projection": {
+        "in_features": 64,
+        "out_features": 120,
+        "bias": false,
+        "parameters": 7680
+      },
+      "neck_trainable_parameters": 323100,
+      "neck_deployed_parameters": 323100,
+      "neck_budget_parameters": 327000,
+      "under_budget_parameters": 3900,
+      "under_budget_fraction": 0.011926605504587157,
+      "ffn_width_ratio": 2.0,
+      "shared_stack_passes": 2,
+      "forward_state_maximum_bytes_fp32_batch1": 49920,
+      "bidirectional_reusable_state": null,
+      "synthetic_shape_and_backward": "PASS_NO_OPTIMIZER",
+      "independent_literal_reference": "PASS_VALUES_CARRY_AND_ALL_INPUT_PARAMETER_GRADIENTS",
+      "reference_maximum_absolute_errors_fp64": {
+        "values": 1.1102230246251565e-15,
+        "input_gradient": 5.551115123125783e-16,
+        "all_parameter_gradients": 1.0658141036401503e-14,
+        "causal_carried_values": 1.1102230246251565e-15,
+        "causal_carried_states": 8.881784197001252e-16
+      }
+    }
+  ],
+  "optional_near_budget_count_options": [
+    {
+      "name": "tiny_tac104_visual_neck_near_budget_count_option",
+      "primary": false,
+      "mixer_config": {
+        "d_model": 48,
+        "n_layers": 1,
+        "n_heads": 2,
+        "key_dim": 4,
+        "value_dim": 6,
+        "write_rank": 1,
+        "ffn_dim": 101,
+        "window": 16,
+        "chunk_size": 16,
+        "rotary": true,
+        "local_rope": true,
+        "direction": "bidirectional",
+        "fusion": "concat"
+      },
+      "neck_deployed_parameters": 39868,
+      "scope": "count_only_option_not_selected_primary_no_quality_or_speed_claim"
+    },
+    {
+      "name": "small_tac104_visual_neck_near_budget_count_option",
+      "primary": false,
+      "mixer_config": {
+        "d_model": 64,
+        "n_layers": 3,
+        "n_heads": 4,
+        "key_dim": 16,
+        "value_dim": 16,
+        "write_rank": 1,
+        "ffn_dim": 134,
+        "window": 16,
+        "chunk_size": 16,
+        "rotary": true,
+        "local_rope": true,
+        "direction": "bidirectional",
+        "fusion": "concat"
+      },
+      "neck_deployed_parameters": 326556,
+      "scope": "count_only_option_not_selected_primary_no_quality_or_speed_claim"
+    }
+  ],
+  "ordinary_2D_ffn_default_grid": [
+    {
+      "config": {
+        "d_model": 48,
+        "n_layers": 1,
+        "n_heads": 4,
+        "key_dim": 6,
+        "value_dim": 6,
+        "write_rank": 1,
+        "ffn_dim": 96,
+        "window": 16,
+        "chunk_size": 16,
+        "rotary": true,
+        "local_rope": true,
+        "direction": "bidirectional",
+        "fusion": "concat"
+      },
+      "mixer_parameters": 38984,
+      "with_tiny_160_to_width_to_80_bridges": 50504,
+      "with_small_384_to_width_to_120_bridges": 63176
+    },
+    {
+      "config": {
+        "d_model": 48,
+        "n_layers": 2,
+        "n_heads": 4,
+        "key_dim": 6,
+        "value_dim": 6,
+        "write_rank": 1,
+        "ffn_dim": 96,
+        "window": 16,
+        "chunk_size": 16,
+        "rotary": true,
+        "local_rope": true,
+        "direction": "bidirectional",
+        "fusion": "concat"
+      },
+      "mixer_parameters": 73312,
+      "with_tiny_160_to_width_to_80_bridges": 84832,
+      "with_small_384_to_width_to_120_bridges": 97504
+    },
+    {
+      "config": {
+        "d_model": 48,
+        "n_layers": 3,
+        "n_heads": 4,
+        "key_dim": 6,
+        "value_dim": 6,
+        "write_rank": 1,
+        "ffn_dim": 96,
+        "window": 16,
+        "chunk_size": 16,
+        "rotary": true,
+        "local_rope": true,
+        "direction": "bidirectional",
+        "fusion": "concat"
+      },
+      "mixer_parameters": 107640,
+      "with_tiny_160_to_width_to_80_bridges": 119160,
+      "with_small_384_to_width_to_120_bridges": 131832
+    },
+    {
+      "config": {
+        "d_model": 64,
+        "n_layers": 1,
+        "n_heads": 4,
+        "key_dim": 8,
+        "value_dim": 8,
+        "write_rank": 1,
+        "ffn_dim": 128,
+        "window": 16,
+        "chunk_size": 16,
+        "rotary": true,
+        "local_rope": true,
+        "direction": "bidirectional",
+        "fusion": "concat"
+      },
+      "mixer_parameters": 68612,
+      "with_tiny_160_to_width_to_80_bridges": 83972,
+      "with_small_384_to_width_to_120_bridges": 100868
+    },
+    {
+      "config": {
+        "d_model": 64,
+        "n_layers": 2,
+        "n_heads": 4,
+        "key_dim": 8,
+        "value_dim": 8,
+        "write_rank": 1,
+        "ffn_dim": 128,
+        "window": 16,
+        "chunk_size": 16,
+        "rotary": true,
+        "local_rope": true,
+        "direction": "bidirectional",
+        "fusion": "concat"
+      },
+      "mixer_parameters": 128968,
+      "with_tiny_160_to_width_to_80_bridges": 144328,
+      "with_small_384_to_width_to_120_bridges": 161224
+    },
+    {
+      "config": {
+        "d_model": 64,
+        "n_layers": 3,
+        "n_heads": 4,
+        "key_dim": 8,
+        "value_dim": 8,
+        "write_rank": 1,
+        "ffn_dim": 128,
+        "window": 16,
+        "chunk_size": 16,
+        "rotary": true,
+        "local_rope": true,
+        "direction": "bidirectional",
+        "fusion": "concat"
+      },
+      "mixer_parameters": 189324,
+      "with_tiny_160_to_width_to_80_bridges": 204684,
+      "with_small_384_to_width_to_120_bridges": 221580
+    }
+  ],
+  "optimizer_steps": 0,
+  "training_fits": 0,
+  "ocr_evaluations": 0,
+  "whole_recognizer_counts": "PARENT_MUST_ADD_STEM_ORIGINAL_CLASSIFIER_AND_ANY_BYPASS_PARAMETERS",
+  "note": "Every reported neck includes both bias-free bridge projections and learned 2D-to-D fusion; no head biases or auxiliary heads added."
+}
