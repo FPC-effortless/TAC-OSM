@@ -1,0 +1,167 @@
+{
+  "status": "ENGINEERING_ONLY",
+  "scientific_fits": 0,
+  "optimizer_steps": 0,
+  "ocr_labels_accessed": false,
+  "dtype": "float32",
+  "device": "cpu",
+  "python": "3.12.16",
+  "torch": "2.9.1+cpu",
+  "source_sha256": "eaf5ae7973957bc68330fe754a8aa6cdb1199189413fee6995aa749f809e75c8",
+  "adapter_sha256": "ee4df376ca0787218f8a3f096f7fbe5ac4c03bfec6bd00ca33dc265525052c6f",
+  "checker_sha256": "0e1a7f5f4e6c4aba36ce7dad91a9787e1c191ca3bb5c790c7bff2557e744970f",
+  "source_unchanged": true,
+  "state_compaction": "recursive clone without detach at visual adapter boundary",
+  "state_measurement_context": "eval+inference_mode; excludes allocator and autograd saved tensors",
+  "arms": [
+    {
+      "kind": "HH",
+      "name": "historical_hh_visual_derivative",
+      "native_parameters": 1077504,
+      "visual_mixer_parameters": 1044592,
+      "formula_parameters": 1044592,
+      "default_ff": [
+        1581,
+        1581
+      ],
+      "byte_embedding_hidden_parity_max_abs": 0.0,
+      "byte_embedding_layer_state_parity_max_abs": 0.0,
+      "byte_embedding_cache_parity_max_abs": 0.0,
+      "byte_embedding_side_state_parity_max_abs": 0.0,
+      "streaming_probe_side_projection": "absent",
+      "irregular_chunks_output_max_abs": 1.1920928955078125e-06,
+      "irregular_chunks_state_max_abs": 2.384185791015625e-07,
+      "one_token_steps_output_max_abs": 1.8477439880371094e-06,
+      "one_token_steps_state_max_abs": 3.427267074584961e-07,
+      "future_change_prefix_max_abs": 0.0,
+      "state_bytes_per_example_length17": 5120,
+      "state_bytes_per_example_length137": 5120,
+      "state_storage_bytes_per_example_length17": 5120,
+      "state_storage_bytes_per_example_length137": 5120,
+      "train_eval_output_max_abs": 0.0,
+      "train_eval_state_max_abs": 0.0,
+      "backward_finite": true,
+      "parameter_tensors_with_grad": 69,
+      "parameter_tensors_registered": 69,
+      "confirmed_structurally_unused_address_parameters": 4128,
+      "full_chunk_input_gradient_max_abs": 1.5279510989785194e-10,
+      "full_chunk_parameter_gradient_max_abs": 1.280568540096283e-09,
+      "full_chunk_parameter_gradient_relative_l2": 3.799892422362986e-07
+    },
+    {
+      "kind": "U",
+      "name": "historical_u_visual_derivative",
+      "native_parameters": 1076268,
+      "visual_mixer_parameters": 1043356,
+      "formula_parameters": 1043356,
+      "default_ff": [
+        1560,
+        1560
+      ],
+      "byte_embedding_hidden_parity_max_abs": 0.0,
+      "byte_embedding_layer_state_parity_max_abs": 0.0,
+      "byte_embedding_cache_parity_max_abs": 0.0,
+      "byte_embedding_side_state_parity_max_abs": 0.0,
+      "streaming_probe_side_projection": "synthetic_nonzero_std0.01",
+      "irregular_chunks_output_max_abs": 1.1324882507324219e-06,
+      "irregular_chunks_state_max_abs": 2.384185791015625e-07,
+      "one_token_steps_output_max_abs": 1.9371509552001953e-06,
+      "one_token_steps_state_max_abs": 3.8743019104003906e-07,
+      "future_change_prefix_max_abs": 0.0,
+      "state_bytes_per_example_length17": 5248,
+      "state_bytes_per_example_length137": 5248,
+      "state_storage_bytes_per_example_length17": 5248,
+      "state_storage_bytes_per_example_length137": 5248,
+      "train_eval_output_max_abs": 0.0,
+      "train_eval_state_max_abs": 0.0,
+      "backward_finite": true,
+      "parameter_tensors_with_grad": 87,
+      "parameter_tensors_registered": 87,
+      "confirmed_structurally_unused_address_parameters": 4128,
+      "full_chunk_input_gradient_max_abs": 1.7462298274040222e-10,
+      "full_chunk_parameter_gradient_max_abs": 1.0477378964424133e-09,
+      "full_chunk_parameter_gradient_relative_l2": 3.775379916724542e-07
+    }
+  ],
+  "open_properties": [
+    "No OCR training, validation, or quality evaluation has run.",
+    "No GPU, mixed precision, quantization, export or compiler validation has run.",
+    "No full-image frontend streaming or feature/image chunk boundary equivalence is established.",
+    "Synthetic backward checks do not establish optimization stability or trainability over many updates.",
+    "Hard routing uses straight-through surrogate gradients; finite/backward parity does not prove smooth-model finite-difference correctness.",
+    "No compiled Lean4 refinement bridge or formal proof of the visual adaptation is supplied.",
+    "State storage measurements exclude allocator memory, temporary activations and saved autograd tensors.",
+    "Count matching does not establish matched FLOPs, latency, memory peak or tuning budget.",
+    "Initial zero Side projections delay gradients to Side internals; nonzero-projection checks below are synthetic probes.",
+    "Original source includes4128 permanently unused address/readaddr parameters; they remain allocated and counted."
+  ],
+  "ctc_wrapper": {
+    "log_probs_shape": [
+      11,
+      2,
+      257
+    ],
+    "probability_normalization_max_abs": 2.384185791015625e-07,
+    "padded_batch_returns_no_carry": true,
+    "padded_stateful_chunks_rejected": true,
+    "no_ctc_labels_used": true
+  },
+  "budget_helper_examples": [
+    {
+      "ff": [
+        1624,
+        1624
+      ],
+      "target_total": 1500000,
+      "frontend_parameters": 400000,
+      "head_parameters": 33153,
+      "mixer_parameters": 1066694,
+      "total_parameters": 1499847,
+      "relative_difference": -0.000102,
+      "kind": "HH",
+      "frontend_count_hypothetical": true
+    },
+    {
+      "ff": [
+        1606,
+        1606
+      ],
+      "target_total": 1500000,
+      "frontend_parameters": 400000,
+      "head_parameters": 33153,
+      "mixer_parameters": 1067000,
+      "total_parameters": 1500153,
+      "relative_difference": 0.000102,
+      "kind": "U",
+      "frontend_count_hypothetical": true
+    },
+    {
+      "ff": [
+        14270,
+        14270
+      ],
+      "target_total": 8000000,
+      "frontend_parameters": 400000,
+      "head_parameters": 33153,
+      "mixer_parameters": 7566738,
+      "total_parameters": 7999891,
+      "relative_difference": -1.3625e-05,
+      "kind": "HH",
+      "frontend_count_hypothetical": true
+    },
+    {
+      "ff": [
+        14252,
+        14252
+      ],
+      "target_total": 8000000,
+      "frontend_parameters": 400000,
+      "head_parameters": 33153,
+      "mixer_parameters": 7567044,
+      "total_parameters": 8000197,
+      "relative_difference": 2.4625e-05,
+      "kind": "U",
+      "frontend_count_hypothetical": true
+    }
+  ]
+}

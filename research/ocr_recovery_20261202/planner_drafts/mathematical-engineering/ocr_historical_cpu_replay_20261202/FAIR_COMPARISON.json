@@ -1,0 +1,36 @@
+{
+  "schema_version": "tac-osm.parity.v1",
+  "study_type": "noncomparative_diagnostic",
+  "no_new_model_fits": true,
+  "no_architecture_superiority_claim": true,
+  "real_world_source": {
+    "name": "CORD-v2 publisher validation receipt crops, restored original bytes",
+    "revision": "7f0115a4b758a71d6473b8d085751692da2fef98",
+    "license": "CC-BY-4.0",
+    "sha256": "7dd4c52f306c98756997b7dfc7a92aff1b30ade2ef60888b55438b658044c87d",
+    "validation_sha256": "8f69202910c61f17e2854fc695b91ac44b746febfe8b4fe628bf0615bdaaefe4",
+    "independent_source_qualification": "OPEN; restoration hashes do not authenticate the publisher independently"
+  },
+  "new_optimizer_updates": 0,
+  "test_access": false,
+  "scientific_qualification": false,
+  "study_id": "OCR-HISTORICAL-CPU-REPLAY-20261202",
+  "scientific_purpose": "Check unchanged exported frozen checkpoints against already recorded text and EOS on the first six original validation crops per checkpoint; no fresh capability or architecture claim.",
+  "protocol": "research/ocr_cpu_recovery_20261202/PROTOCOL.json",
+  "measurement_scope": "Engineering export/runtime correspondence only",
+  "frozen_neural_commit": "d2700f9b3864dab0d71a59a96643bbb72635f144",
+  "public_predict_helper_commit": "02f70765d6af3bad7c2600f95b3f81b99301e8ed",
+  "private_training_runtime_recovered": false,
+  "families": [
+    "tac",
+    "transformer",
+    "gru"
+  ],
+  "seeds": [
+    4101,
+    4102
+  ],
+  "crops_per_checkpoint": 6,
+  "maximum_generated_bytes": 64,
+  "gate_interpretation": "PASS_DIAGNOSTIC_ONLY is not scientific qualification or automatic execution authority"
+}

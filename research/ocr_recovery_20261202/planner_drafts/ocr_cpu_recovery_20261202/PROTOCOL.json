@@ -1,0 +1,98 @@
+{
+  "schema": "ocr-cpu-recovery.protocol.v1",
+  "status": "DRAFT_NOT_EXECUTED",
+  "source_recovery_audit": "../../RECOVERY_AUDIT.json",
+  "historical_data": {
+    "archive": "/workspace/scratch/a8afdf33fe2e/ocr_restore/TAC_OCR002_CORD_Starter_Data.zip",
+    "archive_sha256": "7dd4c52f306c98756997b7dfc7a92aff1b30ade2ef60888b55438b658044c87d",
+    "validation_manifest": "/workspace/scratch/a8afdf33fe2e/ocr_replay_recovery/data/validation_original.jsonl",
+    "validation_manifest_sha256": "8f69202910c61f17e2854fc695b91ac44b746febfe8b4fe628bf0615bdaaefe4",
+    "validation_regions": 1244,
+    "validation_receipts": 100,
+    "train_manifest": "/workspace/scratch/a8afdf33fe2e/ocr_replay_recovery/data/train_filtered_ocr004.jsonl",
+    "train_manifest_sha256": "fc9ec2b19ffadfe60159150bc276f55fe9cfef3f27f99cf2e6b8fa03f2967eae",
+    "train_manifest_for_provenance_only": true,
+    "protected_test_included": false,
+    "whole_page_pixels_included": false
+  },
+  "historical_predictions": {
+    "directory": "/workspace/scratch/a8afdf33fe2e/ocr_replay_recovery/evidence/TAC_OCR005_Training_Checkpoints/outputs",
+    "member_pattern": "{tac,transformer,gru}/seed-{4101,4102}/validation-15.jsonl",
+    "records_per_model": 1244,
+    "metrics_already_recalculated": true,
+    "earlier_validation_results_already_exposed": true
+  },
+  "replay": {
+    "kind": "replay",
+    "families": [
+      "tac",
+      "transformer",
+      "gru"
+    ],
+    "seeds": [
+      4101,
+      4102
+    ],
+    "regions": "first six rows in unchanged publisher validation order, matching prior export checks",
+    "crops_per_checkpoint": 6,
+    "maximum_generated_bytes": 64,
+    "precision": "FP32",
+    "device": "cpu",
+    "threads": 2,
+    "new_optimizer_updates": 0,
+    "new_weights": false,
+    "network": "disabled during replay",
+    "acceptance": "all 36 predicted text/EOS pairs exactly match already frozen records; missing files or mismatch fail the bounded replay",
+    "max_wall_seconds": 1200,
+    "scientific_claims": false,
+    "source_gap": "public predict helper recovered; exact OCR004/005 private source.bin remains absent"
+  },
+  "tesseract": {
+    "kind": "evaluation",
+    "status": "PREPARED_BLOCKED_NOT_EXECUTED",
+    "engine_version": "tesseract 5.5.0",
+    "configuration": {
+      "oem": 1,
+      "psm": 7,
+      "threads": 1,
+      "image_transform": "none; original PNG bytes"
+    },
+    "regions": 1244,
+    "input_boundary": "engine CLI receives a hash-only crop path and fixed configuration; no semantic sample IDs, gold text, annotations or target lengths enter OCR inputs",
+    "reference_status": "unmatched practical pretrained baseline",
+    "max_wall_seconds": 1200,
+    "policy": "Requires independent signed source/goal/scorer/ACL evidence and protected evaluator authorization per phone planner; no fixture result clears those gates",
+    "language": "eng",
+    "language_weights_sha256": "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2",
+    "output_adapter": "retain raw stdout bytes; scorer adapter removes exactly one terminal CLI LF and applies no other normalization",
+    "seed_semantics": "20261202 pins analysis resampling metadata, not stochastic Tesseract inference or training; deterministic engine is run once",
+    "prepared_runner_protocol": "/workspace/scratch/a8afdf33fe2e/ocr_cpu_baseline/PROTOCOL.json"
+  },
+  "metrics": {
+    "cer": "sum Unicode Levenshtein character edits / total original gold Unicode characters",
+    "wer": "sum Levenshtein edits of Python str.split() words / total original gold words",
+    "exact": "case-sensitive exact prediction string equality",
+    "normalization": "none",
+    "gold_characters": 11268,
+    "gold_words": 2236
+  },
+  "logging": {
+    "retain": [
+      "engine/processor/weights/source hashes",
+      "command/config/environment",
+      "per-row prediction and termination or engine status",
+      "timing scope and errors",
+      "all failures and exclusion counts"
+    ],
+    "timing_rule": "CPU time is an efficiency measurement; never a parameter/data/training parity condition"
+  },
+  "review": {
+    "status": "SEPARATE_SOURCE_REVIEW_COMPLETED_SCOPE_ONLY",
+    "reviewer_agent": "/root/ocr_runtime_and_cpu",
+    "review_finding": "hashes/counts and evaluation classification consistent; deterministic-seed metadata and filename boundary corrected before replan",
+    "signature_created": false,
+    "keys_accessed": false,
+    "qualification": "Source review only; not access-separated scientific attestation"
+  },
+  "no_fit_diagnostic_vs_new_evaluation": "Historical arithmetic is complete. Frozen text replay is a runtime correspondence check. Fresh Tesseract predictions are new evaluation and retain the separate evidence gate."
+}

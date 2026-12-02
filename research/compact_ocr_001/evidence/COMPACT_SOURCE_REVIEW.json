@@ -1,0 +1,89 @@
+{
+  "schema": "ocr-compact-source-review.v1",
+  "reviewer": "/root/ocr_resume_sources",
+  "scope": "Independent source review of model/data/input boundaries; not scientific attestation",
+  "files": [
+    {
+      "path": "compact_ocr/models.py",
+      "sha256": "46e14f54fa033ae63c574d77e4b0062fe47e86055edeb29a598e2528191b676a"
+    },
+    {
+      "path": "compact_ocr/data.py",
+      "sha256": "8796ceb40752ffd3faeacc239dfb74fc467dc156721f9eb17f0f4d27dbcaf052"
+    },
+    {
+      "path": "compact_ocr/cog_visual_mixer.py",
+      "sha256": "ee4df376ca0787218f8a3f096f7fbe5ac4c03bfec6bd00ca33dc265525052c6f"
+    },
+    {
+      "path": "upstream/repair009_8322304/model.py",
+      "sha256": "eaf5ae7973957bc68330fe754a8aa6cdb1199189413fee6995aa749f809e75c8"
+    },
+    {
+      "path": "tests/test_engineering.py",
+      "sha256": "0202734e867d06689db6ba90e38574a80ac0591046f227a891df94b01b0425b9"
+    }
+  ],
+  "compact_model_fits_executed_by_reviewer": 0,
+  "compact_model_forwards_executed_by_reviewer": 0,
+  "source_review_status": "NO_REMAINING_BLOCKING_SOURCE_DEFECT_IDENTIFIED_IN_REVIEWED_SCOPE",
+  "findings": [
+    {
+      "id": "R1",
+      "topic": "Nonfinite padded columns",
+      "severity": "correctness",
+      "original": "Multiplication by a zero mask leaves NaN/Inf and can contaminate valid convolution boundary columns",
+      "resolution": "models.mask_columns now uses masked_fill; existing test includes NaN and Inf padded suffixes",
+      "status": "FIXED_SOURCE_REVIEWED",
+      "observed_fix": true
+    },
+    {
+      "id": "R2",
+      "topic": "Component initialization RNG isolation",
+      "severity": "GPU portability",
+      "original": "torch.manual_seed under fork_rng(devices=[]) also changes CUDA RNG states while restoring CPU only",
+      "resolution": "Component initializer uses torch.default_generator.manual_seed to seed only CPU model construction",
+      "status": "FIXED_SOURCE_REVIEWED",
+      "observed_fix": true
+    },
+    {
+      "id": "R3",
+      "topic": "Allocated versus participating parameters",
+      "severity": "claim limitation",
+      "finding": "4,128 inherited HH/U address/readaddr parameter coordinates are permanently sliced away by exact upstream source",
+      "status": "DISCLOSED_NOT_NUMERIC_PARITY_FAILURE",
+      "known_inactive_adjusted_gap_1_5m": 0.002823222286590061,
+      "known_inactive_adjusted_gap_8m": 0.0005293681843846261
+    },
+    {
+      "id": "R4",
+      "topic": "Gold-dependent CTC feasibility audit",
+      "severity": "boundary clarification",
+      "finding": "Dataset checks target-length feasibility and fails instead of dropping rows; resizing derives only from image dimensions",
+      "status": "NO_SCORE_SELECTION_FOUND",
+      "remaining": "Keep this as an explicit data qualification check; prediction accepts pixels and geometry only"
+    }
+  ],
+  "positive_source_checks": [
+    "Per-pixel channel LayerNorm avoids batch/padding spatial statistics",
+    "Width masks surround each convolution stage; output length is ceil(width/4)",
+    "Causal attention mask uses cache-offset positions and correct Boolean allowed semantics",
+    "Full CompactOCR.forward starts a new state per crop and discards padded final state",
+    "VisualLocal five-feature causal window and compact cloned tail preserve intended historical module semantics",
+    "UTF-8 byte+1 labels reserve 0 for CTC blank; greedy decoder collapses repeats before blank removal",
+    "Invalid UTF-8 is retained as raw bytes plus flag and replacement-decoded text rather than hidden",
+    "CTC feasibility formula counts adjacent repeated labels; supplied geometry audit reports zero infeasible source rows",
+    "Shared stem/readout initialization is component-seeded consistently across model families",
+    "Crop archive and manifest identity checks reject changed bytes; no source IDs or gold tokens passed into model forward"
+  ],
+  "remaining_scientific_gates": [
+    "No accuracy or speed result from these random-weight source fixtures",
+    "8M budget increases FF widths while recurrent width remains128; this is not a general recurrent-width scaling study",
+    "Measured training FLOPs and full prescribed budget equality remain open",
+    "New visual/CTC graph is a derivative; historical source reuse does not transfer full-model mathematical proof",
+    "Source-time independent goal/evaluator/ACL attestation and protected execution binding remain open",
+    "Whole-page detection, document parsing and protected TEST not covered"
+  ],
+  "existing_engineering_log_sha256": "587f4845b456faa36cc62d97b4122b25826412a941284a0c3e10fe901d8856c7",
+  "existing_log_reviewer_action": "Read source and existing root evidence; did not rerun the compact model fixture suite in this review"
+}
