@@ -4,6 +4,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
 from pathlib import Path
 import platform
 import sys
@@ -13,6 +14,7 @@ import torch
 from torch.nn import functional as F
 
 from whole_graph_reference import recognizer_reference, ctc_reference
+import whole_graph_reference as reference
 
 
 def error(a, b):
@@ -20,6 +22,17 @@ def error(a, b):
     delta = (a - b).abs()
     return {"max_absolute": float(delta.max()),
             "l2_relative": float((a - b).norm() / b.norm().clamp_min(1e-30))}
+
+
+def tensor_digest(tensor):
+    value = tensor.detach().cpu().contiguous().reshape(-1)
+    return hashlib.sha256(value.view(torch.uint8).numpy().tobytes()).hexdigest()
+
+
+def state_digest(model):
+    entries = [{"name": name, "dtype": str(value.dtype), "shape": list(value.shape),
+                "sha256": tensor_digest(value)} for name, value in model.state_dict().items()]
+    return hashlib.sha256(json.dumps(entries, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
 
 
 def main():
@@ -30,9 +43,18 @@ def main():
     parser.add_argument("--family", choices=("cog", "cog_unified", "tac", "bigru", "attention", "conv"))
     parser.add_argument("--size", choices=("tiny", "small"))
     parser.add_argument("--dtype", choices=("float32", "float64", "both"), default="both")
+    parser.add_argument("--batchnorm-reference", choices=("source_cpu", "literal"), default="source_cpu")
+    parser.add_argument("--disable-mkldnn", action="store_true",
+                        help="Explicit convolution-backend diagnostic; does not alter the fixture or tolerances")
     args = parser.parse_args()
+    if args.output.exists():
+        parser.error("Refusing to overwrite evidence; select a new --output path")
     torch.set_num_threads(1)
     torch.set_num_interop_threads(1)
+    if args.disable_mkldnn:
+        torch.backends.mkldnn.enabled = False
+    if args.batchnorm_reference == "literal":
+        reference.frozen_batch_norm = reference.literal_frozen_batch_norm
     sys.path.insert(0, str(args.source.resolve()))
     from compact_ocr_v2.inventory import candidate_configs
     from compact_ocr_v2.models import CompactOCRv2
@@ -68,11 +90,20 @@ def main():
     report = {"study": "COMPACT-OCR-003", "status": "RUNNING",
               "scope": "constructed-pixel actual-source image-to-CTC numerical and gradient equations",
               "source_commit": "0c52d9e5a968ef304a59f4fb4996a47e063771c6",
+              "investigation_base_commit": "5ccb2e85875196415bb806a91a2f27fdb0733469",
               "source_sha256": source_files, "python": sys.version,
               "pinned_lcnet_source_sha256": lcnet_digest,
               "reference_sha256": hashlib.sha256(Path(__file__).with_name("whole_graph_reference.py").read_bytes()).hexdigest(),
+              "normalization_reference_sha256": hashlib.sha256(Path(__file__).with_name("independent_batch_norm.py").read_bytes()).hexdigest(),
+              "batchnorm_reference": args.batchnorm_reference,
               "checker_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
               "torch": torch.__version__, "transformers": transformers.__version__,
+              "torch_git_version": torch.version.git_version,
+              "torch_build": torch.__config__.show(),
+              "cpu_capability": torch.backends.cpu.get_cpu_capability(),
+              "mkldnn_enabled": torch.backends.mkldnn.enabled,
+              "dispatch_environment": {name: os.environ.get(name) for name in
+                  ("ATEN_CPU_CAPABILITY", "MKL_CBWR", "MKL_ENABLE_INSTRUCTIONS", "ONEDNN_MAX_CPU_ISA", "DNNL_MAX_CPU_ISA")},
               "platform": platform.platform(), "threads": 1,
               "tolerances_registered_before_execution": tolerances,
               "image_widths": [25, 37], "allocated_width": 41,
@@ -100,6 +131,8 @@ def main():
                 x[0, :, :, 25:] = float("nan")
                 x[1, :, :, 37:] = float("inf")
                 x.requires_grad_()
+                row["input_sha256"] = tensor_digest(x)
+                row["model_state_sha256"] = state_digest(model)
                 parameters = tuple(model.parameters())
                 names = [name for name, _ in model.named_parameters()]
                 y, lengths = model(x, widths)
@@ -120,6 +153,7 @@ def main():
                 gr = torch.autograd.grad(reference_loss, (x,) + parameters, allow_unused=True)
                 assert all(a is not None and b is not None for a, b in zip(ga, gr, strict=True))
                 largest = (0.0, "")
+                max_tolerance_fraction = 0.0
                 gradient_failures = []
                 for name, a, b in zip(["input_pixels"] + names, ga, gr, strict=True):
                     assert torch.isfinite(a).all() and torch.isfinite(b).all(), name
@@ -128,10 +162,13 @@ def main():
                     except AssertionError as exc:
                         gradient_failures.append({"tensor": name, "error": str(exc), **error(a, b)})
                     maximum = float((a - b).abs().max())
+                    max_tolerance_fraction = max(max_tolerance_fraction,
+                        float(((a - b).abs() / (tol["atol"] + tol["rtol"] * b.abs())).max()))
                     if maximum > largest[0]:
                         largest = (maximum, name)
                 row["gradient_max_absolute_error"] = largest[0]
                 row["gradient_max_error_tensor"] = largest[1]
+                row["gradient_max_tolerance_fraction"] = max_tolerance_fraction
                 row["gradient_tolerance_failures"] = gradient_failures
                 row["parameter_gradient_tensors_compared"] = len(parameters)
                 row["parameter_gradient_elements_compared"] = sum(p.numel() for p in parameters)

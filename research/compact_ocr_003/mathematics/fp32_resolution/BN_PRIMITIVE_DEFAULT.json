@@ -1,0 +1,271 @@
+{
+  "status": "PASS",
+  "scope": "independent primitive source-arithmetic correspondence, not whole OCR qualification",
+  "torch": "2.9.1+cpu",
+  "torch_git_version": "5811a8d7da873dd699ff6687092c225caffcf1bb",
+  "cpu_capability": "DEFAULT",
+  "threads": 1,
+  "tolerances_unchanged": {
+    "float32": {
+      "atol": 0.0002,
+      "rtol": 0.002
+    },
+    "float64": {
+      "atol": 1e-07,
+      "rtol": 1e-05
+    }
+  },
+  "rows": [
+    {
+      "dtype": "torch.float32",
+      "seed": 743,
+      "shape": [
+        2,
+        32,
+        17,
+        13
+      ],
+      "status": "PASS",
+      "errors": {
+        "forward": {
+          "max_absolute": 0.0,
+          "unequal_elements": 0,
+          "elements": 14144
+        },
+        "input_gradient": {
+          "max_absolute": 0.0,
+          "unequal_elements": 0,
+          "elements": 14144
+        },
+        "weight_gradient": {
+          "max_absolute": 0.00030517578125,
+          "unequal_elements": 26,
+          "elements": 32
+        },
+        "bias_gradient": {
+          "max_absolute": 7.62939453125e-06,
+          "unequal_elements": 24,
+          "elements": 32
+        }
+      },
+      "failures": []
+    },
+    {
+      "dtype": "torch.float32",
+      "seed": 744,
+      "shape": [
+        1,
+        24,
+        24,
+        13
+      ],
+      "status": "PASS",
+      "errors": {
+        "forward": {
+          "max_absolute": 0.0,
+          "unequal_elements": 0,
+          "elements": 7488
+        },
+        "input_gradient": {
+          "max_absolute": 0.0,
+          "unequal_elements": 0,
+          "elements": 7488
+        },
+        "weight_gradient": {
+          "max_absolute": 0.0001220703125,
+          "unequal_elements": 16,
+          "elements": 24
+        },
+        "bias_gradient": {
+          "max_absolute": 5.841255187988281e-06,
+          "unequal_elements": 22,
+          "elements": 24
+        }
+      },
+      "failures": []
+    },
+    {
+      "dtype": "torch.float32",
+      "seed": 745,
+      "shape": [
+        3,
+        8,
+        3,
+        5
+      ],
+      "status": "PASS",
+      "errors": {
+        "forward": {
+          "max_absolute": 0.0,
+          "unequal_elements": 0,
+          "elements": 360
+        },
+        "input_gradient": {
+          "max_absolute": 0.0,
+          "unequal_elements": 0,
+          "elements": 360
+        },
+        "weight_gradient": {
+          "max_absolute": 9.5367431640625e-07,
+          "unequal_elements": 6,
+          "elements": 8
+        },
+        "bias_gradient": {
+          "max_absolute": 9.5367431640625e-07,
+          "unequal_elements": 6,
+          "elements": 8
+        }
+      },
+      "failures": []
+    },
+    {
+      "dtype": "torch.float64",
+      "seed": 743,
+      "shape": [
+        2,
+        32,
+        17,
+        13
+      ],
+      "status": "PASS",
+      "errors": {
+        "forward": {
+          "max_absolute": 0.0,
+          "unequal_elements": 0,
+          "elements": 14144
+        },
+        "input_gradient": {
+          "max_absolute": 0.0,
+          "unequal_elements": 0,
+          "elements": 14144
+        },
+        "weight_gradient": {
+          "max_absolute": 8.526512829121202e-14,
+          "unequal_elements": 29,
+          "elements": 32
+        },
+        "bias_gradient": {
+          "max_absolute": 1.0658141036401503e-14,
+          "unequal_elements": 21,
+          "elements": 32
+        }
+      },
+      "failures": []
+    },
+    {
+      "dtype": "torch.float64",
+      "seed": 744,
+      "shape": [
+        1,
+        24,
+        24,
+        13
+      ],
+      "status": "PASS",
+      "errors": {
+        "forward": {
+          "max_absolute": 0.0,
+          "unequal_elements": 0,
+          "elements": 7488
+        },
+        "input_gradient": {
+          "max_absolute": 0.0,
+          "unequal_elements": 0,
+          "elements": 7488
+        },
+        "weight_gradient": {
+          "max_absolute": 8.526512829121202e-14,
+          "unequal_elements": 17,
+          "elements": 24
+        },
+        "bias_gradient": {
+          "max_absolute": 1.4210854715202004e-14,
+          "unequal_elements": 20,
+          "elements": 24
+        }
+      },
+      "failures": []
+    },
+    {
+      "dtype": "torch.float64",
+      "seed": 745,
+      "shape": [
+        3,
+        8,
+        3,
+        5
+      ],
+      "status": "PASS",
+      "errors": {
+        "forward": {
+          "max_absolute": 0.0,
+          "unequal_elements": 0,
+          "elements": 360
+        },
+        "input_gradient": {
+          "max_absolute": 0.0,
+          "unequal_elements": 0,
+          "elements": 360
+        },
+        "weight_gradient": {
+          "max_absolute": 3.552713678800501e-15,
+          "unequal_elements": 1,
+          "elements": 8
+        },
+        "bias_gradient": {
+          "max_absolute": 0.0,
+          "unequal_elements": 0,
+          "elements": 8
+        }
+      },
+      "failures": []
+    }
+  ],
+  "fp64_gradcheck": {
+    "pass": true,
+    "eps": 1e-06,
+    "atol": 1e-07,
+    "rtol": 1e-05
+  },
+  "cancellation": {
+    "native_vs_independent": {
+      "max_absolute": 0.0,
+      "unequal_elements": 0,
+      "elements": 4
+    },
+    "native_vs_literal": {
+      "max_absolute": 0.0005081295967102051,
+      "unequal_elements": 4,
+      "elements": 4
+    },
+    "native_vs_fp64_real_equation": {
+      "max_absolute": 0.0005081865771238148,
+      "unequal_elements": 4,
+      "elements": 4
+    },
+    "literal_vs_fp64_real_equation": {
+      "max_absolute": 5.698041360968631e-08,
+      "unequal_elements": 3,
+      "elements": 4
+    },
+    "native_values": [
+      -0.310546875,
+      -0.0009765625,
+      0.30859375,
+      0.619140625
+    ],
+    "literal_values": [
+      -0.31081622838974,
+      -0.0010000000474974513,
+      0.30881625413894653,
+      0.6186324954032898
+    ],
+    "native_independent_assert_close": true
+  },
+  "optimizer_steps": 0,
+  "source_sha256": "79229535fda65d1e0fd8ea2c64f20140f626c5b4aabd599b2b792b4ff8cbe60a",
+  "checker_sha256": "515a6e37b683559cf772d1d8a5c1efe10a5da8e0c15d20e2cbe410479cc3c230",
+  "limits": "Parameter reductions use the source precision structure but a separately expressed tensor-sum tree; no all-input, cross-CPU, CUDA, or mixed-precision equivalence claim.",
+  "native_bn_entrypoints_disabled_check": true,
+  "noncontiguous_output_gradient_rejected": true
+}

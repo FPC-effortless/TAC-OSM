@@ -4,7 +4,25 @@ This sidecar adds an independent Python formulation of the complete
 COMPACT-OCR-002 normalized-image-to-CTC graph. The candidates themselves,
 their initialization and training gates are unchanged.
 
-## Executed result
+## FP32 normalization correction follow-up
+
+The independent CPU normalization reference has now been corrected using
+source-reviewed affine/FMA arithmetic and an explicit first-order backward
+rule. The complete suite passes **48/48 cases with oneDNN enabled and 48/48
+with it disabled**, at the original FP32/FP64 tolerances. Production models
+and all original failed evidence remain unchanged.
+
+The historical machine's exact numbers were not reproduced: the unchanged
+reference already passes on the current default backend. A separately
+identified oneDNN-disabled replay fails at the same SE coordinate with
+identical hashed inputs/model state, and the correction removes that local
+failure without sharing native BatchNorm. See
+[the complete investigation and reproduction commands](fp32_resolution/README.md),
+[the first corrected receipt](fp32_resolution/CORRECTED_WHOLE_GRAPH.json),
+[the second backend receipt](fp32_resolution/CORRECTED_WHOLE_GRAPH_NO_MKLDNN.json),
+and [remaining GPU qualification](fp32_resolution/GPU_QUALIFICATION.md).
+
+## Original published audit (preserved history)
 
 The full comparison covers the 24 complete recognizers, each in FP32 and
 FP64, using constructed normalized image tensors and constructed CTC targets.
@@ -23,7 +41,7 @@ is constructed and no real OCR sample is scored.
 | Source CPU activation forward/backward edge cases | 4/4 exact matches |
 | Whole-model formal release, CUDA and real OCR capability |OPEN / not established |
 
-The remaining failure is the **tiny publisher-alphabet COG Unified** FP32
+The historical failure was the **tiny publisher-alphabet COG Unified** FP32
 case. One element of a 576-element early squeeze-excitation convolution weight
 gradient misses the unchanged elementwise tolerance: absolute difference
 `2.368539571762085e−4`, relative difference about 1.704%, target tensor relative
@@ -77,7 +95,7 @@ Example, from the TAC-OSM repository after this folder is placed under
 python research/compact_ocr_003/mathematics/check_whole_graph.py \
   --source research/compact_ocr_002 \
   --assets research/compact_ocr_002/assets \
-  --output research/compact_ocr_003/mathematics/WHOLE_GRAPH_REFERENCE_CHECKS.json
+  --output numerical_replay/WHOLE_GRAPH_REFERENCE_CHECKS.json
 ```
 
 Use the frozen COMPACT-OCR-002 dependency/assets instructions. The executed

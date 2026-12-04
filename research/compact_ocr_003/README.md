@@ -15,9 +15,13 @@ weights, initialization, training worker, scientific gates or earlier evidence.
    others. Attention and convolution remain materially faster in the fresh
    measurements. The existing forward remains the default.
 2. **Complete image-to-CTC mathematical coverage is substantially stronger.**
-   All 24 configurations passed FP64 forward and input/parameter-gradient
-   comparisons against the independent functional reference. FP32 passed
-   23/24; one numerical tolerance failure remains OPEN and is preserved.
+   The original audit passed 24/24 FP64 and 23/24 FP32 cases; that failed
+   receipt is preserved. A source-backed independent CPU normalization
+   correction now passes 24/24 FP32 and 24/24 FP64 on each of two convolution
+   backend settings. The exact historical machine's numbers were not
+   reproduced; a controlled local failure at the same coordinate is closed
+   without relaxing tolerances. See the
+   [FP32 investigation and evidence](mathematics/fp32_resolution/README.md).
 3. **The generic Kaggle harness cannot directly run the OCR worker.**
    Its CLI and one-visible-GPU-per-child policy conflict with the actual OCR
    worker. The new coordinator implements the required interface and binds

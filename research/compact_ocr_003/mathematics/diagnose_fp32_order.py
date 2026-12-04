@@ -16,6 +16,8 @@ def main():
     parser.add_argument("--assets", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
+    if args.output.exists():
+        parser.error("Refusing to overwrite evidence; select a new --output path")
     sys.path.insert(0, str(args.source.resolve()))
     from compact_ocr_v2.inventory import candidate_configs
     from compact_ocr_v2.models import CompactOCRv2
@@ -40,6 +42,7 @@ def main():
     target_index = ["input"] + [name for name, _ in named]
     target_index = target_index.index(target_name)
     original_bn, original_ln = reference.frozen_batch_norm, reference.layer_norm
+    literal_bn = reference.literal_frozen_batch_norm
     def native_bn(x, p):
         return F.batch_norm(x, p.running_mean, p.running_var, p.weight, p.bias,
                             training=False, momentum=p.momentum, eps=p.eps)
@@ -47,8 +50,9 @@ def main():
         return F.layer_norm(x, p.normalized_shape, p.weight, p.bias, p.eps)
     rows = []
     try:
-        for mode in ("literal_equations", "native_bn_primitive", "native_ln_primitive", "native_bn_and_ln_primitives"):
-            reference.frozen_batch_norm = native_bn if "bn" in mode else original_bn
+        for mode in ("literal_equations", "source_cpu_equations", "native_bn_primitive", "native_ln_primitive", "native_bn_and_ln_primitives"):
+            reference.frozen_batch_norm = (original_bn if mode == "source_cpu_equations" else
+                                          native_bn if "bn" in mode else literal_bn)
             reference.layer_norm = native_ln if "ln" in mode else original_ln
             xr = x.detach().clone().requires_grad_()
             yr, lr = reference.recognizer_reference(model, xr, widths)
@@ -73,6 +77,7 @@ def main():
     payload = {"status": "DIAGNOSTIC_ONLY_DOES_NOT_UPGRADE_LITERAL_REFERENCE_GATE",
                "config": config.to_dict(), "torch": torch.__version__,
                "reference_sha256": hashlib.sha256(Path(reference.__file__).read_bytes()).hexdigest(),
+               "normalization_reference_sha256": hashlib.sha256(Path(reference.__file__).with_name("independent_batch_norm.py").read_bytes()).hexdigest(),
                "target_tensor": target_name, "rows": rows,
                "optimizer_steps": 0, "real_ocr_samples_scored": 0,
                "scope": "Additional primitive sharing diagnoses arithmetic sensitivity; it is weaker independence than the literal reference."}

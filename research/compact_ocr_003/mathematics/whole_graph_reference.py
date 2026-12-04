@@ -16,6 +16,7 @@ import math
 import torch
 from torch import Tensor, nn
 from torch.nn import functional as F
+from independent_batch_norm import frozen_batch_norm as source_frozen_batch_norm
 
 
 def linear(x, p):
@@ -64,11 +65,23 @@ def hard_sigmoid(x):
     return _PinnedCPUHardSigmoid.apply(x)
 
 
-def frozen_batch_norm(x, p):
+def literal_frozen_batch_norm(x, p):
+    """Preserved centered equation for historical replay and diagnosis only."""
     shape = (1, -1, 1, 1)
     centered = x - p.running_mean.reshape(shape)
     scaled = centered * (p.running_var.reshape(shape) + p.eps).rsqrt()
     return scaled * p.weight.reshape(shape) + p.bias.reshape(shape)
+
+
+def frozen_batch_norm(x, p):
+    """Pinned CPU finite-source forward and first-order backward equations.
+
+    The original centered expression remains available above. This independent
+    helper models affine/FMA evaluation and source-ordered AD without calling
+    native BatchNorm. Qualification and reduction-tree limits are documented
+    in independent_batch_norm.py and fp32_resolution/README.md.
+    """
+    return source_frozen_batch_norm(x, p)
 
 
 def conv_bn(x, p, activation=None):
