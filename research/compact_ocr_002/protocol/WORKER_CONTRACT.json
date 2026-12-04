@@ -1,0 +1,80 @@
+{
+  "contract": {
+    "schema": "compact-ocr-worker-contract.v2",
+    "epochs": 15,
+    "batch_size": 64,
+    "drop_last": false,
+    "optimizer": {
+      "name": "AdamW",
+      "peak_lr": 0.0003,
+      "betas": [
+        0.9,
+        0.999
+      ],
+      "weight_decay": 0.01
+    },
+    "schedule": {
+      "warmup_steps": 100,
+      "post_warmup": "cosine_to_0.1_peak",
+      "gradient_clip_norm": 1.0
+    },
+    "precision": "FP32_no_TF32_no_AMP",
+    "deterministic_algorithms": true,
+    "ctc": {
+      "blank": 0,
+      "zero_infinity": false,
+      "reduction": "mean",
+      "device": "CPU_FP32",
+      "gradient_bridge": "differentiable_copy_from_model_device",
+      "observed_lengths_rechecked": true
+    },
+    "preprocess": {
+      "input": "RGB_uint8",
+      "model_color": "BGR",
+      "height": 48,
+      "min_width": 16,
+      "max_width": 3200,
+      "horizontal_pool": 1,
+      "width": "clamp(ceil(48*source_width/source_height),16,3200)",
+      "resize": "torch_uint8_bilinear_align_corners_false_antialias_false",
+      "pixels": "(BGR_uint8-127.5)/127.5",
+      "target_dependent_resize": false,
+      "batchnorm": "frozen_running_statistics_trainable_affine",
+      "image_batching": "same_true_width_before_backbone"
+    },
+    "target_tracks": {
+      "byte_ctc": "UTF8_byte_plus1_no_normalization_no_BOS_or_EOS_257_classes",
+      "publisher_alphabet": "exact_pinned_ordered_publisher_alphabet_unknown_is_error_blank0"
+    },
+    "primary_campaign": {
+      "track": "byte_ctc",
+      "sizes": [
+        "tiny",
+        "small"
+      ],
+      "families": [
+        "cog",
+        "cog_unified",
+        "tac",
+        "bigru",
+        "attention",
+        "conv"
+      ],
+      "seeds": [
+        6201,
+        6202,
+        6203
+      ],
+      "fits": 36
+    },
+    "publisher_alphabet": "separate_secondary_study_not_in_primary36",
+    "selection": "final_epoch15_no_early_stopping_no_DEV_selection",
+    "resume": "unsupported_no_automatic_retry",
+    "validation_in_worker": false,
+    "wall_ceiling": "registered_soft_batch_boundary_plus_external_executor_hard_limit"
+  },
+  "contract_sha256": "cb47bb8cfc142b6d86aa82d52d767a6bec23ce40798128aff09db34ebf3ba057",
+  "worker_source_sha256": "a464aecb6110afa344bf945b64f93840d91572845eda73cfdab5c0f8f5e409a7",
+  "status": "DRAFT_NOT_APPROVED_FOR_EXECUTION",
+  "new_fits": 0
+}

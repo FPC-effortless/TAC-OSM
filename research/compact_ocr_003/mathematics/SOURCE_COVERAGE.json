@@ -1,0 +1,138 @@
+{
+  "study": "COMPACT-OCR-003",
+  "source_study": "COMPACT-OCR-002",
+  "source_commit": "0c52d9e5a968ef304a59f4fb4996a47e063771c6",
+  "status": "PYTHON_FULL_RECOGNIZER_REFERENCE_LEAN_AND_RELEASE_OPEN",
+  "source_equations_include_all24_configurations": true,
+  "reference_entrypoint": "recognizer_reference",
+  "reference_input_boundary": "normalized BGR pixels and true widths",
+  "reference_output_boundary": "CTC log probabilities, lengths and CTC objective",
+  "components": [
+    {
+      "id": "raw_crop_preprocessing",
+      "source_path": "compact_ocr_v2/frontend.py",
+      "source_symbol": "preprocess_rgb_crops",
+      "reference_symbol": "NO_NEW_INDEPENDENT_FORMULATION",
+      "scope": "Reference begins at normalized BGR; existing preprocessor tests do not close independent raw-byte reference.",
+      "lean_status": "OPEN",
+      "numerical_status": "REFER_TO_EXECUTED_RECEIPTS_NO_INFERRED_PASS",
+      "source_sha256": "b65f963256132b0867e4b5f6139549d67fd39b17e9bebb3838de5153cc57bffc"
+    },
+    {
+      "id": "true_width_frontend",
+      "source_path": "compact_ocr_v2/frontend.py",
+      "source_symbol": "PretrainedPaddleFrontEnd.forward",
+      "reference_symbol": "image_features",
+      "scope": "Per-crop slicing and full independent LCNet composition; BN statistics held fixed.",
+      "lean_status": "OPEN",
+      "numerical_status": "REFER_TO_EXECUTED_RECEIPTS_NO_INFERRED_PASS",
+      "source_sha256": "b65f963256132b0867e4b5f6139549d67fd39b17e9bebb3838de5153cc57bffc"
+    },
+    {
+      "id": "lcnetv4_external",
+      "source_path": "transformers/models/pp_lcnet_v4/modeling_pp_lcnet_v4.py",
+      "source_symbol": "PPLCNetV4Backbone/PPLCNetV4Encoder",
+      "reference_symbol": "lcnet_backbone",
+      "scope": "Both tiny small-stem and small large-stem; all spatial blocks/SE/residuals/pooling.",
+      "lean_status": "OPEN",
+      "numerical_status": "REFER_TO_EXECUTED_RECEIPTS_NO_INFERRED_PASS"
+    },
+    {
+      "id": "cog_hh",
+      "source_path": "compact_ocr_v2/cog/scaled_cog.py",
+      "source_symbol": "ScaledVisualLocal/ScaledCogLayer/ScaledCogVisualMixer",
+      "reference_symbol": "cog_pass/cog_reference",
+      "scope": "Serial affine/delta/slot equations; source STE and discrete eval branch distinguished.",
+      "lean_status": "OPEN",
+      "numerical_status": "REFER_TO_EXECUTED_RECEIPTS_NO_INFERRED_PASS",
+      "source_sha256": "a180900ccc523a5748b48a4a02c17b472c1e9949a6707749f9f741f61a9ec6b0"
+    },
+    {
+      "id": "cog_unified",
+      "source_path": "compact_ocr_v2/cog/scaled_cog.py",
+      "source_symbol": "ScaledSide",
+      "reference_symbol": "cog_side",
+      "scope": "Serial reflection matrix products and slow state; epsilon-degenerate axes remain a theorem premise.",
+      "lean_status": "OPEN",
+      "numerical_status": "REFER_TO_EXECUTED_RECEIPTS_NO_INFERRED_PASS",
+      "source_sha256": "a180900ccc523a5748b48a4a02c17b472c1e9949a6707749f9f741f61a9ec6b0"
+    },
+    {
+      "id": "tac",
+      "source_path": "compact_ocr_v2/tac/tac_visual_mixer.py",
+      "source_symbol": "TacVisualMixer",
+      "reference_symbol": "compact_ocr_v2.tac.math_reference.reference_forward",
+      "scope": "Reuses unchanged separately reviewed independent literal TAC reference; no production TAC operators.",
+      "lean_status": "OPEN",
+      "numerical_status": "REFER_TO_EXECUTED_RECEIPTS_NO_INFERRED_PASS",
+      "source_sha256": "fdebb759b1cba8900c6e27b370ec8f99f9560abdf7079bddb56ae14672badd74"
+    },
+    {
+      "id": "controls",
+      "source_path": "compact_ocr_v2/controls.py",
+      "source_symbol": "ControlBlock/ControlMixer",
+      "reference_symbol": "controls_reference/gru_direction",
+      "scope": "Literal GRU equations, explicit attention scores, functional depthwise convolution.",
+      "lean_status": "OPEN",
+      "numerical_status": "REFER_TO_EXECUTED_RECEIPTS_NO_INFERRED_PASS",
+      "source_sha256": "f53106c74c5ec42b8a5bccf151549ba7e816094f97b5fb4e1148986b5ce54fa5"
+    },
+    {
+      "id": "neck_head",
+      "source_path": "compact_ocr_v2/models.py",
+      "source_symbol": "RecognitionNeck/CompactOCRv2.forward",
+      "reference_symbol": "recognizer_reference",
+      "scope": "Input/output projections, valid-prefix mask, classifier, explicit logsumexp.",
+      "lean_status": "OPEN",
+      "numerical_status": "REFER_TO_EXECUTED_RECEIPTS_NO_INFERRED_PASS",
+      "source_sha256": "4a539133779faccd9cc6b98a0bdb1715164c103dbe2c0c48d2bfc1ca5f21f2a3"
+    },
+    {
+      "id": "loss",
+      "source_path": "compact_ocr_v2/training_v2.py",
+      "source_symbol": "ctc_training_loss",
+      "reference_symbol": "ctc_reference",
+      "scope": "Independent log-semiring recurrence; repeated target IDs; mean over target-length-normalized losses.",
+      "lean_status": "OPEN",
+      "numerical_status": "REFER_TO_EXECUTED_RECEIPTS_NO_INFERRED_PASS",
+      "source_sha256": "622043991ac2c1e9a2a6d6e83406e2e26ac7e5e70ecff2d8dbbda6250f9d54bf"
+    }
+  ],
+  "primitive_pin": {
+    "transformers_source_commit": "2036246671d5b6ef627385f31a2d7f6477eb5d50",
+    "lcnet_source_sha256": "dae2a29e240035df885a6b8516f8b4078931920b92246634974571701acb2e02",
+    "torch_source_commit": "d38164a545b4a4e4e0cf73ce67173f70574890b6",
+    "torch_source_path": "aten/src/ATen/native/cpu/Activation.cpp",
+    "hardsigmoid_source_ad_coefficient_cpu_fp32_fp64": 0.1666666716337204,
+    "exact_binary64_one_sixth": 0.16666666666666666
+  },
+  "open_obligations": [
+    "PNDS reciprocal new graph registration and independent review",
+    "Lean4 full graph formulation, compiled kernel proofs and axiom audit",
+    "Source-bound CUDA forward/backward and deterministic training bridge",
+    "Raw-byte decoding and uint8 interpolation independent correspondence",
+    "Global finite-precision error bounds and hard-routing boundary sensitivity",
+    "Actual pretrained/trained-checkpoint data boundary qualification",
+    "Whole-model compute accounting including missing operators and backward",
+    "Independent signed source/evaluator/access evidence and protected2T4 execution route"
+  ],
+  "training_authorized": false,
+  "optimizer_steps": 0,
+  "real_ocr_samples_scored": 0,
+  "scientific_competitiveness_inferred": false,
+  "executed_python_correspondence": {
+    "receipt": "WHOLE_GRAPH_REFERENCE_CHECKS.json",
+    "status": "FAIL_NUMERICAL_TOLERANCE",
+    "fp64_cases_passed": 24,
+    "fp64_cases_total": 24,
+    "fp32_cases_passed": 23,
+    "fp32_cases_total": 24,
+    "forward_cases_passed": 48,
+    "forward_cases_total": 48,
+    "remaining_failures": [
+      "tiny/publisher_alphabet/cog_unified/FP32 gradient numerical tolerance"
+    ],
+    "diagnostic": "FP32_ORDER_DIAGNOSTIC.json",
+    "whole_model_release": "OPEN"
+  }
+}

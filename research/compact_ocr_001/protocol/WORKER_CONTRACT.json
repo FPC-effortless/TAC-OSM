@@ -1,0 +1,53 @@
+{
+  "schema": "compact-ocr-worker-contract.v1",
+  "contract": {
+    "epochs": 15,
+    "batch_size": 64,
+    "drop_last": false,
+    "optimizer": {
+      "name": "AdamW",
+      "peak_lr": 0.0003,
+      "betas": [
+        0.9,
+        0.999
+      ],
+      "weight_decay": 0.01
+    },
+    "schedule": {
+      "warmup_steps": 100,
+      "post_warmup": "cosine_to_0.1_peak",
+      "gradient_clip_norm": 1.0
+    },
+    "precision": "FP32_no_TF32_no_AMP",
+    "deterministic_algorithms": true,
+    "ctc": {
+      "blank": 0,
+      "zero_infinity": false,
+      "reduction": "mean",
+      "device": "CPU_FP32",
+      "gradient_bridge": "differentiable_copy_from_model_device"
+    },
+    "targets": "UTF8_byte_plus1_no_normalization_no_BOS_or_EOS",
+    "preprocess": {
+      "mode": "RGB",
+      "height": 32,
+      "min_width": 16,
+      "max_width": 1024,
+      "width": "ceil(32*original_width/original_height)_then_clamp",
+      "resize": "Pillow_BILINEAR",
+      "pixels": "float32_div127.5_minus1"
+    },
+    "selection": "final_epoch15_no_early_stopping_no_DEV_selection",
+    "resume": "unsupported_no_automatic_retry",
+    "validation_in_worker": false
+  },
+  "contract_sha256": "21ee1a19eb0e6fbddafb674a2d5dd45c2ee7d329068da57fd4590fc739ffec0e",
+  "worker_source_sha256": "0de2cb2d4a06a14d4f0b7de8fc626779ac8658f9a8b82809155d66a7baaf3068",
+  "training_sample_order_sha256_by_seed": {
+    "6101": "9502eff78a84b35451ff85038e2bd36f28ec1881a70185b2486107d205b8b702",
+    "6102": "61f6e8aad1dcade9d3fade610a8168de6fb5bc6ff32ede4ba5459a93fc297736",
+    "6103": "117b3e87959ace299f33f40f523ce42fcf86862ae051a593711d4d9cc013054c"
+  },
+  "new_fits": 0,
+  "status": "DRAFT_NOT_APPROVED_FOR_EXECUTION"
+}

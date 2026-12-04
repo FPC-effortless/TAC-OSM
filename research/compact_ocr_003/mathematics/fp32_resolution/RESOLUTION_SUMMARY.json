@@ -1,0 +1,73 @@
+{
+  "study": "COMPACT-OCR-003",
+  "status": "CPU_REFERENCE_CORRECTED_AND_LOCALLY_QUALIFIED",
+  "base_commit": "5ccb2e85875196415bb806a91a2f27fdb0733469",
+  "tolerances_unchanged": {
+    "float64": {
+      "atol": 1e-07,
+      "rtol": 1e-05
+    },
+    "float32": {
+      "atol": 0.0002,
+      "rtol": 0.002
+    }
+  },
+  "production_model_source_changed": false,
+  "historical_receipts_unchanged": true,
+  "historical_exact_environment_reproduced": false,
+  "source_and_seed_recipe_recovered": true,
+  "historical_instantiated_tensor_hashes_available": false,
+  "current_default_original_replay_passed": true,
+  "local_backend_negative_control_failed": true,
+  "corrected_suites": [
+    {
+      "artifact": "CORRECTED_WHOLE_GRAPH.json",
+      "cases": 48,
+      "passes": 48,
+      "fp32_passes": 24,
+      "fp64_passes": 24,
+      "max_gradient_tolerance_fraction": 0.23386430740356445,
+      "padding_gradient_max": 0.0
+    },
+    {
+      "artifact": "CORRECTED_WHOLE_GRAPH_NO_MKLDNN.json",
+      "cases": 48,
+      "passes": 48,
+      "fp32_passes": 24,
+      "fp64_passes": 24,
+      "max_gradient_tolerance_fraction": 0.3010045886039734,
+      "padding_gradient_max": 0.0
+    }
+  ],
+  "negative_suite": {
+    "artifact": "LITERAL_WHOLE_GRAPH_NO_MKLDNN.json",
+    "passes": 47,
+    "failures": 1,
+    "expected_exit_code": 1
+  },
+  "all_48_input_state_hashes_match_between_backends_and_references": true,
+  "primitive_cases_passed": 18,
+  "fp64_primitive_gradchecks_passed": 3,
+  "activation_cases_exact": 4,
+  "gpu_jobs_submitted": 0,
+  "optimizer_steps": 0,
+  "real_ocr_samples_scored": 0,
+  "current_source_sha256": {
+    "whole_graph_reference.py": "1ea8713d417f64ef0c3d529149e9f217d3b7cc8429c29c9f86c5fcd0fcaf303a",
+    "independent_batch_norm.py": "79229535fda65d1e0fd8ea2c64f20140f626c5b4aabd599b2b792b4ff8cbe60a",
+    "check_whole_graph.py": "1c8935646587ad1de36e837064f4d76001f2bde4bacc13306d788c826942b006",
+    "check_independent_batch_norm.py": "515a6e37b683559cf772d1d8a5c1efe10a5da8e0c15d20e2cbe410479cc3c230",
+    "diagnose_normalization_rounding.py": "85de3475b446e6a439fece7792338471f88e08a33e1a89b4915a7e2cf4b0e111",
+    "diagnose_fp32_order.py": "e41e3ad833843b20340fb76423646ac102e45013252127f499feb4098398546b"
+  },
+  "remaining": {
+    "cuda_correspondence": "OPEN",
+    "historical_bitwise_replay": "NOT_ESTABLISHED",
+    "all_input_equivalence": "OPEN",
+    "full_graph_lean_pnds": "OPEN",
+    "positive_independent_admission_and_evaluation": "OPEN",
+    "complete_training_compute_accounting": "OPEN",
+    "gpu_session_quota": "NOT_ASSIGNED_BY_THIS_WORK",
+    "ocr_quality": "NOT_EVALUATED"
+  }
+}

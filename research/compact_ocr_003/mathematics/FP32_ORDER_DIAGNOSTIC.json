@@ -1,0 +1,88 @@
+{
+  "status": "DIAGNOSTIC_ONLY_DOES_NOT_UPGRADE_LITERAL_REFERENCE_GATE",
+  "config": {
+    "size": "tiny",
+    "family": "cog_unified",
+    "track": "publisher_alphabet",
+    "width": 32,
+    "layers": 2,
+    "ff_width": 96,
+    "key_dim": 8,
+    "value_dim": 8,
+    "seed": 6201,
+    "side_dim": 8,
+    "slots": 8,
+    "heads": 4,
+    "horizontal_pool": 1
+  },
+  "torch": "2.9.1+cpu",
+  "reference_sha256": "0a18916d71453f512a464b1f3bc49bd34f677137edb9f4f4ca7251027541c1ef",
+  "target_tensor": "frontend.backbone.encoder.blocks.0.blocks.0.token_squeeze_excitation.convolutions.0.weight",
+  "rows": [
+    {
+      "mode": "literal_equations",
+      "forward_max_absolute_error": 1.049041748046875e-05,
+      "original_failing_coordinate": [
+        6,
+        11,
+        0,
+        0
+      ],
+      "native_gradient_at_coordinate": -0.013664200901985168,
+      "reference_gradient_at_coordinate": -0.013901054859161377,
+      "coordinate_absolute_error": 0.0002368539571762085,
+      "target_tensor_relative_l2_error": 1.2231523214722984e-05,
+      "gradient_tensors_outside_unchanged_tolerance": [
+        "frontend.backbone.encoder.blocks.0.blocks.0.token_squeeze_excitation.convolutions.0.weight"
+      ]
+    },
+    {
+      "mode": "native_bn_primitive",
+      "forward_max_absolute_error": 1.9073486328125e-06,
+      "original_failing_coordinate": [
+        6,
+        11,
+        0,
+        0
+      ],
+      "native_gradient_at_coordinate": -0.013664200901985168,
+      "reference_gradient_at_coordinate": -0.013707801699638367,
+      "coordinate_absolute_error": 4.360079765319824e-05,
+      "target_tensor_relative_l2_error": 2.117435542459134e-06,
+      "gradient_tensors_outside_unchanged_tolerance": []
+    },
+    {
+      "mode": "native_ln_primitive",
+      "forward_max_absolute_error": 1.049041748046875e-05,
+      "original_failing_coordinate": [
+        6,
+        11,
+        0,
+        0
+      ],
+      "native_gradient_at_coordinate": -0.013664200901985168,
+      "reference_gradient_at_coordinate": -0.013874262571334839,
+      "coordinate_absolute_error": 0.0002100616693496704,
+      "target_tensor_relative_l2_error": 1.0778173418657389e-05,
+      "gradient_tensors_outside_unchanged_tolerance": []
+    },
+    {
+      "mode": "native_bn_and_ln_primitives",
+      "forward_max_absolute_error": 1.9073486328125e-06,
+      "original_failing_coordinate": [
+        6,
+        11,
+        0,
+        0
+      ],
+      "native_gradient_at_coordinate": -0.013664200901985168,
+      "reference_gradient_at_coordinate": -0.013706199824810028,
+      "coordinate_absolute_error": 4.199892282485962e-05,
+      "target_tensor_relative_l2_error": 1.9785195490840124e-06,
+      "gradient_tensors_outside_unchanged_tolerance": []
+    }
+  ],
+  "optimizer_steps": 0,
+  "real_ocr_samples_scored": 0,
+  "scope": "Additional primitive sharing diagnoses arithmetic sensitivity; it is weaker independence than the literal reference."
+}

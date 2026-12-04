@@ -1,0 +1,179 @@
+{
+  "status": "PASS_PINNED_CPU_PRIMITIVE_FORWARD_AND_AD",
+  "torch": "2.9.1+cpu",
+  "cpu_only": true,
+  "rows": [
+    {
+      "operator": "hardsigmoid",
+      "dtype": "torch.float32",
+      "inputs": [
+        -4.0,
+        -3.0,
+        -2.0,
+        0.0,
+        2.0,
+        3.0,
+        4.0
+      ],
+      "native_outputs": [
+        0.0,
+        0.0,
+        0.1666666716337204,
+        0.5,
+        0.8333333134651184,
+        1.0,
+        1.0
+      ],
+      "native_gradients": [
+        0.0,
+        0.0,
+        0.1666666716337204,
+        0.1666666716337204,
+        0.1666666716337204,
+        0.0,
+        0.0
+      ],
+      "reference_gradients": [
+        0.0,
+        0.0,
+        0.1666666716337204,
+        0.1666666716337204,
+        0.1666666716337204,
+        0.0,
+        0.0
+      ],
+      "exact_match": true
+    },
+    {
+      "operator": "relu",
+      "dtype": "torch.float32",
+      "inputs": [
+        -4.0,
+        -3.0,
+        -2.0,
+        0.0,
+        2.0,
+        3.0,
+        4.0
+      ],
+      "native_outputs": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        2.0,
+        3.0,
+        4.0
+      ],
+      "native_gradients": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "reference_gradients": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "exact_match": true
+    },
+    {
+      "operator": "hardsigmoid",
+      "dtype": "torch.float64",
+      "inputs": [
+        -4.0,
+        -3.0,
+        -2.0,
+        0.0,
+        2.0,
+        3.0,
+        4.0
+      ],
+      "native_outputs": [
+        0.0,
+        0.0,
+        0.16666666666666666,
+        0.5,
+        0.8333333333333334,
+        1.0,
+        1.0
+      ],
+      "native_gradients": [
+        0.0,
+        0.0,
+        0.1666666716337204,
+        0.1666666716337204,
+        0.1666666716337204,
+        0.0,
+        0.0
+      ],
+      "reference_gradients": [
+        0.0,
+        0.0,
+        0.1666666716337204,
+        0.1666666716337204,
+        0.1666666716337204,
+        0.0,
+        0.0
+      ],
+      "exact_match": true
+    },
+    {
+      "operator": "relu",
+      "dtype": "torch.float64",
+      "inputs": [
+        -4.0,
+        -3.0,
+        -2.0,
+        0.0,
+        2.0,
+        3.0,
+        4.0
+      ],
+      "native_outputs": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        2.0,
+        3.0,
+        4.0
+      ],
+      "native_gradients": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "reference_gradients": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "exact_match": true
+    }
+  ],
+  "pytorch_source_commit": "d38164a545b4a4e4e0cf73ce67173f70574890b6",
+  "pytorch_source_path": "aten/src/ATen/native/cpu/Activation.cpp",
+  "source_function": "hardsigmoid_backward_kernel",
+  "source_ad_coefficient": 0.1666666716337204,
+  "ideal_binary64_derivative": 0.16666666666666666,
+  "explanation": "The C++ source evaluates1.0f/6.0f infloat32 before converting to scalar_t.",
+  "cuda_correspondence": "OPEN",
+  "training_authorized": false
+}

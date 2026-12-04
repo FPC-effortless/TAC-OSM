@@ -1,0 +1,49 @@
+{
+  "packaged_at_utc": "2026-12-02T11:25:59.418490+00:00",
+  "status": "PASS",
+  "original_executed_harness_sha256": "ef2bbdd7fe538c458d956e5db43abe34b4c66ae4f87e910577858608b615ca1b",
+  "packaged_cli_sha256": "ef2bbdd7fe538c458d956e5db43abe34b4c66ae4f87e910577858608b615ca1b",
+  "packaged_cli_byte_identical_to_executed_harness": true,
+  "profile_copy_byte_identical": true,
+  "source_forward_dependencies_match_profile": true,
+  "original_snapshot_manifest_byte_identical": true,
+  "syntax_verification": "ast.parse passed",
+  "cli_help_verification": {
+    "returncode": 0,
+    "cwd": "/tmp",
+    "args": [
+      "profile_cpu_engineering.py",
+      "--help"
+    ],
+    "no_model_forward": true
+  },
+  "record_checks": {
+    "all_52_unique_model_width_pairs": true,
+    "completed_without_errors": true,
+    "source_stable": true,
+    "all_workers_match_registered_source": true,
+    "one_thread_cpu_fp32_batch_one": true,
+    "three_warmups_25_samples": true,
+    "p50_matches_raw_samples": true,
+    "all_outputs_finite": true,
+    "all_counter_runs_explicitly_partial": true,
+    "no_ocr_quality_claim_or_optimizer_step": true,
+    "research_pool1_native_pool2": true,
+    "time_lengths_match_observed_geometry": true,
+    "native_full_checkpoint_strict_load": true,
+    "whole_process_memory_labeled": true
+  },
+  "summary_csv_rows": 52,
+  "excluded_first_attempt": {
+    "status": "ABORTED_SOURCE_CHANGED",
+    "included_in_final_profile": false,
+    "description": "The source-change guard aborted the prior attempt. All 52 final jobs were rerun from the frozen source snapshot."
+  },
+  "artifact_sha256": {
+    "profile_cpu_engineering.py": "ef2bbdd7fe538c458d956e5db43abe34b4c66ae4f87e910577858608b615ca1b",
+    "evidence/CPU_ENGINEERING_PROFILE.json": "20f30f7f01b69a65e2b33165cd57f5cea1a4fe3d6cb120b329342079fcaf2641",
+    "evidence/CPU_ENGINEERING_SUMMARY.csv": "c2b1997801fd16053a12b956a1333e0a3a3193ca852fde3eae99b99bf2ff7310",
+    "evidence/CPU_ENGINEERING_SUMMARY.md": "91fd619ee0196557006561338659813829201606d8ef2b86144c9549521f7cb1",
+    "evidence/CPU_PROFILE_SOURCE_SNAPSHOT_MANIFEST.json": "39e90b11e40895a15b21be9d53944b283308cb43f9ecb36aef6223aa97ae7160"
+  }
+}

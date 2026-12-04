@@ -1,0 +1,888 @@
+{
+  "schema": "compact-ocr-002/source-owned-probe-integration-v1",
+  "status": "INCONCLUSIVE",
+  "scope": "neck_fixture_only",
+  "source_owned_report": {
+    "schema": "tac-osm-observatory/model-agnostic-report-v1",
+    "adapter": "COMPACT-OCR-002/neck_fixture/stateless-valid-crop-v1",
+    "architecture": {
+      "schema": "tac-osm-observatory/architecture-v1",
+      "module_type": "NeckProbeFixture",
+      "total_trainable": 598534,
+      "total_deployed_learned": 598534,
+      "component_parameters": {
+        "classifier": {
+          "trainable": 559386,
+          "deployed_learned": 559386,
+          "tensors": 2
+        },
+        "neck": {
+          "trainable": 39148,
+          "deployed_learned": 39148,
+          "tensors": 33
+        }
+      },
+      "module_types": {
+        "": "NeckProbeFixture",
+        "neck": "RecognitionNeck",
+        "neck.input_projection": "Linear",
+        "neck.mixer": "TacVisualMixer",
+        "neck.mixer.blocks": "ModuleList",
+        "neck.mixer.blocks.0": "Block104",
+        "neck.mixer.blocks.0.memory_norm": "RMSNorm104",
+        "neck.mixer.blocks.0.fast": "AssociativeBank104",
+        "neck.mixer.blocks.0.fast.query": "Linear",
+        "neck.mixer.blocks.0.fast.key": "Linear",
+        "neck.mixer.blocks.0.fast.value": "Linear",
+        "neck.mixer.blocks.0.fast.retention": "Linear",
+        "neck.mixer.blocks.0.fast.eligibility": "Linear",
+        "neck.mixer.blocks.0.slow": "AssociativeBank104",
+        "neck.mixer.blocks.0.slow.query": "Linear",
+        "neck.mixer.blocks.0.slow.key": "Linear",
+        "neck.mixer.blocks.0.slow.value": "Linear",
+        "neck.mixer.blocks.0.slow.retention": "Linear",
+        "neck.mixer.blocks.0.slow.eligibility": "Linear",
+        "neck.mixer.blocks.0.local_query": "Linear",
+        "neck.mixer.blocks.0.local_key": "Linear",
+        "neck.mixer.blocks.0.local_value": "Linear",
+        "neck.mixer.blocks.0.rotary_retention": "Linear",
+        "neck.mixer.blocks.0.rotary_angle": "Linear",
+        "neck.mixer.blocks.0.rotary_offer": "Linear",
+        "neck.mixer.blocks.0.perspective_out": "Linear",
+        "neck.mixer.blocks.0.ffn_norm": "RMSNorm104",
+        "neck.mixer.blocks.0.ffn_value": "Linear",
+        "neck.mixer.blocks.0.ffn_gate": "Linear",
+        "neck.mixer.blocks.0.ffn_out": "Linear",
+        "neck.mixer.output_norm": "RMSNorm104",
+        "neck.mixer.fusion": "Linear",
+        "neck.output_projection": "Linear",
+        "classifier": "Linear"
+      },
+      "phases": {
+        "replay_and_forecast": {
+          "ordered_leaf_calls": [
+            {
+              "module": "neck.input_projection",
+              "output_tensors": [
+                {
+                  "shape": [
+                    3,
+                    9,
+                    48
+                  ],
+                  "finite": true
+                }
+              ]
+            },
+            {
+              "module": "neck.mixer.blocks.0.memory_norm",
+              "output_tensors": [
+                {
+                  "shape": [
+                    3,
+                    9,
+                    48
+                  ],
+                  "finite": true
+                }
+              ]
+            },
+            {
+              "module": "neck.mixer.blocks.0.fast.query",
+              "output_tensors": [
+                {
+                  "shape": [
+                    3,
+                    9,
+                    8
+                  ],
+                  "finite": true
+                }
+              ]
+            },
+            {
+              "module": "neck.mixer.blocks.0.fast.key",
+              "output_tensors": [
+                {
+                  "shape": [
+                    3,
+                    9,
+                    8
+                  ],
+                  "finite": true
+                }
+              ]
+            },
+            {
+              "module": "neck.mixer.blocks.0.fast.value",
+              "output_tensors": [
+                {
+                  "shape": [
+                    3,
+                    9,
+                    12
+                  ],
+                  "finite": true
+                }
+              ]
+            },
+            {
+              "module": "neck.mixer.blocks.0.fast.retention",
+              "output_tensors": [
+                {
+                  "shape": [
+                    3,
+                    9,
+                    2
+                  ],
+                  "finite": true
+                }
+              ]
+            },
+            {
+              "module": "neck.mixer.blocks.0.fast.eligibility",
+              "output_tensors": [
+                {
+                  "shape": [
+                    3,
+                    9,
+                    2
+                  ],
+                  "finite": true
+                }
+              ]
+            },
+            {
+              "module": "neck.mixer.blocks.0.slow.query",
+              "output_tensors": [
+                {
+                  "shape": [
+                    3,
+                    9,
+                    8
+                  ],
+                  "finite": true
+                }
+              ]
+            },
+            {
+              "module": "neck.mixer.blocks.0.slow.key",
+              "output_tensors": [
+                {
+                  "shape": [
+                    3,
+                    9,
+                    8
+                  ],
+                  "finite": true
+                }
+              ]
+            },
+            {
+              "module": "neck.mixer.blocks.0.slow.value",
+              "output_tensors": [
+                {
+                  "shape": [
+                    3,
+                    9,
+                    12
+                  ],
+                  "finite": true
+                }
+              ]
+            },
+            {
+              "module": "neck.mixer.blocks.0.slow.retention",
+              "output_tensors": [
+                {
+                  "shape": [
+                    3,
+                    9,
+                    2
+                  ],
+                  "finite": true
+                }
+              ]
+            },
+            {
+              "module": "neck.mixer.blocks.0.slow.eligibility",
+              "output_tensors": [
+                {
+                  "shape": [
+                    3,
+                    9,
+                    2
+                  ],
+                  "finite": true
+                }
+              ]
+            },
+            {
+              "module": "neck.mixer.blocks.0.local_query",
+              "output_tensors": [
+                {
+                  "shape": [
+                    3,
+                    9,
+                    8
+                  ],
+                  "finite": true
+                }
+              ]
+            },
+            {
+              "module": "neck.mixer.blocks.0.local_key",
+              "output_tensors": [
+                {
+                  "shape": [
+                    3,
+                    9,
+                    8
+                  ],
+                  "finite": true
+                }
+              ]
+            },
+            {
+              "module": "neck.mixer.blocks.0.local_value",
+              "output_tensors": [
+                {
+                  "shape": [
+                    3,
+                    9,
+                    12
+                  ],
+                  "finite": true
+                }
+              ]
+            },
+            {
+              "module": "neck.mixer.blocks.0.rotary_retention",
+              "output_tensors": [
+                {
+                  "shape": [
+                    3,
+                    9,
+                    2
+                  ],
+                  "finite": true
+                }
+              ]
+            },
+            {
+              "module": "neck.mixer.blocks.0.rotary_angle",
+              "output_tensors": [
+                {
+                  "shape": [
+                    3,
+                    9,
+                    6
+                  ],
+                  "finite": true
+                }
+              ]
+            },
+            {
+              "module": "neck.mixer.blocks.0.rotary_offer",
+              "output_tensors": [
+                {
+                  "shape": [
+                    3,
+                    9,
+                    12
+                  ],
+                  "finite": true
+                }
+              ]
+            },
+            {
+              "module": "neck.mixer.blocks.0.perspective_out",
+              "output_tensors": [
+                {
+                  "shape": [
+                    3,
+                    9,
+                    48
+                  ],
+                  "finite": true
+                }
+              ]
+            },
+            {
+              "module": "neck.mixer.blocks.0.ffn_norm",
+              "output_tensors": [
+                {
+                  "shape": [
+                    3,
+                    9,
+                    48
+                  ],
+                  "finite": true
+                }
+              ]
+            },
+            {
+              "module": "neck.mixer.blocks.0.ffn_value",
+              "output_tensors": [
+                {
+                  "shape": [
+                    3,
+                    9,
+                    96
+                  ],
+                  "finite": true
+                }
+              ]
+            },
+            {
+              "module": "neck.mixer.blocks.0.ffn_gate",
+              "output_tensors": [
+                {
+                  "shape": [
+                    3,
+                    9,
+                    96
+                  ],
+                  "finite": true
+                }
+              ]
+            },
+            {
+              "module": "neck.mixer.blocks.0.ffn_out",
+              "output_tensors": [
+                {
+                  "shape": [
+                    3,
+                    9,
+                    48
+                  ],
+                  "finite": true
+                }
+              ]
+            },
+            {
+              "module": "neck.mixer.output_norm",
+              "output_tensors": [
+                {
+                  "shape": [
+                    3,
+                    9,
+                    48
+                  ],
+                  "finite": true
+                }
+              ]
+            },
+            {
+              "module": "neck.mixer.blocks.0.memory_norm",
+              "output_tensors": [
+                {
+                  "shape": [
+                    3,
+                    9,
+                    48
+                  ],
+                  "finite": true
+                }
+              ]
+            },
+            {
+              "module": "neck.mixer.blocks.0.fast.query",
+              "output_tensors": [
+                {
+                  "shape": [
+                    3,
+                    9,
+                    8
+                  ],
+                  "finite": true
+                }
+              ]
+            },
+            {
+              "module": "neck.mixer.blocks.0.fast.key",
+              "output_tensors": [
+                {
+                  "shape": [
+                    3,
+                    9,
+                    8
+                  ],
+                  "finite": true
+                }
+              ]
+            },
+            {
+              "module": "neck.mixer.blocks.0.fast.value",
+              "output_tensors": [
+                {
+                  "shape": [
+                    3,
+                    9,
+                    12
+                  ],
+                  "finite": true
+                }
+              ]
+            },
+            {
+              "module": "neck.mixer.blocks.0.fast.retention",
+              "output_tensors": [
+                {
+                  "shape": [
+                    3,
+                    9,
+                    2
+                  ],
+                  "finite": true
+                }
+              ]
+            },
+            {
+              "module": "neck.mixer.blocks.0.fast.eligibility",
+              "output_tensors": [
+                {
+                  "shape": [
+                    3,
+                    9,
+                    2
+                  ],
+                  "finite": true
+                }
+              ]
+            },
+            {
+              "module": "neck.mixer.blocks.0.slow.query",
+              "output_tensors": [
+                {
+                  "shape": [
+                    3,
+                    9,
+                    8
+                  ],
+                  "finite": true
+                }
+              ]
+            },
+            {
+              "module": "neck.mixer.blocks.0.slow.key",
+              "output_tensors": [
+                {
+                  "shape": [
+                    3,
+                    9,
+                    8
+                  ],
+                  "finite": true
+                }
+              ]
+            },
+            {
+              "module": "neck.mixer.blocks.0.slow.value",
+              "output_tensors": [
+                {
+                  "shape": [
+                    3,
+                    9,
+                    12
+                  ],
+                  "finite": true
+                }
+              ]
+            },
+            {
+              "module": "neck.mixer.blocks.0.slow.retention",
+              "output_tensors": [
+                {
+                  "shape": [
+                    3,
+                    9,
+                    2
+                  ],
+                  "finite": true
+                }
+              ]
+            },
+            {
+              "module": "neck.mixer.blocks.0.slow.eligibility",
+              "output_tensors": [
+                {
+                  "shape": [
+                    3,
+                    9,
+                    2
+                  ],
+                  "finite": true
+                }
+              ]
+            },
+            {
+              "module": "neck.mixer.blocks.0.local_query",
+              "output_tensors": [
+                {
+                  "shape": [
+                    3,
+                    9,
+                    8
+                  ],
+                  "finite": true
+                }
+              ]
+            },
+            {
+              "module": "neck.mixer.blocks.0.local_key",
+              "output_tensors": [
+                {
+                  "shape": [
+                    3,
+                    9,
+                    8
+                  ],
+                  "finite": true
+                }
+              ]
+            },
+            {
+              "module": "neck.mixer.blocks.0.local_value",
+              "output_tensors": [
+                {
+                  "shape": [
+                    3,
+                    9,
+                    12
+                  ],
+                  "finite": true
+                }
+              ]
+            },
+            {
+              "module": "neck.mixer.blocks.0.rotary_retention",
+              "output_tensors": [
+                {
+                  "shape": [
+                    3,
+                    9,
+                    2
+                  ],
+                  "finite": true
+                }
+              ]
+            },
+            {
+              "module": "neck.mixer.blocks.0.rotary_angle",
+              "output_tensors": [
+                {
+                  "shape": [
+                    3,
+                    9,
+                    6
+                  ],
+                  "finite": true
+                }
+              ]
+            },
+            {
+              "module": "neck.mixer.blocks.0.rotary_offer",
+              "output_tensors": [
+                {
+                  "shape": [
+                    3,
+                    9,
+                    12
+                  ],
+                  "finite": true
+                }
+              ]
+            },
+            {
+              "module": "neck.mixer.blocks.0.perspective_out",
+              "output_tensors": [
+                {
+                  "shape": [
+                    3,
+                    9,
+                    48
+                  ],
+                  "finite": true
+                }
+              ]
+            },
+            {
+              "module": "neck.mixer.blocks.0.ffn_norm",
+              "output_tensors": [
+                {
+                  "shape": [
+                    3,
+                    9,
+                    48
+                  ],
+                  "finite": true
+                }
+              ]
+            },
+            {
+              "module": "neck.mixer.blocks.0.ffn_value",
+              "output_tensors": [
+                {
+                  "shape": [
+                    3,
+                    9,
+                    96
+                  ],
+                  "finite": true
+                }
+              ]
+            },
+            {
+              "module": "neck.mixer.blocks.0.ffn_gate",
+              "output_tensors": [
+                {
+                  "shape": [
+                    3,
+                    9,
+                    96
+                  ],
+                  "finite": true
+                }
+              ]
+            },
+            {
+              "module": "neck.mixer.blocks.0.ffn_out",
+              "output_tensors": [
+                {
+                  "shape": [
+                    3,
+                    9,
+                    48
+                  ],
+                  "finite": true
+                }
+              ]
+            },
+            {
+              "module": "neck.mixer.output_norm",
+              "output_tensors": [
+                {
+                  "shape": [
+                    3,
+                    9,
+                    48
+                  ],
+                  "finite": true
+                }
+              ]
+            },
+            {
+              "module": "neck.mixer.fusion",
+              "output_tensors": [
+                {
+                  "shape": [
+                    3,
+                    9,
+                    48
+                  ],
+                  "finite": true
+                }
+              ]
+            },
+            {
+              "module": "neck.output_projection",
+              "output_tensors": [
+                {
+                  "shape": [
+                    3,
+                    9,
+                    80
+                  ],
+                  "finite": true
+                }
+              ]
+            },
+            {
+              "module": "classifier",
+              "output_tensors": [
+                {
+                  "shape": [
+                    3,
+                    9,
+                    6906
+                  ],
+                  "finite": true
+                }
+              ]
+            }
+          ],
+          "meaning": "runtime call order only; not a computational DAG",
+          "unobserved_modules": [
+            "neck",
+            "neck.mixer",
+            "neck.mixer.blocks",
+            "neck.mixer.blocks.0",
+            "neck.mixer.blocks.0.fast",
+            "neck.mixer.blocks.0.slow"
+          ]
+        }
+      },
+      "qualification": "inspection_only_not_trained_or_proven"
+    },
+    "memory": {
+      "schema": "tac-osm-observatory/model-agnostic-memory-v1",
+      "adapter": "COMPACT-OCR-002/neck_fixture/stateless-valid-crop-v1",
+      "batch": 3,
+      "events": 0,
+      "state_components": [],
+      "timeline": [],
+      "interventions": {
+        "<reset_all>": {
+          "head_mean_absolute_change": {
+            "neck_features": 0.0,
+            "ctc_log_probs": 0.0,
+            "metadata.feature_lengths": 0.0
+          },
+          "intervention": "state_reset_no_history"
+        }
+      },
+      "query_does_not_write_state": true,
+      "candidate_permutation": {
+        "status": "INCONCLUSIVE_NOT_DECLARED"
+      },
+      "coverage": "stateless_model",
+      "qualification": "local_no_fit_diagnostics_not_capability_evidence"
+    },
+    "dependencies": {
+      "schema": "tac-osm-observatory/model-agnostic-dependency-v1",
+      "status": "MEASURED",
+      "adapter": "COMPACT-OCR-002/neck_fixture/stateless-valid-crop-v1",
+      "heads": {
+        "actual.neck_features": {
+          "input_features": {
+            "connected": true,
+            "finite": true,
+            "gradient_l2": 29.70117950439453
+          },
+          "neck_feature_leaf": {
+            "connected": false,
+            "finite": null,
+            "gradient_l2": null
+          }
+        },
+        "actual.ctc_log_probs": {
+          "input_features": {
+            "connected": true,
+            "finite": true,
+            "gradient_l2": 408.1283264160156
+          },
+          "neck_feature_leaf": {
+            "connected": false,
+            "finite": null,
+            "gradient_l2": null
+          }
+        },
+        "actual.metadata.feature_lengths": {
+          "input_features": {
+            "connected": false,
+            "finite": null,
+            "gradient_l2": null
+          },
+          "neck_feature_leaf": {
+            "connected": false,
+            "finite": null,
+            "gradient_l2": null
+          }
+        },
+        "classifier_replay.ctc_log_probs": {
+          "input_features": {
+            "connected": false,
+            "finite": null,
+            "gradient_l2": null
+          },
+          "neck_feature_leaf": {
+            "connected": true,
+            "finite": true,
+            "gradient_l2": 723.737060546875
+          }
+        }
+      },
+      "qualification": "local_gradient_not_global_data_flow_proof"
+    },
+    "entity_isolation": {
+      "status": "INCONCLUSIVE_NOT_REQUESTED"
+    },
+    "runtime": {
+      "status": "INCONCLUSIVE_NOT_REQUESTED"
+    },
+    "qualification": "no_fit_model_local_engineering_only",
+    "coverage": {
+      "memory_probe": "MEASURED",
+      "dependency_probe": "MEASURED",
+      "entity_isolation": "INCONCLUSIVE_NOT_REQUESTED",
+      "candidate_permutation": "INCONCLUSIVE_NOT_DECLARED",
+      "prediction_state_purity": "PASS",
+      "runtime": "INCONCLUSIVE_NOT_REQUESTED"
+    },
+    "interpretation": {
+      "schema": "tac-osm-observatory/interpretation-v1",
+      "alerts": [],
+      "rule": "hypotheses only; corroborate on authentic FIT/DEV trajectories"
+    },
+    "integrity_status": "INCONCLUSIVE"
+  },
+  "source_owned_entity_isolation": {
+    "schema": "tac-osm-observatory/model-agnostic-isolation-v1",
+    "adapter": "COMPACT-OCR-002/neck_fixture/stateless-valid-crop-v1",
+    "status": "PASS",
+    "entities": 3,
+    "max_absolute_difference": 9.5367431640625e-07,
+    "tolerance": 1e-05,
+    "within_tolerance": true,
+    "qualification": "model_batch_isolation_not_source_identity_authentication"
+  },
+  "source_contract": {
+    "repository": "FPC-effortless/TAC-OSM",
+    "commit": "5f288776f87be1423ec607f5077b96400654ffdc",
+    "verified_files_sha256": {
+      "research_probe.py": "ff37643ec203373266667dfa4cbdefa0c5f5c6d60cea455807d82253721d42ac",
+      "research_torch_basics.py": "28f25c2a247520b7143cae152f699b37faf460b2a702217fbd23b8a7430a583a",
+      "research_interpretation.py": "b374e78488f6699cc9e20e007012885e0af1adb5fea7d128e1f21e5b910234ed"
+    }
+  },
+  "model_source_evidence": {
+    "status": "INCONCLUSIVE_COMPLETE_SOURCE_NOT_ATTESTED",
+    "observed_local_module_source_sha256": {
+      "/workspace/scratch/a8afdf33fe2e/ocr_v2_cog/probe_adapter.py": "81ab3f19642a364189147b72f5455eac3df0d5794f020fd9fde109105ccc6927",
+      "/workspace/scratch/a8afdf33fe2e/ocr_compact_002/compact_ocr_v2/models.py": "4a539133779faccd9cc6b98a0bdb1715164c103dbe2c0c48d2bfc1ca5f21f2a3",
+      "/workspace/scratch/a8afdf33fe2e/ocr_compact_002/compact_ocr_v2/tac/tac_visual_mixer.py": "fdebb759b1cba8900c6e27b370ec8f99f9560abdf7079bddb56ae14672badd74",
+      "/workspace/scratch/a8afdf33fe2e/ocr_compact_002/compact_ocr_v2/tac/upstream/langcache104/model.py": "84507fd17ace7eb2e880d5f15ee7a3a80c41543041eee103ca926966bcd1e882"
+    },
+    "classes_without_local_source": [],
+    "reason": "Local module files do not establish complete functional dependency, checkpoint, data, or formal evidence closure."
+  },
+  "ownership": {
+    "owners": [
+      "neck-a",
+      "neck-b",
+      "neck-c"
+    ],
+    "duplicate_owners_rejected": true,
+    "owner_order_checked_before_forecast": true,
+    "not_source_identity_authentication": true
+  },
+  "public_state_contract": "stateless full-crop API; transient internal states are not exposed or lesioned",
+  "unsupported": {
+    "candidate_permutation": "INCONCLUSIVE_NOT_DECLARED",
+    "internal_memory_interventions": "INCONCLUSIVE_NOT_EXPOSED_BY_PUBLIC_FULL_CROP_API",
+    "complete_image_path": "INCONCLUSIVE_NECK_FIXTURE_ONLY"
+  },
+  "input_metadata": {
+    "time_capacity": 9,
+    "widths_or_lengths": [
+      9,
+      9,
+      5
+    ],
+    "integer_width_gradients": "NOT_DEFINED_DISCRETE_SHAPE_METADATA"
+  },
+  "optimizer_steps": 0,
+  "ocr_quality_scoring": false,
+  "qualification": "synthetic/local engineering observations do not establish training, general causal dependence, formal closure, or OCR quality"
+}

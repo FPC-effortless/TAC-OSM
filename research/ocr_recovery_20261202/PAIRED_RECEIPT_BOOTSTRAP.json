@@ -1,0 +1,141 @@
+{
+  "schema": "ocr-historical-dev-paired-receipt-bootstrap.v1",
+  "new_model_evaluation": false,
+  "source": "saved historical predictions",
+  "method": "paired nonparametric percentile cluster bootstrap",
+  "clusters": "original CORD validation receipt document_id",
+  "cluster_count": 100,
+  "regions": 1244,
+  "fixed_training_seeds": [
+    4101,
+    4102
+  ],
+  "bootstrap_seed": 20261202,
+  "resamples": 10000,
+  "numpy_version": "2.3.5",
+  "input_sha256": {
+    "validation_manifest": "8f69202910c61f17e2854fc695b91ac44b746febfe8b4fe628bf0615bdaaefe4",
+    "tac/seed-4101": "7e49fb90c491830ed3f4342413df767f638bcdc54c68ce9ff2d40e125e4ab99e",
+    "tac/seed-4102": "cf042d493993445dcfaf6a440beaddac4718954473b0508b7e33945e8a4dcec0",
+    "transformer/seed-4101": "a2037387d8908ba89b9ec984fc589fc4f3ccd6917c4a663b535a6b291e0fa705",
+    "transformer/seed-4102": "4e79374095e57dcd35ad30461c4f6948fb256b4c68ed72c6ff675c9202962362",
+    "gru/seed-4101": "f8dd472441f771a83fed189cdb9c65dddad99dc257e935e5726858cde2e576b1",
+    "gru/seed-4102": "e9541bdeb2c1ee5a07b2208f36e51401e664380aee71bb65501cd07a9f91410d"
+  },
+  "estimand": "corpus-micro metric difference TAC minus control after averaging the two fixed seeds per receipt",
+  "interval_scope": "receipt-sampling uncertainty conditional on two fixed trained checkpoints; does not estimate training-seed uncertainty",
+  "coverage": "exploratory unadjusted marginal 95% percentile intervals; not preregistered confirmatory tests",
+  "family_metrics": {
+    "tac": {
+      "cer": 0.11945331913383031,
+      "wer": 0.2893559928443649,
+      "exact_accuracy": 0.7057877813504824
+    },
+    "transformer": {
+      "cer": 0.11452786652467163,
+      "wer": 0.276386404293381,
+      "exact_accuracy": 0.7158360128617364
+    },
+    "gru": {
+      "cer": 0.11856585019524317,
+      "wer": 0.28488372093023256,
+      "exact_accuracy": 0.7033762057877814
+    }
+  },
+  "comparisons": [
+    {
+      "control": "transformer",
+      "metrics": {
+        "cer": {
+          "delta_tac_minus_control": 0.0049254526091586795,
+          "delta_percentage_points": 0.492545260915868,
+          "percentile_95_interval": [
+            0.00023734704336891008,
+            0.009499698604544223
+          ],
+          "percentile_95_interval_percentage_points": [
+            0.023734704336891007,
+            0.9499698604544223
+          ],
+          "positive_means": "TAC worse",
+          "interval_includes_zero": false
+        },
+        "wer": {
+          "delta_tac_minus_control": 0.0129695885509839,
+          "delta_percentage_points": 1.29695885509839,
+          "percentile_95_interval": [
+            0.0028710432114410047,
+            0.02298396313284915
+          ],
+          "percentile_95_interval_percentage_points": [
+            0.28710432114410045,
+            2.2983963132849152
+          ],
+          "positive_means": "TAC worse",
+          "interval_includes_zero": false
+        },
+        "exact_accuracy": {
+          "delta_tac_minus_control": -0.01004823151125402,
+          "delta_percentage_points": -1.004823151125402,
+          "percentile_95_interval": [
+            -0.02050524985366713,
+            0.0
+          ],
+          "percentile_95_interval_percentage_points": [
+            -2.050524985366713,
+            0.0
+          ],
+          "positive_means": "TAC better",
+          "interval_includes_zero": true
+        }
+      }
+    },
+    {
+      "control": "gru",
+      "metrics": {
+        "cer": {
+          "delta_tac_minus_control": 0.0008874689385871495,
+          "delta_percentage_points": 0.08874689385871495,
+          "percentile_95_interval": [
+            -0.003790116009298025,
+            0.005662808004570713
+          ],
+          "percentile_95_interval_percentage_points": [
+            -0.3790116009298025,
+            0.5662808004570713
+          ],
+          "positive_means": "TAC worse",
+          "interval_includes_zero": true
+        },
+        "wer": {
+          "delta_tac_minus_control": 0.004472271914132379,
+          "delta_percentage_points": 0.4472271914132379,
+          "percentile_95_interval": [
+            -0.005714315955001815,
+            0.014713111898008367
+          ],
+          "percentile_95_interval_percentage_points": [
+            -0.5714315955001815,
+            1.4713111898008366
+          ],
+          "positive_means": "TAC worse",
+          "interval_includes_zero": true
+        },
+        "exact_accuracy": {
+          "delta_tac_minus_control": 0.002411575562700965,
+          "delta_percentage_points": 0.2411575562700965,
+          "percentile_95_interval": [
+            -0.010260725294580395,
+            0.015442444292611237
+          ],
+          "percentile_95_interval_percentage_points": [
+            -1.0260725294580395,
+            1.5442444292611237
+          ],
+          "positive_means": "TAC better",
+          "interval_includes_zero": true
+        }
+      }
+    }
+  ]
+}

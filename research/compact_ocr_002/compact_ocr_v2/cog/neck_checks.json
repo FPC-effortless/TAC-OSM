@@ -1,0 +1,1872 @@
+{
+  "status": "PASS",
+  "scope": "synthetic source-derived neck/payload checks; no fitting or OCR scoring",
+  "python": "3.12.16",
+  "torch": "2.9.1+cpu",
+  "device": "cpu",
+  "payload_checks": [
+    {
+      "width": 32,
+      "payload_dim": 8,
+      "payload_categories": 8,
+      "parameters": 28750,
+      "payload_gradient_diagnostics": {
+        "local.valhead.weight": {
+          "shape": [
+            8,
+            8
+          ],
+          "gradient_present": true,
+          "gradient_finite": true,
+          "gradient_l2": 0.000674943788908422,
+          "gradient_nonzero_fraction": 1.0
+        },
+        "payload_map.0.weight": {
+          "shape": [
+            8,
+            8
+          ],
+          "gradient_present": true,
+          "gradient_finite": true,
+          "gradient_l2": 0.0005404812982305884,
+          "gradient_nonzero_fraction": 1.0
+        },
+        "payload_map.1.weight": {
+          "shape": [
+            8,
+            8
+          ],
+          "gradient_present": true,
+          "gradient_finite": true,
+          "gradient_l2": 0.0006825628806836903,
+          "gradient_nonzero_fraction": 1.0
+        }
+      },
+      "all_parameter_tensor_gradients_present_finite": true,
+      "zero_gradient_tensors_on_probe": [],
+      "routing_summary": {
+        "scope": "input router, forward direction only; not OCR quality",
+        "role_order": [
+          "background",
+          "write",
+          "read",
+          "erase"
+        ],
+        "valid_feature_tokens": 111,
+        "counts": {
+          "roles": [
+            31,
+            27,
+            17,
+            36
+          ],
+          "slots": [
+            9,
+            0,
+            32,
+            3,
+            1,
+            1,
+            1,
+            64
+          ],
+          "payload": [
+            4,
+            0,
+            0,
+            8,
+            31,
+            28,
+            5,
+            35
+          ]
+        },
+        "mean_entropy_nats": {
+          "roles": 1.2759426832199097,
+          "slots": 2.004348039627075,
+          "payload": 1.9895516633987427
+        },
+        "roles_used": 4,
+        "slots_used": 7
+      },
+      "chunk_max_error": 7.152557373046875e-07,
+      "state_logical_bytes_batch3": 5376,
+      "state_backing_bytes_batch3": 5376,
+      "optimizer_steps": 0
+    },
+    {
+      "width": 32,
+      "payload_dim": 16,
+      "payload_categories": 16,
+      "parameters": 30262,
+      "payload_gradient_diagnostics": {
+        "local.valhead.weight": {
+          "shape": [
+            16,
+            8
+          ],
+          "gradient_present": true,
+          "gradient_finite": true,
+          "gradient_l2": 0.0004347360518295318,
+          "gradient_nonzero_fraction": 1.0
+        },
+        "payload_map.0.weight": {
+          "shape": [
+            16,
+            16
+          ],
+          "gradient_present": true,
+          "gradient_finite": true,
+          "gradient_l2": 0.0011207801289856434,
+          "gradient_nonzero_fraction": 1.0
+        },
+        "payload_map.1.weight": {
+          "shape": [
+            16,
+            16
+          ],
+          "gradient_present": true,
+          "gradient_finite": true,
+          "gradient_l2": 0.0009296312928199768,
+          "gradient_nonzero_fraction": 1.0
+        }
+      },
+      "all_parameter_tensor_gradients_present_finite": true,
+      "zero_gradient_tensors_on_probe": [],
+      "routing_summary": {
+        "scope": "input router, forward direction only; not OCR quality",
+        "role_order": [
+          "background",
+          "write",
+          "read",
+          "erase"
+        ],
+        "valid_feature_tokens": 111,
+        "counts": {
+          "roles": [
+            35,
+            41,
+            18,
+            17
+          ],
+          "slots": [
+            7,
+            0,
+            3,
+            16,
+            5,
+            0,
+            33,
+            47
+          ],
+          "payload": [
+            5,
+            7,
+            1,
+            2,
+            1,
+            2,
+            19,
+            30,
+            1,
+            0,
+            0,
+            6,
+            34,
+            0,
+            2,
+            1
+          ]
+        },
+        "mean_entropy_nats": {
+          "roles": 1.2904877662658691,
+          "slots": 2.0052900314331055,
+          "payload": 2.7055723667144775
+        },
+        "roles_used": 4,
+        "slots_used": 6
+      },
+      "chunk_max_error": 7.152557373046875e-07,
+      "state_logical_bytes_batch3": 8448,
+      "state_backing_bytes_batch3": 8448,
+      "optimizer_steps": 0
+    },
+    {
+      "width": 32,
+      "payload_dim": 32,
+      "payload_categories": 32,
+      "parameters": 34054,
+      "payload_gradient_diagnostics": {
+        "local.valhead.weight": {
+          "shape": [
+            32,
+            8
+          ],
+          "gradient_present": true,
+          "gradient_finite": true,
+          "gradient_l2": 0.00017685021157376468,
+          "gradient_nonzero_fraction": 1.0
+        },
+        "payload_map.0.weight": {
+          "shape": [
+            32,
+            32
+          ],
+          "gradient_present": true,
+          "gradient_finite": true,
+          "gradient_l2": 0.00043354398803785443,
+          "gradient_nonzero_fraction": 1.0
+        },
+        "payload_map.1.weight": {
+          "shape": [
+            32,
+            32
+          ],
+          "gradient_present": true,
+          "gradient_finite": true,
+          "gradient_l2": 0.0003425891336519271,
+          "gradient_nonzero_fraction": 1.0
+        }
+      },
+      "all_parameter_tensor_gradients_present_finite": true,
+      "zero_gradient_tensors_on_probe": [],
+      "routing_summary": {
+        "scope": "input router, forward direction only; not OCR quality",
+        "role_order": [
+          "background",
+          "write",
+          "read",
+          "erase"
+        ],
+        "valid_feature_tokens": 111,
+        "counts": {
+          "roles": [
+            38,
+            23,
+            18,
+            32
+          ],
+          "slots": [
+            0,
+            13,
+            6,
+            7,
+            8,
+            15,
+            3,
+            59
+          ],
+          "payload": [
+            1,
+            0,
+            6,
+            13,
+            0,
+            2,
+            14,
+            0,
+            0,
+            2,
+            0,
+            13,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            7,
+            7,
+            1,
+            1,
+            7,
+            6,
+            28,
+            0,
+            0,
+            0,
+            1,
+            1
+          ]
+        },
+        "mean_entropy_nats": {
+          "roles": 1.2608857154846191,
+          "slots": 2.0073554515838623,
+          "payload": 3.3719184398651123
+        },
+        "roles_used": 4,
+        "slots_used": 7
+      },
+      "chunk_max_error": 7.152557373046875e-07,
+      "state_logical_bytes_batch3": 14592,
+      "state_backing_bytes_batch3": 14592,
+      "optimizer_steps": 0
+    },
+    {
+      "width": 48,
+      "payload_dim": 8,
+      "payload_categories": 8,
+      "parameters": 62714,
+      "payload_gradient_diagnostics": {
+        "local.valhead.weight": {
+          "shape": [
+            8,
+            12
+          ],
+          "gradient_present": true,
+          "gradient_finite": true,
+          "gradient_l2": 0.0005133458180353045,
+          "gradient_nonzero_fraction": 1.0
+        },
+        "payload_map.0.weight": {
+          "shape": [
+            8,
+            8
+          ],
+          "gradient_present": true,
+          "gradient_finite": true,
+          "gradient_l2": 0.0006983745843172073,
+          "gradient_nonzero_fraction": 1.0
+        },
+        "payload_map.1.weight": {
+          "shape": [
+            8,
+            8
+          ],
+          "gradient_present": true,
+          "gradient_finite": true,
+          "gradient_l2": 0.0005401725647971034,
+          "gradient_nonzero_fraction": 1.0
+        }
+      },
+      "all_parameter_tensor_gradients_present_finite": true,
+      "zero_gradient_tensors_on_probe": [],
+      "routing_summary": {
+        "scope": "input router, forward direction only; not OCR quality",
+        "role_order": [
+          "background",
+          "write",
+          "read",
+          "erase"
+        ],
+        "valid_feature_tokens": 111,
+        "counts": {
+          "roles": [
+            41,
+            13,
+            41,
+            16
+          ],
+          "slots": [
+            1,
+            14,
+            5,
+            2,
+            3,
+            44,
+            20,
+            22
+          ],
+          "payload": [
+            1,
+            0,
+            2,
+            34,
+            15,
+            14,
+            15,
+            30
+          ]
+        },
+        "mean_entropy_nats": {
+          "roles": 1.279199242591858,
+          "slots": 1.9954798221588135,
+          "payload": 2.0126876831054688
+        },
+        "roles_used": 4,
+        "slots_used": 8
+      },
+      "chunk_max_error": 7.152557373046875e-07,
+      "state_logical_bytes_batch3": 7296,
+      "state_backing_bytes_batch3": 7296,
+      "optimizer_steps": 0
+    },
+    {
+      "width": 48,
+      "payload_dim": 16,
+      "payload_categories": 16,
+      "parameters": 64770,
+      "payload_gradient_diagnostics": {
+        "local.valhead.weight": {
+          "shape": [
+            16,
+            12
+          ],
+          "gradient_present": true,
+          "gradient_finite": true,
+          "gradient_l2": 0.00046318021486513317,
+          "gradient_nonzero_fraction": 1.0
+        },
+        "payload_map.0.weight": {
+          "shape": [
+            16,
+            16
+          ],
+          "gradient_present": true,
+          "gradient_finite": true,
+          "gradient_l2": 0.0004104897379875183,
+          "gradient_nonzero_fraction": 1.0
+        },
+        "payload_map.1.weight": {
+          "shape": [
+            16,
+            16
+          ],
+          "gradient_present": true,
+          "gradient_finite": true,
+          "gradient_l2": 0.0005825538537465036,
+          "gradient_nonzero_fraction": 1.0
+        }
+      },
+      "all_parameter_tensor_gradients_present_finite": true,
+      "zero_gradient_tensors_on_probe": [],
+      "routing_summary": {
+        "scope": "input router, forward direction only; not OCR quality",
+        "role_order": [
+          "background",
+          "write",
+          "read",
+          "erase"
+        ],
+        "valid_feature_tokens": 111,
+        "counts": {
+          "roles": [
+            13,
+            25,
+            27,
+            46
+          ],
+          "slots": [
+            5,
+            27,
+            17,
+            52,
+            3,
+            3,
+            3,
+            1
+          ],
+          "payload": [
+            32,
+            1,
+            4,
+            16,
+            2,
+            4,
+            10,
+            4,
+            0,
+            0,
+            27,
+            0,
+            4,
+            0,
+            1,
+            6
+          ]
+        },
+        "mean_entropy_nats": {
+          "roles": 1.2693196535110474,
+          "slots": 1.9958863258361816,
+          "payload": 2.7071099281311035
+        },
+        "roles_used": 4,
+        "slots_used": 8
+      },
+      "chunk_max_error": 7.152557373046875e-07,
+      "state_logical_bytes_batch3": 11136,
+      "state_backing_bytes_batch3": 11136,
+      "optimizer_steps": 0
+    },
+    {
+      "width": 48,
+      "payload_dim": 32,
+      "payload_categories": 32,
+      "parameters": 69650,
+      "payload_gradient_diagnostics": {
+        "local.valhead.weight": {
+          "shape": [
+            32,
+            12
+          ],
+          "gradient_present": true,
+          "gradient_finite": true,
+          "gradient_l2": 0.0002285367518197745,
+          "gradient_nonzero_fraction": 1.0
+        },
+        "payload_map.0.weight": {
+          "shape": [
+            32,
+            32
+          ],
+          "gradient_present": true,
+          "gradient_finite": true,
+          "gradient_l2": 0.00046253373147919774,
+          "gradient_nonzero_fraction": 1.0
+        },
+        "payload_map.1.weight": {
+          "shape": [
+            32,
+            32
+          ],
+          "gradient_present": true,
+          "gradient_finite": true,
+          "gradient_l2": 0.0004935066681355238,
+          "gradient_nonzero_fraction": 1.0
+        }
+      },
+      "all_parameter_tensor_gradients_present_finite": true,
+      "zero_gradient_tensors_on_probe": [],
+      "routing_summary": {
+        "scope": "input router, forward direction only; not OCR quality",
+        "role_order": [
+          "background",
+          "write",
+          "read",
+          "erase"
+        ],
+        "valid_feature_tokens": 111,
+        "counts": {
+          "roles": [
+            31,
+            27,
+            37,
+            16
+          ],
+          "slots": [
+            13,
+            24,
+            5,
+            13,
+            19,
+            8,
+            21,
+            8
+          ],
+          "payload": [
+            14,
+            0,
+            0,
+            0,
+            1,
+            17,
+            3,
+            0,
+            2,
+            0,
+            0,
+            4,
+            6,
+            16,
+            10,
+            0,
+            0,
+            3,
+            0,
+            5,
+            2,
+            1,
+            3,
+            0,
+            0,
+            0,
+            8,
+            0,
+            0,
+            0,
+            0,
+            16
+          ]
+        },
+        "mean_entropy_nats": {
+          "roles": 1.2853161096572876,
+          "slots": 2.0351271629333496,
+          "payload": 3.391357183456421
+        },
+        "roles_used": 4,
+        "slots_used": 8
+      },
+      "chunk_max_error": 7.152557373046875e-07,
+      "state_logical_bytes_batch3": 18816,
+      "state_backing_bytes_batch3": 18816,
+      "optimizer_steps": 0
+    },
+    {
+      "width": 64,
+      "payload_dim": 8,
+      "payload_categories": 8,
+      "parameters": 109798,
+      "payload_gradient_diagnostics": {
+        "local.valhead.weight": {
+          "shape": [
+            8,
+            16
+          ],
+          "gradient_present": true,
+          "gradient_finite": true,
+          "gradient_l2": 0.0006935573183000088,
+          "gradient_nonzero_fraction": 1.0
+        },
+        "payload_map.0.weight": {
+          "shape": [
+            8,
+            8
+          ],
+          "gradient_present": true,
+          "gradient_finite": true,
+          "gradient_l2": 0.0005168123752810061,
+          "gradient_nonzero_fraction": 1.0
+        },
+        "payload_map.1.weight": {
+          "shape": [
+            8,
+            8
+          ],
+          "gradient_present": true,
+          "gradient_finite": true,
+          "gradient_l2": 0.0009193097939714789,
+          "gradient_nonzero_fraction": 1.0
+        }
+      },
+      "all_parameter_tensor_gradients_present_finite": true,
+      "zero_gradient_tensors_on_probe": [],
+      "routing_summary": {
+        "scope": "input router, forward direction only; not OCR quality",
+        "role_order": [
+          "background",
+          "write",
+          "read",
+          "erase"
+        ],
+        "valid_feature_tokens": 111,
+        "counts": {
+          "roles": [
+            35,
+            25,
+            22,
+            29
+          ],
+          "slots": [
+            1,
+            12,
+            5,
+            13,
+            29,
+            17,
+            3,
+            31
+          ],
+          "payload": [
+            17,
+            4,
+            10,
+            13,
+            29,
+            0,
+            5,
+            33
+          ]
+        },
+        "mean_entropy_nats": {
+          "roles": 1.2630515098571777,
+          "slots": 2.0116512775421143,
+          "payload": 2.0084564685821533
+        },
+        "roles_used": 4,
+        "slots_used": 8
+      },
+      "chunk_max_error": 7.152557373046875e-07,
+      "state_logical_bytes_batch3": 9216,
+      "state_backing_bytes_batch3": 9216,
+      "optimizer_steps": 0
+    },
+    {
+      "width": 64,
+      "payload_dim": 16,
+      "payload_categories": 16,
+      "parameters": 112398,
+      "payload_gradient_diagnostics": {
+        "local.valhead.weight": {
+          "shape": [
+            16,
+            16
+          ],
+          "gradient_present": true,
+          "gradient_finite": true,
+          "gradient_l2": 0.0004565325507428497,
+          "gradient_nonzero_fraction": 1.0
+        },
+        "payload_map.0.weight": {
+          "shape": [
+            16,
+            16
+          ],
+          "gradient_present": true,
+          "gradient_finite": true,
+          "gradient_l2": 0.0007015744340606034,
+          "gradient_nonzero_fraction": 1.0
+        },
+        "payload_map.1.weight": {
+          "shape": [
+            16,
+            16
+          ],
+          "gradient_present": true,
+          "gradient_finite": true,
+          "gradient_l2": 0.0006772533524781466,
+          "gradient_nonzero_fraction": 1.0
+        }
+      },
+      "all_parameter_tensor_gradients_present_finite": true,
+      "zero_gradient_tensors_on_probe": [],
+      "routing_summary": {
+        "scope": "input router, forward direction only; not OCR quality",
+        "role_order": [
+          "background",
+          "write",
+          "read",
+          "erase"
+        ],
+        "valid_feature_tokens": 111,
+        "counts": {
+          "roles": [
+            27,
+            39,
+            18,
+            27
+          ],
+          "slots": [
+            0,
+            11,
+            15,
+            5,
+            18,
+            22,
+            12,
+            28
+          ],
+          "payload": [
+            2,
+            3,
+            17,
+            3,
+            2,
+            0,
+            25,
+            1,
+            13,
+            1,
+            14,
+            3,
+            22,
+            3,
+            2,
+            0
+          ]
+        },
+        "mean_entropy_nats": {
+          "roles": 1.2725365161895752,
+          "slots": 2.0246238708496094,
+          "payload": 2.7086517810821533
+        },
+        "roles_used": 4,
+        "slots_used": 7
+      },
+      "chunk_max_error": 7.152557373046875e-07,
+      "state_logical_bytes_batch3": 13824,
+      "state_backing_bytes_batch3": 13824,
+      "optimizer_steps": 0
+    },
+    {
+      "width": 64,
+      "payload_dim": 32,
+      "payload_categories": 32,
+      "parameters": 118366,
+      "payload_gradient_diagnostics": {
+        "local.valhead.weight": {
+          "shape": [
+            32,
+            16
+          ],
+          "gradient_present": true,
+          "gradient_finite": true,
+          "gradient_l2": 0.00020465641864575446,
+          "gradient_nonzero_fraction": 1.0
+        },
+        "payload_map.0.weight": {
+          "shape": [
+            32,
+            32
+          ],
+          "gradient_present": true,
+          "gradient_finite": true,
+          "gradient_l2": 0.0003771426563616842,
+          "gradient_nonzero_fraction": 1.0
+        },
+        "payload_map.1.weight": {
+          "shape": [
+            32,
+            32
+          ],
+          "gradient_present": true,
+          "gradient_finite": true,
+          "gradient_l2": 0.0003346882003825158,
+          "gradient_nonzero_fraction": 1.0
+        }
+      },
+      "all_parameter_tensor_gradients_present_finite": true,
+      "zero_gradient_tensors_on_probe": [],
+      "routing_summary": {
+        "scope": "input router, forward direction only; not OCR quality",
+        "role_order": [
+          "background",
+          "write",
+          "read",
+          "erase"
+        ],
+        "valid_feature_tokens": 111,
+        "counts": {
+          "roles": [
+            23,
+            34,
+            29,
+            25
+          ],
+          "slots": [
+            1,
+            12,
+            12,
+            20,
+            27,
+            10,
+            28,
+            1
+          ],
+          "payload": [
+            0,
+            3,
+            3,
+            0,
+            1,
+            5,
+            2,
+            8,
+            0,
+            6,
+            0,
+            0,
+            0,
+            1,
+            19,
+            13,
+            3,
+            4,
+            2,
+            3,
+            2,
+            4,
+            0,
+            0,
+            4,
+            2,
+            4,
+            3,
+            17,
+            0,
+            1,
+            1
+          ]
+        },
+        "mean_entropy_nats": {
+          "roles": 1.270919919013977,
+          "slots": 2.0222952365875244,
+          "payload": 3.398376941680908
+        },
+        "roles_used": 4,
+        "slots_used": 8
+      },
+      "chunk_max_error": 7.152557373046875e-07,
+      "state_logical_bytes_batch3": 23040,
+      "state_backing_bytes_batch3": 23040,
+      "optimizer_steps": 0
+    },
+    {
+      "width": 64,
+      "payload_dim": 16,
+      "payload_categories": 8,
+      "parameters": 112006,
+      "payload_gradient_diagnostics": {
+        "local.valhead.weight": {
+          "shape": [
+            8,
+            16
+          ],
+          "gradient_present": true,
+          "gradient_finite": true,
+          "gradient_l2": 0.0005025457357987761,
+          "gradient_nonzero_fraction": 1.0
+        },
+        "payload_map.0.weight": {
+          "shape": [
+            16,
+            8
+          ],
+          "gradient_present": true,
+          "gradient_finite": true,
+          "gradient_l2": 0.0005030959728173912,
+          "gradient_nonzero_fraction": 1.0
+        },
+        "payload_map.1.weight": {
+          "shape": [
+            16,
+            8
+          ],
+          "gradient_present": true,
+          "gradient_finite": true,
+          "gradient_l2": 0.00043112077401019633,
+          "gradient_nonzero_fraction": 1.0
+        }
+      },
+      "all_parameter_tensor_gradients_present_finite": true,
+      "zero_gradient_tensors_on_probe": [],
+      "routing_summary": {
+        "scope": "input router, forward direction only; not OCR quality",
+        "role_order": [
+          "background",
+          "write",
+          "read",
+          "erase"
+        ],
+        "valid_feature_tokens": 111,
+        "counts": {
+          "roles": [
+            31,
+            28,
+            24,
+            28
+          ],
+          "slots": [
+            8,
+            28,
+            13,
+            16,
+            11,
+            27,
+            1,
+            7
+          ],
+          "payload": [
+            18,
+            32,
+            2,
+            2,
+            2,
+            5,
+            22,
+            28
+          ]
+        },
+        "mean_entropy_nats": {
+          "roles": 1.2719486951828003,
+          "slots": 2.031524896621704,
+          "payload": 2.0241425037384033
+        },
+        "roles_used": 4,
+        "slots_used": 8
+      },
+      "chunk_max_error": 7.152557373046875e-07,
+      "state_logical_bytes_batch3": 13824,
+      "state_backing_bytes_batch3": 13824,
+      "optimizer_steps": 0
+    },
+    {
+      "width": 64,
+      "payload_dim": 16,
+      "payload_categories": 32,
+      "parameters": 113182,
+      "payload_gradient_diagnostics": {
+        "local.valhead.weight": {
+          "shape": [
+            32,
+            16
+          ],
+          "gradient_present": true,
+          "gradient_finite": true,
+          "gradient_l2": 0.00021372393530327827,
+          "gradient_nonzero_fraction": 1.0
+        },
+        "payload_map.0.weight": {
+          "shape": [
+            16,
+            32
+          ],
+          "gradient_present": true,
+          "gradient_finite": true,
+          "gradient_l2": 0.00018644926603883505,
+          "gradient_nonzero_fraction": 1.0
+        },
+        "payload_map.1.weight": {
+          "shape": [
+            16,
+            32
+          ],
+          "gradient_present": true,
+          "gradient_finite": true,
+          "gradient_l2": 0.00020447316637728363,
+          "gradient_nonzero_fraction": 1.0
+        }
+      },
+      "all_parameter_tensor_gradients_present_finite": true,
+      "zero_gradient_tensors_on_probe": [],
+      "routing_summary": {
+        "scope": "input router, forward direction only; not OCR quality",
+        "role_order": [
+          "background",
+          "write",
+          "read",
+          "erase"
+        ],
+        "valid_feature_tokens": 111,
+        "counts": {
+          "roles": [
+            34,
+            22,
+            29,
+            26
+          ],
+          "slots": [
+            13,
+            3,
+            13,
+            27,
+            16,
+            18,
+            20,
+            1
+          ],
+          "payload": [
+            2,
+            0,
+            3,
+            1,
+            0,
+            2,
+            1,
+            5,
+            3,
+            0,
+            8,
+            13,
+            0,
+            3,
+            8,
+            8,
+            2,
+            4,
+            2,
+            1,
+            3,
+            4,
+            7,
+            3,
+            0,
+            3,
+            0,
+            8,
+            8,
+            0,
+            0,
+            9
+          ]
+        },
+        "mean_entropy_nats": {
+          "roles": 1.2732936143875122,
+          "slots": 2.0249922275543213,
+          "payload": 3.3960142135620117
+        },
+        "roles_used": 4,
+        "slots_used": 8
+      },
+      "chunk_max_error": 7.152557373046875e-07,
+      "state_logical_bytes_batch3": 13824,
+      "state_backing_bytes_batch3": 13824,
+      "optimizer_steps": 0
+    }
+  ],
+  "neck_checks": [
+    {
+      "name": "tiny",
+      "budget": 39920,
+      "headroom": 1442,
+      "count": {
+        "config": {
+          "input_width": 160,
+          "output_width": 80,
+          "mixer": {
+            "width": 32,
+            "layers": 2,
+            "ff_ratio": 3,
+            "ff_widths": null,
+            "slots": 8,
+            "background_key_dim": 8,
+            "payload_dim": 8,
+            "payload_categories": 8,
+            "local_hidden": null,
+            "local_latent": null,
+            "unified_side": false,
+            "side_dim": 8,
+            "direction": "bidirectional",
+            "retain_legacy_unused_prefix": false,
+            "residual_init_scale": true
+          },
+          "bridge_bias": false
+        },
+        "parameters": 38478,
+        "mixer_parameters": 30798,
+        "bridge_parameters": 7680,
+        "full_classifier_included": false,
+        "alphabet_or_head_changed": false,
+        "quality_claim": false,
+        "mixer_receipt": {
+          "identity": "COMPACT-OCR-002/COG-SCALED",
+          "config": {
+            "width": 32,
+            "layers": 2,
+            "ff_ratio": 3,
+            "ff_widths": null,
+            "slots": 8,
+            "background_key_dim": 8,
+            "payload_dim": 8,
+            "payload_categories": 8,
+            "local_hidden": null,
+            "local_latent": null,
+            "unified_side": false,
+            "side_dim": 8,
+            "direction": "bidirectional",
+            "retain_legacy_unused_prefix": false,
+            "residual_init_scale": true
+          },
+          "parameters": 30798,
+          "trainable_parameters": 30798,
+          "feed_forward_parameters": 12544,
+          "feed_forward_fraction": 0.4072991752711215,
+          "known_unused_parameters": 0,
+          "structurally_active_parameters": 30798,
+          "core_passes": 2,
+          "causal_state_elements_per_sample": 448,
+          "causal_state_fp32_bytes_per_sample": 1792,
+          "persistent_state_supported": false,
+          "includes_image_frontend_or_readout": false,
+          "quality_or_measured_speed_claim": false
+        }
+      },
+      "padded_vs_single_max_error": 3.5762786865234375e-07,
+      "nan_inf_padding_forward_and_backward_isolated": true,
+      "all_parameter_tensor_gradients_present_finite": true,
+      "zero_gradient_tensors_on_probe": [],
+      "input_projection_gradient": {
+        "shape": [
+          32,
+          160
+        ],
+        "gradient_present": true,
+        "gradient_finite": true,
+        "gradient_l2": 0.12390509992837906,
+        "gradient_nonzero_fraction": 1.0
+      },
+      "output_projection_gradient": {
+        "shape": [
+          80,
+          32
+        ],
+        "gradient_present": true,
+        "gradient_finite": true,
+        "gradient_l2": 0.0588153637945652,
+        "gradient_nonzero_fraction": 1.0
+      },
+      "optimizer_steps": 0
+    },
+    {
+      "name": "small",
+      "budget": 327000,
+      "headroom": 13170,
+      "count": {
+        "config": {
+          "input_width": 384,
+          "output_width": 120,
+          "mixer": {
+            "width": 96,
+            "layers": 2,
+            "ff_ratio": 3,
+            "ff_widths": null,
+            "slots": 8,
+            "background_key_dim": 24,
+            "payload_dim": 16,
+            "payload_categories": 16,
+            "local_hidden": null,
+            "local_latent": null,
+            "unified_side": false,
+            "side_dim": 8,
+            "direction": "bidirectional",
+            "retain_legacy_unused_prefix": false,
+            "residual_init_scale": true
+          },
+          "bridge_bias": false
+        },
+        "parameters": 313830,
+        "mixer_parameters": 265446,
+        "bridge_parameters": 48384,
+        "full_classifier_included": false,
+        "alphabet_or_head_changed": false,
+        "quality_claim": false,
+        "mixer_receipt": {
+          "identity": "COMPACT-OCR-002/COG-SCALED",
+          "config": {
+            "width": 96,
+            "layers": 2,
+            "ff_ratio": 3,
+            "ff_widths": null,
+            "slots": 8,
+            "background_key_dim": 24,
+            "payload_dim": 16,
+            "payload_categories": 16,
+            "local_hidden": null,
+            "local_latent": null,
+            "unified_side": false,
+            "side_dim": 8,
+            "direction": "bidirectional",
+            "retain_legacy_unused_prefix": false,
+            "residual_init_scale": true
+          },
+          "parameters": 265446,
+          "trainable_parameters": 265446,
+          "feed_forward_parameters": 111360,
+          "feed_forward_fraction": 0.4195203544223684,
+          "known_unused_parameters": 0,
+          "structurally_active_parameters": 265446,
+          "core_passes": 2,
+          "causal_state_elements_per_sample": 1600,
+          "causal_state_fp32_bytes_per_sample": 6400,
+          "persistent_state_supported": false,
+          "includes_image_frontend_or_readout": false,
+          "quality_or_measured_speed_claim": false
+        }
+      },
+      "padded_vs_single_max_error": 3.5762786865234375e-07,
+      "nan_inf_padding_forward_and_backward_isolated": true,
+      "all_parameter_tensor_gradients_present_finite": true,
+      "zero_gradient_tensors_on_probe": [],
+      "input_projection_gradient": {
+        "shape": [
+          96,
+          384
+        ],
+        "gradient_present": true,
+        "gradient_finite": true,
+        "gradient_l2": 0.17632170021533966,
+        "gradient_nonzero_fraction": 1.0
+      },
+      "output_projection_gradient": {
+        "shape": [
+          120,
+          96
+        ],
+        "gradient_present": true,
+        "gradient_finite": true,
+        "gradient_l2": 0.08165604621171951,
+        "gradient_nonzero_fraction": 1.0
+      },
+      "optimizer_steps": 0
+    }
+  ],
+  "count_table": [
+    {
+      "scope": "tiny",
+      "budget": 39920,
+      "width": 32,
+      "layers": 1,
+      "ff_ratio": 2,
+      "key_dim": 8,
+      "payload_dim": 8,
+      "payload_categories": 8,
+      "mixer_parameters": 16909,
+      "bridge_parameters": 7680,
+      "total_parameters": 24589,
+      "headroom": 15331,
+      "within_budget": true,
+      "bridge_bias": false,
+      "bias_enabled_extra_parameters": 112,
+      "core_passes": 2,
+      "full_classifier_parameters_included": false
+    },
+    {
+      "scope": "small",
+      "budget": 327000,
+      "width": 32,
+      "layers": 1,
+      "ff_ratio": 2,
+      "key_dim": 8,
+      "payload_dim": 8,
+      "payload_categories": 8,
+      "mixer_parameters": 16909,
+      "bridge_parameters": 16128,
+      "total_parameters": 33037,
+      "headroom": 293963,
+      "within_budget": true,
+      "bridge_bias": false,
+      "bias_enabled_extra_parameters": 152,
+      "core_passes": 2,
+      "full_classifier_parameters_included": false
+    },
+    {
+      "scope": "tiny",
+      "budget": 39920,
+      "width": 32,
+      "layers": 2,
+      "ff_ratio": 2,
+      "key_dim": 8,
+      "payload_dim": 8,
+      "payload_categories": 8,
+      "mixer_parameters": 26638,
+      "bridge_parameters": 7680,
+      "total_parameters": 34318,
+      "headroom": 5602,
+      "within_budget": true,
+      "bridge_bias": false,
+      "bias_enabled_extra_parameters": 112,
+      "core_passes": 2,
+      "full_classifier_parameters_included": false
+    },
+    {
+      "scope": "small",
+      "budget": 327000,
+      "width": 32,
+      "layers": 2,
+      "ff_ratio": 2,
+      "key_dim": 8,
+      "payload_dim": 8,
+      "payload_categories": 8,
+      "mixer_parameters": 26638,
+      "bridge_parameters": 16128,
+      "total_parameters": 42766,
+      "headroom": 284234,
+      "within_budget": true,
+      "bridge_bias": false,
+      "bias_enabled_extra_parameters": 152,
+      "core_passes": 2,
+      "full_classifier_parameters_included": false
+    },
+    {
+      "scope": "tiny",
+      "budget": 39920,
+      "width": 32,
+      "layers": 2,
+      "ff_ratio": 3,
+      "key_dim": 8,
+      "payload_dim": 8,
+      "payload_categories": 8,
+      "mixer_parameters": 30798,
+      "bridge_parameters": 7680,
+      "total_parameters": 38478,
+      "headroom": 1442,
+      "within_budget": true,
+      "bridge_bias": false,
+      "bias_enabled_extra_parameters": 112,
+      "core_passes": 2,
+      "full_classifier_parameters_included": false
+    },
+    {
+      "scope": "small",
+      "budget": 327000,
+      "width": 32,
+      "layers": 2,
+      "ff_ratio": 3,
+      "key_dim": 8,
+      "payload_dim": 8,
+      "payload_categories": 8,
+      "mixer_parameters": 30798,
+      "bridge_parameters": 16128,
+      "total_parameters": 46926,
+      "headroom": 280074,
+      "within_budget": true,
+      "bridge_bias": false,
+      "bias_enabled_extra_parameters": 152,
+      "core_passes": 2,
+      "full_classifier_parameters_included": false
+    },
+    {
+      "scope": "tiny",
+      "budget": 39920,
+      "width": 32,
+      "layers": 2,
+      "ff_ratio": 4,
+      "key_dim": 8,
+      "payload_dim": 8,
+      "payload_categories": 8,
+      "mixer_parameters": 34958,
+      "bridge_parameters": 7680,
+      "total_parameters": 42638,
+      "headroom": -2718,
+      "within_budget": false,
+      "bridge_bias": false,
+      "bias_enabled_extra_parameters": 112,
+      "core_passes": 2,
+      "full_classifier_parameters_included": false
+    },
+    {
+      "scope": "small",
+      "budget": 327000,
+      "width": 32,
+      "layers": 2,
+      "ff_ratio": 4,
+      "key_dim": 8,
+      "payload_dim": 8,
+      "payload_categories": 8,
+      "mixer_parameters": 34958,
+      "bridge_parameters": 16128,
+      "total_parameters": 51086,
+      "headroom": 275914,
+      "within_budget": true,
+      "bridge_bias": false,
+      "bias_enabled_extra_parameters": 152,
+      "core_passes": 2,
+      "full_classifier_parameters_included": false
+    },
+    {
+      "scope": "tiny",
+      "budget": 39920,
+      "width": 48,
+      "layers": 1,
+      "ff_ratio": 2,
+      "key_dim": 12,
+      "payload_dim": 8,
+      "payload_categories": 8,
+      "mixer_parameters": 36929,
+      "bridge_parameters": 11520,
+      "total_parameters": 48449,
+      "headroom": -8529,
+      "within_budget": false,
+      "bridge_bias": false,
+      "bias_enabled_extra_parameters": 128,
+      "core_passes": 2,
+      "full_classifier_parameters_included": false
+    },
+    {
+      "scope": "small",
+      "budget": 327000,
+      "width": 48,
+      "layers": 1,
+      "ff_ratio": 2,
+      "key_dim": 12,
+      "payload_dim": 8,
+      "payload_categories": 8,
+      "mixer_parameters": 36929,
+      "bridge_parameters": 24192,
+      "total_parameters": 61121,
+      "headroom": 265879,
+      "within_budget": true,
+      "bridge_bias": false,
+      "bias_enabled_extra_parameters": 168,
+      "core_passes": 2,
+      "full_classifier_parameters_included": false
+    },
+    {
+      "scope": "tiny",
+      "budget": 39920,
+      "width": 48,
+      "layers": 2,
+      "ff_ratio": 2,
+      "key_dim": 12,
+      "payload_dim": 8,
+      "payload_categories": 8,
+      "mixer_parameters": 58010,
+      "bridge_parameters": 11520,
+      "total_parameters": 69530,
+      "headroom": -29610,
+      "within_budget": false,
+      "bridge_bias": false,
+      "bias_enabled_extra_parameters": 128,
+      "core_passes": 2,
+      "full_classifier_parameters_included": false
+    },
+    {
+      "scope": "small",
+      "budget": 327000,
+      "width": 48,
+      "layers": 2,
+      "ff_ratio": 2,
+      "key_dim": 12,
+      "payload_dim": 8,
+      "payload_categories": 8,
+      "mixer_parameters": 58010,
+      "bridge_parameters": 24192,
+      "total_parameters": 82202,
+      "headroom": 244798,
+      "within_budget": true,
+      "bridge_bias": false,
+      "bias_enabled_extra_parameters": 168,
+      "core_passes": 2,
+      "full_classifier_parameters_included": false
+    },
+    {
+      "scope": "tiny",
+      "budget": 39920,
+      "width": 64,
+      "layers": 1,
+      "ff_ratio": 2,
+      "key_dim": 16,
+      "payload_dim": 8,
+      "payload_categories": 8,
+      "mixer_parameters": 64693,
+      "bridge_parameters": 15360,
+      "total_parameters": 80053,
+      "headroom": -40133,
+      "within_budget": false,
+      "bridge_bias": false,
+      "bias_enabled_extra_parameters": 144,
+      "core_passes": 2,
+      "full_classifier_parameters_included": false
+    },
+    {
+      "scope": "small",
+      "budget": 327000,
+      "width": 64,
+      "layers": 1,
+      "ff_ratio": 2,
+      "key_dim": 16,
+      "payload_dim": 8,
+      "payload_categories": 8,
+      "mixer_parameters": 64693,
+      "bridge_parameters": 32256,
+      "total_parameters": 96949,
+      "headroom": 230051,
+      "within_budget": true,
+      "bridge_bias": false,
+      "bias_enabled_extra_parameters": 184,
+      "core_passes": 2,
+      "full_classifier_parameters_included": false
+    },
+    {
+      "scope": "tiny",
+      "budget": 39920,
+      "width": 64,
+      "layers": 2,
+      "ff_ratio": 2,
+      "key_dim": 16,
+      "payload_dim": 8,
+      "payload_categories": 8,
+      "mixer_parameters": 101478,
+      "bridge_parameters": 15360,
+      "total_parameters": 116838,
+      "headroom": -76918,
+      "within_budget": false,
+      "bridge_bias": false,
+      "bias_enabled_extra_parameters": 144,
+      "core_passes": 2,
+      "full_classifier_parameters_included": false
+    },
+    {
+      "scope": "small",
+      "budget": 327000,
+      "width": 64,
+      "layers": 2,
+      "ff_ratio": 2,
+      "key_dim": 16,
+      "payload_dim": 8,
+      "payload_categories": 8,
+      "mixer_parameters": 101478,
+      "bridge_parameters": 32256,
+      "total_parameters": 133734,
+      "headroom": 193266,
+      "within_budget": true,
+      "bridge_bias": false,
+      "bias_enabled_extra_parameters": 184,
+      "core_passes": 2,
+      "full_classifier_parameters_included": false
+    },
+    {
+      "scope": "tiny",
+      "budget": 39920,
+      "width": 64,
+      "layers": 4,
+      "ff_ratio": 3,
+      "key_dim": 16,
+      "payload_dim": 8,
+      "payload_categories": 8,
+      "mixer_parameters": 208072,
+      "bridge_parameters": 15360,
+      "total_parameters": 223432,
+      "headroom": -183512,
+      "within_budget": false,
+      "bridge_bias": false,
+      "bias_enabled_extra_parameters": 144,
+      "core_passes": 2,
+      "full_classifier_parameters_included": false
+    },
+    {
+      "scope": "small",
+      "budget": 327000,
+      "width": 64,
+      "layers": 4,
+      "ff_ratio": 3,
+      "key_dim": 16,
+      "payload_dim": 8,
+      "payload_categories": 8,
+      "mixer_parameters": 208072,
+      "bridge_parameters": 32256,
+      "total_parameters": 240328,
+      "headroom": 86672,
+      "within_budget": true,
+      "bridge_bias": false,
+      "bias_enabled_extra_parameters": 184,
+      "core_passes": 2,
+      "full_classifier_parameters_included": false
+    },
+    {
+      "scope": "tiny",
+      "budget": 39920,
+      "width": 64,
+      "layers": 4,
+      "ff_ratio": 4,
+      "key_dim": 16,
+      "payload_dim": 8,
+      "payload_categories": 8,
+      "mixer_parameters": 241096,
+      "bridge_parameters": 15360,
+      "total_parameters": 256456,
+      "headroom": -216536,
+      "within_budget": false,
+      "bridge_bias": false,
+      "bias_enabled_extra_parameters": 144,
+      "core_passes": 2,
+      "full_classifier_parameters_included": false
+    },
+    {
+      "scope": "small",
+      "budget": 327000,
+      "width": 64,
+      "layers": 4,
+      "ff_ratio": 4,
+      "key_dim": 16,
+      "payload_dim": 8,
+      "payload_categories": 8,
+      "mixer_parameters": 241096,
+      "bridge_parameters": 32256,
+      "total_parameters": 273352,
+      "headroom": 53648,
+      "within_budget": true,
+      "bridge_bias": false,
+      "bias_enabled_extra_parameters": 184,
+      "core_passes": 2,
+      "full_classifier_parameters_included": false
+    },
+    {
+      "scope": "tiny",
+      "budget": 39920,
+      "width": 80,
+      "layers": 3,
+      "ff_ratio": 3,
+      "key_dim": 20,
+      "payload_dim": 16,
+      "payload_categories": 16,
+      "mixer_parameters": 257155,
+      "bridge_parameters": 19200,
+      "total_parameters": 276355,
+      "headroom": -236435,
+      "within_budget": false,
+      "bridge_bias": false,
+      "bias_enabled_extra_parameters": 160,
+      "core_passes": 2,
+      "full_classifier_parameters_included": false
+    },
+    {
+      "scope": "small",
+      "budget": 327000,
+      "width": 80,
+      "layers": 3,
+      "ff_ratio": 3,
+      "key_dim": 20,
+      "payload_dim": 16,
+      "payload_categories": 16,
+      "mixer_parameters": 257155,
+      "bridge_parameters": 40320,
+      "total_parameters": 297475,
+      "headroom": 29525,
+      "within_budget": true,
+      "bridge_bias": false,
+      "bias_enabled_extra_parameters": 200,
+      "core_passes": 2,
+      "full_classifier_parameters_included": false
+    },
+    {
+      "scope": "tiny",
+      "budget": 39920,
+      "width": 80,
+      "layers": 4,
+      "ff_ratio": 2,
+      "key_dim": 20,
+      "payload_dim": 16,
+      "payload_categories": 16,
+      "mixer_parameters": 276844,
+      "bridge_parameters": 19200,
+      "total_parameters": 296044,
+      "headroom": -256124,
+      "within_budget": false,
+      "bridge_bias": false,
+      "bias_enabled_extra_parameters": 160,
+      "core_passes": 2,
+      "full_classifier_parameters_included": false
+    },
+    {
+      "scope": "small",
+      "budget": 327000,
+      "width": 80,
+      "layers": 4,
+      "ff_ratio": 2,
+      "key_dim": 20,
+      "payload_dim": 16,
+      "payload_categories": 16,
+      "mixer_parameters": 276844,
+      "bridge_parameters": 40320,
+      "total_parameters": 317164,
+      "headroom": 9836,
+      "within_budget": true,
+      "bridge_bias": false,
+      "bias_enabled_extra_parameters": 200,
+      "core_passes": 2,
+      "full_classifier_parameters_included": false
+    },
+    {
+      "scope": "tiny",
+      "budget": 39920,
+      "width": 96,
+      "layers": 2,
+      "ff_ratio": 2,
+      "key_dim": 24,
+      "payload_dim": 16,
+      "payload_categories": 16,
+      "mixer_parameters": 228390,
+      "bridge_parameters": 23040,
+      "total_parameters": 251430,
+      "headroom": -211510,
+      "within_budget": false,
+      "bridge_bias": false,
+      "bias_enabled_extra_parameters": 176,
+      "core_passes": 2,
+      "full_classifier_parameters_included": false
+    },
+    {
+      "scope": "small",
+      "budget": 327000,
+      "width": 96,
+      "layers": 2,
+      "ff_ratio": 2,
+      "key_dim": 24,
+      "payload_dim": 16,
+      "payload_categories": 16,
+      "mixer_parameters": 228390,
+      "bridge_parameters": 48384,
+      "total_parameters": 276774,
+      "headroom": 50226,
+      "within_budget": true,
+      "bridge_bias": false,
+      "bias_enabled_extra_parameters": 216,
+      "core_passes": 2,
+      "full_classifier_parameters_included": false
+    },
+    {
+      "scope": "tiny",
+      "budget": 39920,
+      "width": 96,
+      "layers": 2,
+      "ff_ratio": 3,
+      "key_dim": 24,
+      "payload_dim": 16,
+      "payload_categories": 16,
+      "mixer_parameters": 265446,
+      "bridge_parameters": 23040,
+      "total_parameters": 288486,
+      "headroom": -248566,
+      "within_budget": false,
+      "bridge_bias": false,
+      "bias_enabled_extra_parameters": 176,
+      "core_passes": 2,
+      "full_classifier_parameters_included": false
+    },
+    {
+      "scope": "small",
+      "budget": 327000,
+      "width": 96,
+      "layers": 2,
+      "ff_ratio": 3,
+      "key_dim": 24,
+      "payload_dim": 16,
+      "payload_categories": 16,
+      "mixer_parameters": 265446,
+      "bridge_parameters": 48384,
+      "total_parameters": 313830,
+      "headroom": 13170,
+      "within_budget": true,
+      "bridge_bias": false,
+      "bias_enabled_extra_parameters": 216,
+      "core_passes": 2,
+      "full_classifier_parameters_included": false
+    },
+    {
+      "scope": "tiny",
+      "budget": 39920,
+      "width": 128,
+      "layers": 1,
+      "ff_ratio": 2,
+      "key_dim": 32,
+      "payload_dim": 16,
+      "payload_categories": 16,
+      "mixer_parameters": 255709,
+      "bridge_parameters": 30720,
+      "total_parameters": 286429,
+      "headroom": -246509,
+      "within_budget": false,
+      "bridge_bias": false,
+      "bias_enabled_extra_parameters": 208,
+      "core_passes": 2,
+      "full_classifier_parameters_included": false
+    },
+    {
+      "scope": "small",
+      "budget": 327000,
+      "width": 128,
+      "layers": 1,
+      "ff_ratio": 2,
+      "key_dim": 32,
+      "payload_dim": 16,
+      "payload_categories": 16,
+      "mixer_parameters": 255709,
+      "bridge_parameters": 64512,
+      "total_parameters": 320221,
+      "headroom": 6779,
+      "within_budget": true,
+      "bridge_bias": false,
+      "bias_enabled_extra_parameters": 248,
+      "core_passes": 2,
+      "full_classifier_parameters_included": false
+    }
+  ],
+  "artifact_sha256": {
+    "scaled_cog.py": "a180900ccc523a5748b48a4a02c17b472c1e9949a6707749f9f741f61a9ec6b0",
+    "neck_candidates.py": "4ab3c474ff4cc3917ac8335b9344fbe5398b2b892eec72b48767fd906d6acbc1",
+    "check_neck_candidates.py": "8e932d02d423cb983d77f980d6a2d370903f842547a9192573ff1fa80fc6a8f0",
+    "__init__.py": "23ba5b5bebf239ba86003ac128d9cdf8d351afb1787f1efc90fdff92d3dae33c"
+  }
+}

@@ -1,0 +1,91 @@
+{
+  "validator_sha256": "2ee7f27b01b1196f9c0caa29a4136e318e1aea705102af95a183939d71199f29",
+  "scope": "count-only; not fit authorization",
+  "new_fits": 0,
+  "checks": [
+    {
+      "family": "hh_visual",
+      "target": 1500000,
+      "exit_code": 0,
+      "stdout": "{\"deployed_parameters\": 1499952, \"policy\": \"declared-target-v2\", \"status\": \"PASS_COUNT_ONLY_NOT_TRAINING_AUTHORIZATION\", \"trainable_parameters\": 1499952}\n",
+      "stderr": ""
+    },
+    {
+      "family": "u_visual",
+      "target": 1500000,
+      "exit_code": 0,
+      "stdout": "{\"deployed_parameters\": 1500001, \"policy\": \"declared-target-v2\", \"status\": \"PASS_COUNT_ONLY_NOT_TRAINING_AUTHORIZATION\", \"trainable_parameters\": 1500001}\n",
+      "stderr": ""
+    },
+    {
+      "family": "gru",
+      "target": 1500000,
+      "exit_code": 0,
+      "stdout": "{\"deployed_parameters\": 1499927, \"policy\": \"declared-target-v2\", \"status\": \"PASS_COUNT_ONLY_NOT_TRAINING_AUTHORIZATION\", \"trainable_parameters\": 1499927}\n",
+      "stderr": ""
+    },
+    {
+      "family": "attention",
+      "target": 1500000,
+      "exit_code": 0,
+      "stdout": "{\"deployed_parameters\": 1500057, \"policy\": \"declared-target-v2\", \"status\": \"PASS_COUNT_ONLY_NOT_TRAINING_AUTHORIZATION\", \"trainable_parameters\": 1500057}\n",
+      "stderr": ""
+    },
+    {
+      "family": "conv_ctc",
+      "target": 1500000,
+      "exit_code": 0,
+      "stdout": "{\"deployed_parameters\": 1500059, \"policy\": \"declared-target-v2\", \"status\": \"PASS_COUNT_ONLY_NOT_TRAINING_AUTHORIZATION\", \"trainable_parameters\": 1500059}\n",
+      "stderr": ""
+    },
+    {
+      "family": "hh_visual",
+      "target": 8000000,
+      "exit_code": 0,
+      "stdout": "{\"deployed_parameters\": 7999996, \"policy\": \"declared-target-v2\", \"status\": \"PASS_COUNT_ONLY_NOT_TRAINING_AUTHORIZATION\", \"trainable_parameters\": 7999996}\n",
+      "stderr": ""
+    },
+    {
+      "family": "u_visual",
+      "target": 8000000,
+      "exit_code": 0,
+      "stdout": "{\"deployed_parameters\": 8000045, \"policy\": \"declared-target-v2\", \"status\": \"PASS_COUNT_ONLY_NOT_TRAINING_AUTHORIZATION\", \"trainable_parameters\": 8000045}\n",
+      "stderr": ""
+    },
+    {
+      "family": "gru",
+      "target": 8000000,
+      "exit_code": 0,
+      "stdout": "{\"deployed_parameters\": 7999971, \"policy\": \"declared-target-v2\", \"status\": \"PASS_COUNT_ONLY_NOT_TRAINING_AUTHORIZATION\", \"trainable_parameters\": 7999971}\n",
+      "stderr": ""
+    },
+    {
+      "family": "attention",
+      "target": 8000000,
+      "exit_code": 0,
+      "stdout": "{\"deployed_parameters\": 8000101, \"policy\": \"declared-target-v2\", \"status\": \"PASS_COUNT_ONLY_NOT_TRAINING_AUTHORIZATION\", \"trainable_parameters\": 8000101}\n",
+      "stderr": ""
+    },
+    {
+      "family": "conv_ctc",
+      "target": 8000000,
+      "exit_code": 0,
+      "stdout": "{\"deployed_parameters\": 8000103, \"policy\": \"declared-target-v2\", \"status\": \"PASS_COUNT_ONLY_NOT_TRAINING_AUTHORIZATION\", \"trainable_parameters\": 8000103}\n",
+      "stderr": ""
+    }
+  ],
+  "draft_preflight_rejections": [
+    {
+      "target": 1500000,
+      "exit_code": 2,
+      "stdout": "",
+      "stderr": "RESEARCH_PARITY_HARD_FAILURE: V2 scale must be registered before any optimization\n"
+    },
+    {
+      "target": 8000000,
+      "exit_code": 2,
+      "stdout": "",
+      "stderr": "RESEARCH_PARITY_HARD_FAILURE: V2 scale must be registered before any optimization\n"
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "schema": "ocr-cpu-baseline-protocol.v1",
+  "study_id": "ocr-tesseract-cord-validation-2026-12-02",
+  "status": "PREPARED_NOT_EXECUTED_OR_SCIENTIFICALLY_QUALIFIED",
+  "standalone_run_cli": "DISABLED_PENDING_PROTECTED_EXECUTOR_INTEGRATION; no override",
+  "internal_backend": "Draft callable retained for constructed fixtures and future qualified integration; not a security sandbox",
+  "experiment_kind": "evaluation",
+  "hypothesis": "Measure a fixed stock CPU OCR reference on the exact historical CORD validation crops; no superiority hypothesis or parameter-matched claim.",
+  "split": "validation",
+  "archive_sha256": "7dd4c52f306c98756997b7dfc7a92aff1b30ade2ef60888b55438b658044c87d",
+  "manifest_sha256": "8f69202910c61f17e2854fc695b91ac44b746febfe8b4fe628bf0615bdaaefe4",
+  "expected_counts": {
+    "regions": 1244,
+    "documents": 100,
+    "gold_characters": 11268,
+    "gold_words": 2236
+  },
+  "order": "unchanged validation_original.jsonl row order; no sampling or limit",
+  "language": "eng",
+  "tesseract_version": "tesseract 5.5.0",
+  "eng_traineddata_sha256": "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2",
+  "oem": 1,
+  "psm": 7,
+  "threads": 1,
+  "preprocessing": "none; original PNG bytes",
+  "output_adapter": "remove exactly one terminal LF; preserve all other characters",
+  "target_normalization": "none",
+  "metrics": [
+    "sum Unicode-character Levenshtein edits / sum reference Unicode-character counts",
+    "sum whitespace-split-token Levenshtein edits / sum reference word counts",
+    "exact prediction-string equality / all 1244 crops"
+  ],
+  "failure_handling": "Every nonzero exit, timeout or invalid UTF-8 counts as an empty prediction; retain raw bytes and errors. Source failures abort before model invocation. Incomplete runs receive no full-corpus score.",
+  "confidence_interval": {
+    "unit": "document",
+    "method": "percentile bootstrap",
+    "replicates": 2000,
+    "seed": 20261202,
+    "level": 0.95
+  },
+  "per_crop_timeout_seconds": 30,
+  "maximum_wall_seconds": 1200,
+  "warmup_runs": 0,
+  "timing": "One CLI process and model load per crop; include image-file I/O. Audit warms the OS file cache. No warm in-process model latency claim.",
+  "pretrained_parameters": "unmatched deployment reference; counts/pretraining exposure not matched to historical trained controls",
+  "prediction_boundary": "Original supplied crop pixels plus fixed OCR options and pretrained English traineddata; no target text, annotation class, target length, word count, prior predictions or other samples.",
+  "test_policy": "TEST not present in the prepared data; any non-validation row or changed membership aborts.",
+  "page_mode": "UNAVAILABLE: starter contains no original page pixels and complete_page_transcription is false for all original validation documents.",
+  "authorization": "This protocol is not permission. Before execution require a reviewed phone_queue evaluation proposal, canonical compute plan, signed independent source/evaluator/ACL preflight and protected evaluation/operator authorization under TAC-OSM governance. No training, scientific evaluation or external dispatch was performed during preparation."
+}

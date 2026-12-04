@@ -1,0 +1,1975 @@
+{
+  "study": "COMPACT-OCR-003",
+  "status": "PASS_CONSTRUCTED_SOURCE_CORRESPONDENCE",
+  "scope": "constructed-pixel actual-source image-to-CTC numerical and gradient equations",
+  "source_commit": "0c52d9e5a968ef304a59f4fb4996a47e063771c6",
+  "source_sha256": {
+    "compact_ocr_v2/__init__.py": "e458c16c863eb35f87b5d5f82cd2f84b15b63d23db67f3a12773c05b4fb8e73d",
+    "compact_ocr_v2/cog/__init__.py": "e651c1dc5bb27fbb4c57cf6b9fc9129d622a6eae0972464ed7e904bf37e55dcc",
+    "compact_ocr_v2/cog/check_neck_candidates.py": "991511ff6aaaa128bb542dc18f9a0483f04937644217b31ad92c3e301fd24e01",
+    "compact_ocr_v2/cog/check_scaled_cog.py": "063a12c5e00a3278951165dd0ba1132773e515a2eb28f95292fcf4f8b7294877",
+    "compact_ocr_v2/cog/neck_candidates.py": "4ab3c474ff4cc3917ac8335b9344fbe5398b2b892eec72b48767fd906d6acbc1",
+    "compact_ocr_v2/cog/scaled_cog.py": "a180900ccc523a5748b48a4a02c17b472c1e9949a6707749f9f741f61a9ec6b0",
+    "compact_ocr_v2/cog/upstream/repair009_model.py": "eaf5ae7973957bc68330fe754a8aa6cdb1199189413fee6995aa749f809e75c8",
+    "compact_ocr_v2/controls.py": "f53106c74c5ec42b8a5bccf151549ba7e816094f97b5fb4e1148986b5ce54fa5",
+    "compact_ocr_v2/data.py": "c1ed0326565decec01f492dfd222b5d8847e441343d93c4a7fe13051d596046d",
+    "compact_ocr_v2/diagnostics/__init__.py": "dbff75cb14e3ba0370caccfcc7e38893822fdb35d335130ed7ae2000d1ae531e",
+    "compact_ocr_v2/diagnostics/check_initial_routes.py": "f479babcd8c608fb944e6a3a38a75fc85aa426a05fc715e6c80a4f7a64646be2",
+    "compact_ocr_v2/diagnostics/check_probe_adapter.py": "4820df7b7d93cd8440f13076fb29708169589a108d882f43540333eeed65edbc",
+    "compact_ocr_v2/diagnostics/probe_adapter.py": "81ab3f19642a364189147b72f5455eac3df0d5794f020fd9fde109105ccc6927",
+    "compact_ocr_v2/diagnostics/routing_probe.py": "d3ba58a8e351f9a886cad213fdd7c976e24856c7b061e8c987d7e15c2c490d08",
+    "compact_ocr_v2/diagnostics/upstream/tac_osm_probe_5f288776/research_interpretation.py": "b374e78488f6699cc9e20e007012885e0af1adb5fea7d128e1f21e5b910234ed",
+    "compact_ocr_v2/diagnostics/upstream/tac_osm_probe_5f288776/research_probe.py": "ff37643ec203373266667dfa4cbdefa0c5f5c6d60cea455807d82253721d42ac",
+    "compact_ocr_v2/diagnostics/upstream/tac_osm_probe_5f288776/research_torch_basics.py": "28f25c2a247520b7143cae152f699b37faf460b2a702217fbd23b8a7430a583a",
+    "compact_ocr_v2/frontend.py": "b65f963256132b0867e4b5f6139549d67fd39b17e9bebb3838de5153cc57bffc",
+    "compact_ocr_v2/inventory.py": "5252d7668017908cd23d64137b0534ce8a3e1214626f43a1df61044d6e284a94",
+    "compact_ocr_v2/models.py": "4a539133779faccd9cc6b98a0bdb1715164c103dbe2c0c48d2bfc1ca5f21f2a3",
+    "compact_ocr_v2/tac/__init__.py": "bce98b01cfad49638374120bcf41e1f7b0e9a074363248c003a097f2e42dc800",
+    "compact_ocr_v2/tac/check_math_reference.py": "0cfb97918bbeb23ac8fc5d62615a94a9a6d8f945e4d9790421f92a4b201b45cf",
+    "compact_ocr_v2/tac/check_narrow_necks.py": "7849b0fc75ad72321ec6c6f12060da24db9b20f0d13acba372dabbb67a59c3f7",
+    "compact_ocr_v2/tac/check_tac_visual_mixer.py": "34b82e77ba2fedddc548e61c6ad4a9011053eecc2fe9e7ca88800a2bc65ff30c",
+    "compact_ocr_v2/tac/math_reference.py": "de8e81a0150ac9dd6c567fb74ab18c9ac6bc87020ba5c8f133533c3003019c1b",
+    "compact_ocr_v2/tac/tac_visual_mixer.py": "fdebb759b1cba8900c6e27b370ec8f99f9560abdf7079bddb56ae14672badd74",
+    "compact_ocr_v2/tac/upstream/langcache104/kernels.py": "1c2782bbaaac7aa54722f420bbbad8c5215f260ed591a6cef154c0540f41b8d1",
+    "compact_ocr_v2/tac/upstream/langcache104/model.py": "84507fd17ace7eb2e880d5f15ee7a3a80c41543041eee103ca926966bcd1e882",
+    "compact_ocr_v2/training_v2.py": "622043991ac2c1e9a2a6d6e83406e2e26ac7e5e70ecff2d8dbbda6250f9d54bf"
+  },
+  "python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+  "pinned_lcnet_source_sha256": "dae2a29e240035df885a6b8516f8b4078931920b92246634974571701acb2e02",
+  "reference_sha256": "0a18916d71453f512a464b1f3bc49bd34f677137edb9f4f4ca7251027541c1ef",
+  "checker_sha256": "77c1d85ccdb6b44bc6be601539e6f738dc993e3f4348318cf38361ccbe880b3e",
+  "torch": "2.9.1+cpu",
+  "transformers": "5.25.0",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "threads": 1,
+  "tolerances_registered_before_execution": {
+    "float64": {
+      "atol": 1e-07,
+      "rtol": 1e-05
+    },
+    "float32": {
+      "atol": 0.0002,
+      "rtol": 0.002
+    }
+  },
+  "image_widths": [
+    25,
+    37
+  ],
+  "allocated_width": 41,
+  "constructed_target_ids": [
+    [
+      2,
+      2
+    ],
+    [
+      3,
+      4
+    ]
+  ],
+  "optimizer_steps": 0,
+  "real_ocr_samples_scored": 0,
+  "whole_model_lean_proof": "OPEN",
+  "cuda_correspondence": "OPEN",
+  "production_guard_equivalence": "OUT_OF_SCOPE",
+  "shared_arithmetic_primitives": "PyTorch tensor operations, convolutions and elementary functions",
+  "rows": [
+    {
+      "config": {
+        "size": "tiny",
+        "family": "cog",
+        "track": "publisher_alphabet",
+        "width": 32,
+        "layers": 2,
+        "ff_width": 96,
+        "key_dim": 8,
+        "value_dim": 8,
+        "seed": 6201,
+        "side_dim": 8,
+        "slots": 8,
+        "heads": 4,
+        "horizontal_pool": 1
+      },
+      "dtype": "float32",
+      "status": "PASS_CONSTRUCTED_SOURCE_CORRESPONDENCE",
+      "forward_error": {
+        "max_absolute": 1.1444091796875e-05,
+        "l2_relative": 1.5789315455094766e-07
+      },
+      "ctc_loss_absolute_error": 7.62939453125e-06,
+      "gradient_max_absolute_error": 0.000392913818359375,
+      "gradient_max_error_tensor": "frontend.backbone.encoder.blocks.0.blocks.0.token_squeeze_excitation.convolutions.0.weight",
+      "gradient_tolerance_failures": [],
+      "parameter_gradient_tensors_compared": 166,
+      "parameter_gradient_elements_compared": 1105260,
+      "zero_gradient_tensors": [],
+      "padding_gradient_max": 0.0,
+      "eval_forward_error": {
+        "max_absolute": 1.1444091796875e-05,
+        "l2_relative": 1.5789315455094766e-07
+      }
+    },
+    {
+      "config": {
+        "size": "tiny",
+        "family": "cog",
+        "track": "publisher_alphabet",
+        "width": 32,
+        "layers": 2,
+        "ff_width": 96,
+        "key_dim": 8,
+        "value_dim": 8,
+        "seed": 6201,
+        "side_dim": 8,
+        "slots": 8,
+        "heads": 4,
+        "horizontal_pool": 1
+      },
+      "dtype": "float64",
+      "status": "PASS_CONSTRUCTED_SOURCE_CORRESPONDENCE",
+      "forward_error": {
+        "max_absolute": 3.019806626980426e-14,
+        "l2_relative": 3.2725523446042603e-16
+      },
+      "ctc_loss_absolute_error": 1.4210854715202004e-14,
+      "gradient_max_absolute_error": 6.750155989720952e-13,
+      "gradient_max_error_tensor": "frontend.backbone.encoder.blocks.0.blocks.0.token_squeeze_excitation.convolutions.0.weight",
+      "gradient_tolerance_failures": [],
+      "parameter_gradient_tensors_compared": 166,
+      "parameter_gradient_elements_compared": 1105260,
+      "zero_gradient_tensors": [],
+      "padding_gradient_max": 0.0,
+      "eval_forward_error": {
+        "max_absolute": 3.019806626980426e-14,
+        "l2_relative": 3.2725523446042603e-16
+      }
+    },
+    {
+      "config": {
+        "size": "tiny",
+        "family": "cog_unified",
+        "track": "publisher_alphabet",
+        "width": 32,
+        "layers": 2,
+        "ff_width": 96,
+        "key_dim": 8,
+        "value_dim": 8,
+        "seed": 6201,
+        "side_dim": 8,
+        "slots": 8,
+        "heads": 4,
+        "horizontal_pool": 1
+      },
+      "dtype": "float32",
+      "status": "PASS_CONSTRUCTED_SOURCE_CORRESPONDENCE",
+      "forward_error": {
+        "max_absolute": 1.049041748046875e-05,
+        "l2_relative": 1.5686134702264098e-07
+      },
+      "ctc_loss_absolute_error": 0.0,
+      "gradient_max_absolute_error": 0.00042724609375,
+      "gradient_max_error_tensor": "frontend.backbone.encoder.blocks.3.blocks.0.channel_conv2.normalization.bias",
+      "gradient_tolerance_failures": [],
+      "parameter_gradient_tensors_compared": 184,
+      "parameter_gradient_elements_compared": 1107714,
+      "zero_gradient_tensors": [
+        "neck.mixer.sides.0.axes",
+        "neck.mixer.sides.0.initial",
+        "neck.mixer.sides.0.norm.weight",
+        "neck.mixer.sides.0.norm.bias",
+        "neck.mixer.sides.0.inp.weight",
+        "neck.mixer.sides.0.inp.bias",
+        "neck.mixer.sides.0.action.weight",
+        "neck.mixer.sides.0.action.bias",
+        "neck.mixer.sides.1.axes",
+        "neck.mixer.sides.1.initial",
+        "neck.mixer.sides.1.norm.weight",
+        "neck.mixer.sides.1.norm.bias",
+        "neck.mixer.sides.1.inp.weight",
+        "neck.mixer.sides.1.inp.bias",
+        "neck.mixer.sides.1.action.weight",
+        "neck.mixer.sides.1.action.bias"
+      ],
+      "padding_gradient_max": 0.0,
+      "eval_forward_error": {
+        "max_absolute": 1.049041748046875e-05,
+        "l2_relative": 1.5686134702264098e-07
+      }
+    },
+    {
+      "config": {
+        "size": "tiny",
+        "family": "cog_unified",
+        "track": "publisher_alphabet",
+        "width": 32,
+        "layers": 2,
+        "ff_width": 96,
+        "key_dim": 8,
+        "value_dim": 8,
+        "seed": 6201,
+        "side_dim": 8,
+        "slots": 8,
+        "heads": 4,
+        "horizontal_pool": 1
+      },
+      "dtype": "float64",
+      "status": "PASS_CONSTRUCTED_SOURCE_CORRESPONDENCE",
+      "forward_error": {
+        "max_absolute": 2.1316282072803006e-14,
+        "l2_relative": 3.000747438143623e-16
+      },
+      "ctc_loss_absolute_error": 7.105427357601002e-15,
+      "gradient_max_absolute_error": 1.0231815394945443e-12,
+      "gradient_max_error_tensor": "frontend.backbone.encoder.blocks.3.blocks.0.channel_conv2.normalization.bias",
+      "gradient_tolerance_failures": [],
+      "parameter_gradient_tensors_compared": 184,
+      "parameter_gradient_elements_compared": 1107714,
+      "zero_gradient_tensors": [
+        "neck.mixer.sides.0.axes",
+        "neck.mixer.sides.0.initial",
+        "neck.mixer.sides.0.norm.weight",
+        "neck.mixer.sides.0.norm.bias",
+        "neck.mixer.sides.0.inp.weight",
+        "neck.mixer.sides.0.inp.bias",
+        "neck.mixer.sides.0.action.weight",
+        "neck.mixer.sides.0.action.bias",
+        "neck.mixer.sides.1.axes",
+        "neck.mixer.sides.1.initial",
+        "neck.mixer.sides.1.norm.weight",
+        "neck.mixer.sides.1.norm.bias",
+        "neck.mixer.sides.1.inp.weight",
+        "neck.mixer.sides.1.inp.bias",
+        "neck.mixer.sides.1.action.weight",
+        "neck.mixer.sides.1.action.bias"
+      ],
+      "padding_gradient_max": 0.0,
+      "eval_forward_error": {
+        "max_absolute": 2.1316282072803006e-14,
+        "l2_relative": 3.000747438143623e-16
+      }
+    },
+    {
+      "config": {
+        "size": "tiny",
+        "family": "tac",
+        "track": "publisher_alphabet",
+        "width": 48,
+        "layers": 1,
+        "ff_width": 96,
+        "key_dim": 4,
+        "value_dim": 6,
+        "seed": 6201,
+        "side_dim": 8,
+        "slots": 8,
+        "heads": 2,
+        "horizontal_pool": 1
+      },
+      "dtype": "float32",
+      "status": "PASS_CONSTRUCTED_SOURCE_CORRESPONDENCE",
+      "forward_error": {
+        "max_absolute": 8.58306884765625e-06,
+        "l2_relative": 1.360566983521494e-07
+      },
+      "ctc_loss_absolute_error": 0.0,
+      "gradient_max_absolute_error": 0.0002899169921875,
+      "gradient_max_error_tensor": "frontend.backbone.encoder.blocks.3.blocks.0.channel_conv2.normalization.bias",
+      "gradient_tolerance_failures": [],
+      "parameter_gradient_tensors_compared": 127,
+      "parameter_gradient_elements_compared": 1105930,
+      "zero_gradient_tensors": [],
+      "padding_gradient_max": 0.0,
+      "eval_forward_error": {
+        "max_absolute": 8.58306884765625e-06,
+        "l2_relative": 1.360566983521494e-07
+      }
+    },
+    {
+      "config": {
+        "size": "tiny",
+        "family": "tac",
+        "track": "publisher_alphabet",
+        "width": 48,
+        "layers": 1,
+        "ff_width": 96,
+        "key_dim": 4,
+        "value_dim": 6,
+        "seed": 6201,
+        "side_dim": 8,
+        "slots": 8,
+        "heads": 2,
+        "horizontal_pool": 1
+      },
+      "dtype": "float64",
+      "status": "PASS_CONSTRUCTED_SOURCE_CORRESPONDENCE",
+      "forward_error": {
+        "max_absolute": 2.5757174171303632e-14,
+        "l2_relative": 2.847001607072501e-16
+      },
+      "ctc_loss_absolute_error": 7.105427357601002e-15,
+      "gradient_max_absolute_error": 3.232969447708456e-13,
+      "gradient_max_error_tensor": "frontend.backbone.encoder.blocks.3.blocks.0.channel_conv2.normalization.bias",
+      "gradient_tolerance_failures": [],
+      "parameter_gradient_tensors_compared": 127,
+      "parameter_gradient_elements_compared": 1105930,
+      "zero_gradient_tensors": [],
+      "padding_gradient_max": 0.0,
+      "eval_forward_error": {
+        "max_absolute": 2.5757174171303632e-14,
+        "l2_relative": 2.847001607072501e-16
+      }
+    },
+    {
+      "config": {
+        "size": "tiny",
+        "family": "bigru",
+        "track": "publisher_alphabet",
+        "width": 48,
+        "layers": 1,
+        "ff_width": 144,
+        "key_dim": 8,
+        "value_dim": 8,
+        "seed": 6201,
+        "side_dim": 8,
+        "slots": 8,
+        "heads": 4,
+        "horizontal_pool": 1
+      },
+      "dtype": "float32",
+      "status": "PASS_CONSTRUCTED_SOURCE_CORRESPONDENCE",
+      "forward_error": {
+        "max_absolute": 6.67572021484375e-06,
+        "l2_relative": 1.1886421447115936e-07
+      },
+      "ctc_loss_absolute_error": 0.0,
+      "gradient_max_absolute_error": 0.0001125335693359375,
+      "gradient_max_error_tensor": "frontend.backbone.encoder.blocks.3.blocks.0.channel_conv2.normalization.bias",
+      "gradient_tolerance_failures": [],
+      "parameter_gradient_tensors_compared": 116,
+      "parameter_gradient_elements_compared": 1105614,
+      "zero_gradient_tensors": [],
+      "padding_gradient_max": 0.0,
+      "eval_forward_error": {
+        "max_absolute": 6.67572021484375e-06,
+        "l2_relative": 1.1886421447115936e-07
+      }
+    },
+    {
+      "config": {
+        "size": "tiny",
+        "family": "bigru",
+        "track": "publisher_alphabet",
+        "width": 48,
+        "layers": 1,
+        "ff_width": 144,
+        "key_dim": 8,
+        "value_dim": 8,
+        "seed": 6201,
+        "side_dim": 8,
+        "slots": 8,
+        "heads": 4,
+        "horizontal_pool": 1
+      },
+      "dtype": "float64",
+      "status": "PASS_CONSTRUCTED_SOURCE_CORRESPONDENCE",
+      "forward_error": {
+        "max_absolute": 1.7763568394002505e-14,
+        "l2_relative": 2.677123789023097e-16
+      },
+      "ctc_loss_absolute_error": 7.105427357601002e-15,
+      "gradient_max_absolute_error": 2.433608869978343e-13,
+      "gradient_max_error_tensor": "frontend.backbone.encoder.blocks.3.blocks.0.channel_conv2.normalization.bias",
+      "gradient_tolerance_failures": [],
+      "parameter_gradient_tensors_compared": 116,
+      "parameter_gradient_elements_compared": 1105614,
+      "zero_gradient_tensors": [],
+      "padding_gradient_max": 0.0,
+      "eval_forward_error": {
+        "max_absolute": 1.7763568394002505e-14,
+        "l2_relative": 2.677123789023097e-16
+      }
+    },
+    {
+      "config": {
+        "size": "tiny",
+        "family": "attention",
+        "track": "publisher_alphabet",
+        "width": 48,
+        "layers": 1,
+        "ff_width": 192,
+        "key_dim": 8,
+        "value_dim": 8,
+        "seed": 6201,
+        "side_dim": 8,
+        "slots": 8,
+        "heads": 4,
+        "horizontal_pool": 1
+      },
+      "dtype": "float32",
+      "status": "PASS_CONSTRUCTED_SOURCE_CORRESPONDENCE",
+      "forward_error": {
+        "max_absolute": 7.62939453125e-06,
+        "l2_relative": 1.20324273211736e-07
+      },
+      "ctc_loss_absolute_error": 0.0,
+      "gradient_max_absolute_error": 0.00052642822265625,
+      "gradient_max_error_tensor": "frontend.backbone.encoder.blocks.0.blocks.0.token_squeeze_excitation.convolutions.0.weight",
+      "gradient_tolerance_failures": [],
+      "parameter_gradient_tensors_compared": 110,
+      "parameter_gradient_elements_compared": 1106670,
+      "zero_gradient_tensors": [],
+      "padding_gradient_max": 0.0,
+      "eval_forward_error": {
+        "max_absolute": 7.62939453125e-06,
+        "l2_relative": 1.20324273211736e-07
+      }
+    },
+    {
+      "config": {
+        "size": "tiny",
+        "family": "attention",
+        "track": "publisher_alphabet",
+        "width": 48,
+        "layers": 1,
+        "ff_width": 192,
+        "key_dim": 8,
+        "value_dim": 8,
+        "seed": 6201,
+        "side_dim": 8,
+        "slots": 8,
+        "heads": 4,
+        "horizontal_pool": 1
+      },
+      "dtype": "float64",
+      "status": "PASS_CONSTRUCTED_SOURCE_CORRESPONDENCE",
+      "forward_error": {
+        "max_absolute": 1.9539925233402755e-14,
+        "l2_relative": 2.5782706873701473e-16
+      },
+      "ctc_loss_absolute_error": 3.552713678800501e-15,
+      "gradient_max_absolute_error": 4.121147867408581e-13,
+      "gradient_max_error_tensor": "frontend.backbone.encoder.blocks.0.blocks.0.token_squeeze_excitation.convolutions.2.weight",
+      "gradient_tolerance_failures": [],
+      "parameter_gradient_tensors_compared": 110,
+      "parameter_gradient_elements_compared": 1106670,
+      "zero_gradient_tensors": [],
+      "padding_gradient_max": 0.0,
+      "eval_forward_error": {
+        "max_absolute": 1.9539925233402755e-14,
+        "l2_relative": 2.5782706873701473e-16
+      }
+    },
+    {
+      "config": {
+        "size": "tiny",
+        "family": "conv",
+        "track": "publisher_alphabet",
+        "width": 32,
+        "layers": 4,
+        "ff_width": 96,
+        "key_dim": 8,
+        "value_dim": 8,
+        "seed": 6201,
+        "side_dim": 8,
+        "slots": 8,
+        "heads": 4,
+        "horizontal_pool": 1
+      },
+      "dtype": "float32",
+      "status": "PASS_CONSTRUCTED_SOURCE_CORRESPONDENCE",
+      "forward_error": {
+        "max_absolute": 1.049041748046875e-05,
+        "l2_relative": 1.4121788183274475e-07
+      },
+      "ctc_loss_absolute_error": 3.814697265625e-06,
+      "gradient_max_absolute_error": 0.0002899169921875,
+      "gradient_max_error_tensor": "frontend.backbone.encoder.blocks.3.blocks.0.channel_conv2.normalization.bias",
+      "gradient_tolerance_failures": [],
+      "parameter_gradient_tensors_compared": 146,
+      "parameter_gradient_elements_compared": 1105374,
+      "zero_gradient_tensors": [],
+      "padding_gradient_max": 0.0,
+      "eval_forward_error": {
+        "max_absolute": 1.049041748046875e-05,
+        "l2_relative": 1.4121788183274475e-07
+      }
+    },
+    {
+      "config": {
+        "size": "tiny",
+        "family": "conv",
+        "track": "publisher_alphabet",
+        "width": 32,
+        "layers": 4,
+        "ff_width": 96,
+        "key_dim": 8,
+        "value_dim": 8,
+        "seed": 6201,
+        "side_dim": 8,
+        "slots": 8,
+        "heads": 4,
+        "horizontal_pool": 1
+      },
+      "dtype": "float64",
+      "status": "PASS_CONSTRUCTED_SOURCE_CORRESPONDENCE",
+      "forward_error": {
+        "max_absolute": 2.3092638912203256e-14,
+        "l2_relative": 2.924397032867596e-16
+      },
+      "ctc_loss_absolute_error": 7.105427357601002e-15,
+      "gradient_max_absolute_error": 3.382183422218077e-12,
+      "gradient_max_error_tensor": "frontend.backbone.encoder.blocks.3.blocks.0.channel_conv2.normalization.bias",
+      "gradient_tolerance_failures": [],
+      "parameter_gradient_tensors_compared": 146,
+      "parameter_gradient_elements_compared": 1105374,
+      "zero_gradient_tensors": [],
+      "padding_gradient_max": 0.0,
+      "eval_forward_error": {
+        "max_absolute": 2.3092638912203256e-14,
+        "l2_relative": 2.924397032867596e-16
+      }
+    },
+    {
+      "config": {
+        "size": "small",
+        "family": "cog",
+        "track": "publisher_alphabet",
+        "width": 96,
+        "layers": 2,
+        "ff_width": 288,
+        "key_dim": 24,
+        "value_dim": 16,
+        "seed": 6201,
+        "side_dim": 8,
+        "slots": 8,
+        "heads": 4,
+        "horizontal_pool": 1
+      },
+      "dtype": "float32",
+      "status": "PASS_CONSTRUCTED_SOURCE_CORRESPONDENCE",
+      "forward_error": {
+        "max_absolute": 1.1444091796875e-05,
+        "l2_relative": 2.1264727934067196e-07
+      },
+      "ctc_loss_absolute_error": 0.0,
+      "gradient_max_absolute_error": 0.0002899169921875,
+      "gradient_max_error_tensor": "frontend.backbone.encoder.blocks.3.blocks.0.channel_conv2.normalization.bias",
+      "gradient_tolerance_failures": [],
+      "parameter_gradient_tensors_compared": 215,
+      "parameter_gradient_elements_compared": 5262068,
+      "zero_gradient_tensors": [],
+      "padding_gradient_max": 0.0,
+      "eval_forward_error": {
+        "max_absolute": 1.1444091796875e-05,
+        "l2_relative": 2.1264727934067196e-07
+      }
+    },
+    {
+      "config": {
+        "size": "small",
+        "family": "cog",
+        "track": "publisher_alphabet",
+        "width": 96,
+        "layers": 2,
+        "ff_width": 288,
+        "key_dim": 24,
+        "value_dim": 16,
+        "seed": 6201,
+        "side_dim": 8,
+        "slots": 8,
+        "heads": 4,
+        "horizontal_pool": 1
+      },
+      "dtype": "float64",
+      "status": "PASS_CONSTRUCTED_SOURCE_CORRESPONDENCE",
+      "forward_error": {
+        "max_absolute": 1.5987211554602254e-14,
+        "l2_relative": 2.7224189337338485e-16
+      },
+      "ctc_loss_absolute_error": 1.4210854715202004e-14,
+      "gradient_max_absolute_error": 3.4727776210274897e-13,
+      "gradient_max_error_tensor": "frontend.backbone.encoder.blocks.0.blocks.0.token_squeeze_excitation.convolutions.2.weight",
+      "gradient_tolerance_failures": [],
+      "parameter_gradient_tensors_compared": 215,
+      "parameter_gradient_elements_compared": 5262068,
+      "zero_gradient_tensors": [],
+      "padding_gradient_max": 0.0,
+      "eval_forward_error": {
+        "max_absolute": 1.5987211554602254e-14,
+        "l2_relative": 2.7224189337338485e-16
+      }
+    },
+    {
+      "config": {
+        "size": "small",
+        "family": "cog_unified",
+        "track": "publisher_alphabet",
+        "width": 96,
+        "layers": 2,
+        "ff_width": 288,
+        "key_dim": 24,
+        "value_dim": 16,
+        "seed": 6201,
+        "side_dim": 8,
+        "slots": 8,
+        "heads": 4,
+        "horizontal_pool": 1
+      },
+      "dtype": "float32",
+      "status": "PASS_CONSTRUCTED_SOURCE_CORRESPONDENCE",
+      "forward_error": {
+        "max_absolute": 1.049041748046875e-05,
+        "l2_relative": 1.8661611989045923e-07
+      },
+      "ctc_loss_absolute_error": 3.814697265625e-06,
+      "gradient_max_absolute_error": 0.000316619873046875,
+      "gradient_max_error_tensor": "frontend.backbone.encoder.blocks.2.blocks.0.channel_conv2.normalization.bias",
+      "gradient_tolerance_failures": [],
+      "parameter_gradient_tensors_compared": 233,
+      "parameter_gradient_elements_compared": 5269258,
+      "zero_gradient_tensors": [
+        "neck.mixer.sides.0.axes",
+        "neck.mixer.sides.0.initial",
+        "neck.mixer.sides.0.norm.weight",
+        "neck.mixer.sides.0.norm.bias",
+        "neck.mixer.sides.0.inp.weight",
+        "neck.mixer.sides.0.inp.bias",
+        "neck.mixer.sides.0.action.weight",
+        "neck.mixer.sides.0.action.bias",
+        "neck.mixer.sides.1.axes",
+        "neck.mixer.sides.1.initial",
+        "neck.mixer.sides.1.norm.weight",
+        "neck.mixer.sides.1.norm.bias",
+        "neck.mixer.sides.1.inp.weight",
+        "neck.mixer.sides.1.inp.bias",
+        "neck.mixer.sides.1.action.weight",
+        "neck.mixer.sides.1.action.bias"
+      ],
+      "padding_gradient_max": 0.0,
+      "eval_forward_error": {
+        "max_absolute": 1.049041748046875e-05,
+        "l2_relative": 1.8661611989045923e-07
+      }
+    },
+    {
+      "config": {
+        "size": "small",
+        "family": "cog_unified",
+        "track": "publisher_alphabet",
+        "width": 96,
+        "layers": 2,
+        "ff_width": 288,
+        "key_dim": 24,
+        "value_dim": 16,
+        "seed": 6201,
+        "side_dim": 8,
+        "slots": 8,
+        "heads": 4,
+        "horizontal_pool": 1
+      },
+      "dtype": "float64",
+      "status": "PASS_CONSTRUCTED_SOURCE_CORRESPONDENCE",
+      "forward_error": {
+        "max_absolute": 1.5987211554602254e-14,
+        "l2_relative": 2.7235829249444145e-16
+      },
+      "ctc_loss_absolute_error": 7.105427357601002e-15,
+      "gradient_max_absolute_error": 3.801403636316536e-13,
+      "gradient_max_error_tensor": "frontend.backbone.encoder.blocks.0.blocks.0.token_squeeze_excitation.convolutions.2.weight",
+      "gradient_tolerance_failures": [],
+      "parameter_gradient_tensors_compared": 233,
+      "parameter_gradient_elements_compared": 5269258,
+      "zero_gradient_tensors": [
+        "neck.mixer.sides.0.axes",
+        "neck.mixer.sides.0.initial",
+        "neck.mixer.sides.0.norm.weight",
+        "neck.mixer.sides.0.norm.bias",
+        "neck.mixer.sides.0.inp.weight",
+        "neck.mixer.sides.0.inp.bias",
+        "neck.mixer.sides.0.action.weight",
+        "neck.mixer.sides.0.action.bias",
+        "neck.mixer.sides.1.axes",
+        "neck.mixer.sides.1.initial",
+        "neck.mixer.sides.1.norm.weight",
+        "neck.mixer.sides.1.norm.bias",
+        "neck.mixer.sides.1.inp.weight",
+        "neck.mixer.sides.1.inp.bias",
+        "neck.mixer.sides.1.action.weight",
+        "neck.mixer.sides.1.action.bias"
+      ],
+      "padding_gradient_max": 0.0,
+      "eval_forward_error": {
+        "max_absolute": 1.5987211554602254e-14,
+        "l2_relative": 2.7235829249444145e-16
+      }
+    },
+    {
+      "config": {
+        "size": "small",
+        "family": "tac",
+        "track": "publisher_alphabet",
+        "width": 64,
+        "layers": 3,
+        "ff_width": 128,
+        "key_dim": 16,
+        "value_dim": 16,
+        "seed": 6201,
+        "side_dim": 8,
+        "slots": 8,
+        "heads": 4,
+        "horizontal_pool": 1
+      },
+      "dtype": "float32",
+      "status": "PASS_CONSTRUCTED_SOURCE_CORRESPONDENCE",
+      "forward_error": {
+        "max_absolute": 1.049041748046875e-05,
+        "l2_relative": 2.2831464718819916e-07
+      },
+      "ctc_loss_absolute_error": 3.814697265625e-06,
+      "gradient_max_absolute_error": 0.00018310546875,
+      "gradient_max_error_tensor": "frontend.backbone.encoder.blocks.2.blocks.0.channel_conv2.normalization.bias",
+      "gradient_tolerance_failures": [],
+      "parameter_gradient_tensors_compared": 234,
+      "parameter_gradient_elements_compared": 5271338,
+      "zero_gradient_tensors": [],
+      "padding_gradient_max": 0.0,
+      "eval_forward_error": {
+        "max_absolute": 1.049041748046875e-05,
+        "l2_relative": 2.2831464718819916e-07
+      }
+    },
+    {
+      "config": {
+        "size": "small",
+        "family": "tac",
+        "track": "publisher_alphabet",
+        "width": 64,
+        "layers": 3,
+        "ff_width": 128,
+        "key_dim": 16,
+        "value_dim": 16,
+        "seed": 6201,
+        "side_dim": 8,
+        "slots": 8,
+        "heads": 4,
+        "horizontal_pool": 1
+      },
+      "dtype": "float64",
+      "status": "PASS_CONSTRUCTED_SOURCE_CORRESPONDENCE",
+      "forward_error": {
+        "max_absolute": 1.9539925233402755e-14,
+        "l2_relative": 2.815352714124331e-16
+      },
+      "ctc_loss_absolute_error": 7.105427357601002e-15,
+      "gradient_max_absolute_error": 3.872457909892546e-13,
+      "gradient_max_error_tensor": "frontend.backbone.encoder.blocks.3.blocks.0.channel_conv2.normalization.bias",
+      "gradient_tolerance_failures": [],
+      "parameter_gradient_tensors_compared": 234,
+      "parameter_gradient_elements_compared": 5271338,
+      "zero_gradient_tensors": [],
+      "padding_gradient_max": 0.0,
+      "eval_forward_error": {
+        "max_absolute": 1.9539925233402755e-14,
+        "l2_relative": 2.815352714124331e-16
+      }
+    },
+    {
+      "config": {
+        "size": "small",
+        "family": "bigru",
+        "track": "publisher_alphabet",
+        "width": 96,
+        "layers": 3,
+        "ff_width": 192,
+        "key_dim": 24,
+        "value_dim": 16,
+        "seed": 6201,
+        "side_dim": 8,
+        "slots": 8,
+        "heads": 4,
+        "horizontal_pool": 1
+      },
+      "dtype": "float32",
+      "status": "PASS_CONSTRUCTED_SOURCE_CORRESPONDENCE",
+      "forward_error": {
+        "max_absolute": 1.049041748046875e-05,
+        "l2_relative": 2.0611649631518958e-07
+      },
+      "ctc_loss_absolute_error": 0.0,
+      "gradient_max_absolute_error": 0.00030803680419921875,
+      "gradient_max_error_tensor": "frontend.backbone.encoder.blocks.2.blocks.0.channel_conv2.normalization.bias",
+      "gradient_tolerance_failures": [],
+      "parameter_gradient_tensors_compared": 201,
+      "parameter_gradient_elements_compared": 5263502,
+      "zero_gradient_tensors": [],
+      "padding_gradient_max": 0.0,
+      "eval_forward_error": {
+        "max_absolute": 1.049041748046875e-05,
+        "l2_relative": 2.0611649631518958e-07
+      }
+    },
+    {
+      "config": {
+        "size": "small",
+        "family": "bigru",
+        "track": "publisher_alphabet",
+        "width": 96,
+        "layers": 3,
+        "ff_width": 192,
+        "key_dim": 24,
+        "value_dim": 16,
+        "seed": 6201,
+        "side_dim": 8,
+        "slots": 8,
+        "heads": 4,
+        "horizontal_pool": 1
+      },
+      "dtype": "float64",
+      "status": "PASS_CONSTRUCTED_SOURCE_CORRESPONDENCE",
+      "forward_error": {
+        "max_absolute": 1.4210854715202004e-14,
+        "l2_relative": 2.7493096088855137e-16
+      },
+      "ctc_loss_absolute_error": 0.0,
+      "gradient_max_absolute_error": 1.6697754290362354e-13,
+      "gradient_max_error_tensor": "frontend.backbone.encoder.blocks.3.blocks.0.channel_conv2.normalization.weight",
+      "gradient_tolerance_failures": [],
+      "parameter_gradient_tensors_compared": 201,
+      "parameter_gradient_elements_compared": 5263502,
+      "zero_gradient_tensors": [],
+      "padding_gradient_max": 0.0,
+      "eval_forward_error": {
+        "max_absolute": 1.4210854715202004e-14,
+        "l2_relative": 2.7493096088855137e-16
+      }
+    },
+    {
+      "config": {
+        "size": "small",
+        "family": "attention",
+        "track": "publisher_alphabet",
+        "width": 96,
+        "layers": 3,
+        "ff_width": 288,
+        "key_dim": 24,
+        "value_dim": 16,
+        "seed": 6201,
+        "side_dim": 8,
+        "slots": 8,
+        "heads": 4,
+        "horizontal_pool": 1
+      },
+      "dtype": "float32",
+      "status": "PASS_CONSTRUCTED_SOURCE_CORRESPONDENCE",
+      "forward_error": {
+        "max_absolute": 6.67572021484375e-06,
+        "l2_relative": 1.6198134744627168e-07
+      },
+      "ctc_loss_absolute_error": 3.814697265625e-06,
+      "gradient_max_absolute_error": 0.0003719329833984375,
+      "gradient_max_error_tensor": "frontend.backbone.encoder.blocks.2.blocks.0.channel_conv2.normalization.bias",
+      "gradient_tolerance_failures": [],
+      "parameter_gradient_tensors_compared": 183,
+      "parameter_gradient_elements_compared": 5276750,
+      "zero_gradient_tensors": [],
+      "padding_gradient_max": 0.0,
+      "eval_forward_error": {
+        "max_absolute": 6.67572021484375e-06,
+        "l2_relative": 1.6198134744627168e-07
+      }
+    },
+    {
+      "config": {
+        "size": "small",
+        "family": "attention",
+        "track": "publisher_alphabet",
+        "width": 96,
+        "layers": 3,
+        "ff_width": 288,
+        "key_dim": 24,
+        "value_dim": 16,
+        "seed": 6201,
+        "side_dim": 8,
+        "slots": 8,
+        "heads": 4,
+        "horizontal_pool": 1
+      },
+      "dtype": "float64",
+      "status": "PASS_CONSTRUCTED_SOURCE_CORRESPONDENCE",
+      "forward_error": {
+        "max_absolute": 1.7763568394002505e-14,
+        "l2_relative": 2.6707023313915332e-16
+      },
+      "ctc_loss_absolute_error": 7.105427357601002e-15,
+      "gradient_max_absolute_error": 2.3803181647963356e-13,
+      "gradient_max_error_tensor": "frontend.backbone.encoder.convolution.stem4.convolution.weight",
+      "gradient_tolerance_failures": [],
+      "parameter_gradient_tensors_compared": 183,
+      "parameter_gradient_elements_compared": 5276750,
+      "zero_gradient_tensors": [],
+      "padding_gradient_max": 0.0,
+      "eval_forward_error": {
+        "max_absolute": 1.7763568394002505e-14,
+        "l2_relative": 2.6707023313915332e-16
+      }
+    },
+    {
+      "config": {
+        "size": "small",
+        "family": "conv",
+        "track": "publisher_alphabet",
+        "width": 128,
+        "layers": 3,
+        "ff_width": 256,
+        "key_dim": 24,
+        "value_dim": 16,
+        "seed": 6201,
+        "side_dim": 8,
+        "slots": 8,
+        "heads": 4,
+        "horizontal_pool": 1
+      },
+      "dtype": "float32",
+      "status": "PASS_CONSTRUCTED_SOURCE_CORRESPONDENCE",
+      "forward_error": {
+        "max_absolute": 8.58306884765625e-06,
+        "l2_relative": 1.8004965340878698e-07
+      },
+      "ctc_loss_absolute_error": 0.0,
+      "gradient_max_absolute_error": 0.00030231475830078125,
+      "gradient_max_error_tensor": "frontend.backbone.encoder.blocks.2.blocks.0.channel_conv2.normalization.bias",
+      "gradient_tolerance_failures": [],
+      "parameter_gradient_tensors_compared": 183,
+      "parameter_gradient_elements_compared": 5264910,
+      "zero_gradient_tensors": [],
+      "padding_gradient_max": 0.0,
+      "eval_forward_error": {
+        "max_absolute": 8.58306884765625e-06,
+        "l2_relative": 1.8004965340878698e-07
+      }
+    },
+    {
+      "config": {
+        "size": "small",
+        "family": "conv",
+        "track": "publisher_alphabet",
+        "width": 128,
+        "layers": 3,
+        "ff_width": 256,
+        "key_dim": 24,
+        "value_dim": 16,
+        "seed": 6201,
+        "side_dim": 8,
+        "slots": 8,
+        "heads": 4,
+        "horizontal_pool": 1
+      },
+      "dtype": "float64",
+      "status": "PASS_CONSTRUCTED_SOURCE_CORRESPONDENCE",
+      "forward_error": {
+        "max_absolute": 1.7763568394002505e-14,
+        "l2_relative": 2.7999619872447257e-16
+      },
+      "ctc_loss_absolute_error": 7.105427357601002e-15,
+      "gradient_max_absolute_error": 3.588240815588506e-13,
+      "gradient_max_error_tensor": "frontend.backbone.encoder.blocks.3.blocks.0.channel_conv2.normalization.weight",
+      "gradient_tolerance_failures": [],
+      "parameter_gradient_tensors_compared": 183,
+      "parameter_gradient_elements_compared": 5264910,
+      "zero_gradient_tensors": [],
+      "padding_gradient_max": 0.0,
+      "eval_forward_error": {
+        "max_absolute": 1.7763568394002505e-14,
+        "l2_relative": 2.7999619872447257e-16
+      }
+    },
+    {
+      "config": {
+        "size": "tiny",
+        "family": "cog",
+        "track": "byte_ctc",
+        "width": 128,
+        "layers": 3,
+        "ff_width": 280,
+        "key_dim": 16,
+        "value_dim": 8,
+        "seed": 6201,
+        "side_dim": 8,
+        "slots": 8,
+        "heads": 4,
+        "horizontal_pool": 1
+      },
+      "dtype": "float32",
+      "status": "PASS_CONSTRUCTED_SOURCE_CORRESPONDENCE",
+      "forward_error": {
+        "max_absolute": 3.814697265625e-06,
+        "l2_relative": 1.531411299993124e-07
+      },
+      "ctc_loss_absolute_error": 0.0,
+      "gradient_max_absolute_error": 0.0001506805419921875,
+      "gradient_max_error_tensor": "frontend.backbone.encoder.blocks.3.blocks.0.channel_conv2.normalization.bias",
+      "gradient_tolerance_failures": [],
+      "parameter_gradient_tensors_compared": 192,
+      "parameter_gradient_elements_compared": 1104484,
+      "zero_gradient_tensors": [],
+      "padding_gradient_max": 0.0,
+      "eval_forward_error": {
+        "max_absolute": 3.814697265625e-06,
+        "l2_relative": 1.531411299993124e-07
+      }
+    },
+    {
+      "config": {
+        "size": "tiny",
+        "family": "cog",
+        "track": "byte_ctc",
+        "width": 128,
+        "layers": 3,
+        "ff_width": 280,
+        "key_dim": 16,
+        "value_dim": 8,
+        "seed": 6201,
+        "side_dim": 8,
+        "slots": 8,
+        "heads": 4,
+        "horizontal_pool": 1
+      },
+      "dtype": "float64",
+      "status": "PASS_CONSTRUCTED_SOURCE_CORRESPONDENCE",
+      "forward_error": {
+        "max_absolute": 1.0658141036401503e-14,
+        "l2_relative": 3.0199630474390573e-16
+      },
+      "ctc_loss_absolute_error": 0.0,
+      "gradient_max_absolute_error": 3.161915174132446e-13,
+      "gradient_max_error_tensor": "frontend.backbone.encoder.blocks.3.blocks.0.channel_conv2.normalization.bias",
+      "gradient_tolerance_failures": [],
+      "parameter_gradient_tensors_compared": 192,
+      "parameter_gradient_elements_compared": 1104484,
+      "zero_gradient_tensors": [],
+      "padding_gradient_max": 0.0,
+      "eval_forward_error": {
+        "max_absolute": 1.0658141036401503e-14,
+        "l2_relative": 3.0199630474390573e-16
+      }
+    },
+    {
+      "config": {
+        "size": "tiny",
+        "family": "cog_unified",
+        "track": "byte_ctc",
+        "width": 128,
+        "layers": 3,
+        "ff_width": 264,
+        "key_dim": 16,
+        "value_dim": 8,
+        "seed": 6201,
+        "side_dim": 8,
+        "slots": 8,
+        "heads": 4,
+        "horizontal_pool": 1
+      },
+      "dtype": "float32",
+      "status": "PASS_CONSTRUCTED_SOURCE_CORRESPONDENCE",
+      "forward_error": {
+        "max_absolute": 3.814697265625e-06,
+        "l2_relative": 1.4970503059430484e-07
+      },
+      "ctc_loss_absolute_error": 0.0,
+      "gradient_max_absolute_error": 0.00018310546875,
+      "gradient_max_error_tensor": "frontend.backbone.encoder.blocks.3.blocks.0.channel_conv2.normalization.bias",
+      "gradient_tolerance_failures": [],
+      "parameter_gradient_tensors_compared": 219,
+      "parameter_gradient_elements_compared": 1106485,
+      "zero_gradient_tensors": [
+        "neck.mixer.sides.0.axes",
+        "neck.mixer.sides.0.initial",
+        "neck.mixer.sides.0.norm.weight",
+        "neck.mixer.sides.0.norm.bias",
+        "neck.mixer.sides.0.inp.weight",
+        "neck.mixer.sides.0.inp.bias",
+        "neck.mixer.sides.0.action.weight",
+        "neck.mixer.sides.0.action.bias",
+        "neck.mixer.sides.1.axes",
+        "neck.mixer.sides.1.initial",
+        "neck.mixer.sides.1.norm.weight",
+        "neck.mixer.sides.1.norm.bias",
+        "neck.mixer.sides.1.inp.weight",
+        "neck.mixer.sides.1.inp.bias",
+        "neck.mixer.sides.1.action.weight",
+        "neck.mixer.sides.1.action.bias",
+        "neck.mixer.sides.2.axes",
+        "neck.mixer.sides.2.initial",
+        "neck.mixer.sides.2.norm.weight",
+        "neck.mixer.sides.2.norm.bias",
+        "neck.mixer.sides.2.inp.weight",
+        "neck.mixer.sides.2.inp.bias",
+        "neck.mixer.sides.2.action.weight",
+        "neck.mixer.sides.2.action.bias"
+      ],
+      "padding_gradient_max": 0.0,
+      "eval_forward_error": {
+        "max_absolute": 3.814697265625e-06,
+        "l2_relative": 1.4970503059430484e-07
+      }
+    },
+    {
+      "config": {
+        "size": "tiny",
+        "family": "cog_unified",
+        "track": "byte_ctc",
+        "width": 128,
+        "layers": 3,
+        "ff_width": 264,
+        "key_dim": 16,
+        "value_dim": 8,
+        "seed": 6201,
+        "side_dim": 8,
+        "slots": 8,
+        "heads": 4,
+        "horizontal_pool": 1
+      },
+      "dtype": "float64",
+      "status": "PASS_CONSTRUCTED_SOURCE_CORRESPONDENCE",
+      "forward_error": {
+        "max_absolute": 7.993605777301127e-15,
+        "l2_relative": 2.806464545078899e-16
+      },
+      "ctc_loss_absolute_error": 3.552713678800501e-15,
+      "gradient_max_absolute_error": 1.2789769243681803e-13,
+      "gradient_max_error_tensor": "frontend.backbone.encoder.blocks.3.blocks.0.channel_conv2.normalization.bias",
+      "gradient_tolerance_failures": [],
+      "parameter_gradient_tensors_compared": 219,
+      "parameter_gradient_elements_compared": 1106485,
+      "zero_gradient_tensors": [
+        "neck.mixer.sides.0.axes",
+        "neck.mixer.sides.0.initial",
+        "neck.mixer.sides.0.norm.weight",
+        "neck.mixer.sides.0.norm.bias",
+        "neck.mixer.sides.0.inp.weight",
+        "neck.mixer.sides.0.inp.bias",
+        "neck.mixer.sides.0.action.weight",
+        "neck.mixer.sides.0.action.bias",
+        "neck.mixer.sides.1.axes",
+        "neck.mixer.sides.1.initial",
+        "neck.mixer.sides.1.norm.weight",
+        "neck.mixer.sides.1.norm.bias",
+        "neck.mixer.sides.1.inp.weight",
+        "neck.mixer.sides.1.inp.bias",
+        "neck.mixer.sides.1.action.weight",
+        "neck.mixer.sides.1.action.bias",
+        "neck.mixer.sides.2.axes",
+        "neck.mixer.sides.2.initial",
+        "neck.mixer.sides.2.norm.weight",
+        "neck.mixer.sides.2.norm.bias",
+        "neck.mixer.sides.2.inp.weight",
+        "neck.mixer.sides.2.inp.bias",
+        "neck.mixer.sides.2.action.weight",
+        "neck.mixer.sides.2.action.bias"
+      ],
+      "padding_gradient_max": 0.0,
+      "eval_forward_error": {
+        "max_absolute": 7.993605777301127e-15,
+        "l2_relative": 2.806464545078899e-16
+      }
+    },
+    {
+      "config": {
+        "size": "tiny",
+        "family": "tac",
+        "track": "byte_ctc",
+        "width": 96,
+        "layers": 4,
+        "ff_width": 192,
+        "key_dim": 12,
+        "value_dim": 12,
+        "seed": 6201,
+        "side_dim": 8,
+        "slots": 8,
+        "heads": 4,
+        "horizontal_pool": 1
+      },
+      "dtype": "float32",
+      "status": "PASS_CONSTRUCTED_SOURCE_CORRESPONDENCE",
+      "forward_error": {
+        "max_absolute": 4.291534423828125e-06,
+        "l2_relative": 1.4676545845304645e-07
+      },
+      "ctc_loss_absolute_error": 0.0,
+      "gradient_max_absolute_error": 6.246566772460938e-05,
+      "gradient_max_error_tensor": "frontend.backbone.encoder.blocks.3.blocks.0.channel_conv2.normalization.bias",
+      "gradient_tolerance_failures": [],
+      "parameter_gradient_tensors_compared": 214,
+      "parameter_gradient_elements_compared": 1106981,
+      "zero_gradient_tensors": [],
+      "padding_gradient_max": 0.0,
+      "eval_forward_error": {
+        "max_absolute": 4.291534423828125e-06,
+        "l2_relative": 1.4676545845304645e-07
+      }
+    },
+    {
+      "config": {
+        "size": "tiny",
+        "family": "tac",
+        "track": "byte_ctc",
+        "width": 96,
+        "layers": 4,
+        "ff_width": 192,
+        "key_dim": 12,
+        "value_dim": 12,
+        "seed": 6201,
+        "side_dim": 8,
+        "slots": 8,
+        "heads": 4,
+        "horizontal_pool": 1
+      },
+      "dtype": "float64",
+      "status": "PASS_CONSTRUCTED_SOURCE_CORRESPONDENCE",
+      "forward_error": {
+        "max_absolute": 7.993605777301127e-15,
+        "l2_relative": 2.8777785246998597e-16
+      },
+      "ctc_loss_absolute_error": 7.105427357601002e-15,
+      "gradient_max_absolute_error": 1.2079226507921703e-13,
+      "gradient_max_error_tensor": "frontend.backbone.encoder.blocks.3.blocks.0.channel_conv2.normalization.bias",
+      "gradient_tolerance_failures": [],
+      "parameter_gradient_tensors_compared": 214,
+      "parameter_gradient_elements_compared": 1106981,
+      "zero_gradient_tensors": [],
+      "padding_gradient_max": 0.0,
+      "eval_forward_error": {
+        "max_absolute": 7.993605777301127e-15,
+        "l2_relative": 2.8777785246998597e-16
+      }
+    },
+    {
+      "config": {
+        "size": "tiny",
+        "family": "bigru",
+        "track": "byte_ctc",
+        "width": 128,
+        "layers": 3,
+        "ff_width": 352,
+        "key_dim": 16,
+        "value_dim": 8,
+        "seed": 6201,
+        "side_dim": 8,
+        "slots": 8,
+        "heads": 4,
+        "horizontal_pool": 1
+      },
+      "dtype": "float32",
+      "status": "PASS_CONSTRUCTED_SOURCE_CORRESPONDENCE",
+      "forward_error": {
+        "max_absolute": 4.291534423828125e-06,
+        "l2_relative": 1.4539557469106512e-07
+      },
+      "ctc_loss_absolute_error": 1.9073486328125e-06,
+      "gradient_max_absolute_error": 0.0001087188720703125,
+      "gradient_max_error_tensor": "frontend.backbone.encoder.blocks.0.blocks.0.token_squeeze_excitation.convolutions.0.weight",
+      "gradient_tolerance_failures": [],
+      "parameter_gradient_tensors_compared": 152,
+      "parameter_gradient_elements_compared": 1105525,
+      "zero_gradient_tensors": [],
+      "padding_gradient_max": 0.0,
+      "eval_forward_error": {
+        "max_absolute": 4.291534423828125e-06,
+        "l2_relative": 1.4539557469106512e-07
+      }
+    },
+    {
+      "config": {
+        "size": "tiny",
+        "family": "bigru",
+        "track": "byte_ctc",
+        "width": 128,
+        "layers": 3,
+        "ff_width": 352,
+        "key_dim": 16,
+        "value_dim": 8,
+        "seed": 6201,
+        "side_dim": 8,
+        "slots": 8,
+        "heads": 4,
+        "horizontal_pool": 1
+      },
+      "dtype": "float64",
+      "status": "PASS_CONSTRUCTED_SOURCE_CORRESPONDENCE",
+      "forward_error": {
+        "max_absolute": 7.993605777301127e-15,
+        "l2_relative": 2.751673253962955e-16
+      },
+      "ctc_loss_absolute_error": 7.105427357601002e-15,
+      "gradient_max_absolute_error": 1.900701818158268e-13,
+      "gradient_max_error_tensor": "frontend.backbone.encoder.blocks.3.blocks.0.channel_conv2.normalization.bias",
+      "gradient_tolerance_failures": [],
+      "parameter_gradient_tensors_compared": 152,
+      "parameter_gradient_elements_compared": 1105525,
+      "zero_gradient_tensors": [],
+      "padding_gradient_max": 0.0,
+      "eval_forward_error": {
+        "max_absolute": 7.993605777301127e-15,
+        "l2_relative": 2.751673253962955e-16
+      }
+    },
+    {
+      "config": {
+        "size": "tiny",
+        "family": "attention",
+        "track": "byte_ctc",
+        "width": 128,
+        "layers": 3,
+        "ff_width": 448,
+        "key_dim": 16,
+        "value_dim": 8,
+        "seed": 6201,
+        "side_dim": 8,
+        "slots": 8,
+        "heads": 4,
+        "horizontal_pool": 1
+      },
+      "dtype": "float32",
+      "status": "PASS_CONSTRUCTED_SOURCE_CORRESPONDENCE",
+      "forward_error": {
+        "max_absolute": 4.76837158203125e-06,
+        "l2_relative": 1.3795327902244026e-07
+      },
+      "ctc_loss_absolute_error": 1.9073486328125e-06,
+      "gradient_max_absolute_error": 0.00011444091796875,
+      "gradient_max_error_tensor": "frontend.backbone.encoder.blocks.0.blocks.0.token_squeeze_excitation.convolutions.0.weight",
+      "gradient_tolerance_failures": [],
+      "parameter_gradient_tensors_compared": 134,
+      "parameter_gradient_elements_compared": 1104661,
+      "zero_gradient_tensors": [],
+      "padding_gradient_max": 0.0,
+      "eval_forward_error": {
+        "max_absolute": 4.76837158203125e-06,
+        "l2_relative": 1.3795327902244026e-07
+      }
+    },
+    {
+      "config": {
+        "size": "tiny",
+        "family": "attention",
+        "track": "byte_ctc",
+        "width": 128,
+        "layers": 3,
+        "ff_width": 448,
+        "key_dim": 16,
+        "value_dim": 8,
+        "seed": 6201,
+        "side_dim": 8,
+        "slots": 8,
+        "heads": 4,
+        "horizontal_pool": 1
+      },
+      "dtype": "float64",
+      "status": "PASS_CONSTRUCTED_SOURCE_CORRESPONDENCE",
+      "forward_error": {
+        "max_absolute": 7.105427357601002e-15,
+        "l2_relative": 2.4594035657711655e-16
+      },
+      "ctc_loss_absolute_error": 0.0,
+      "gradient_max_absolute_error": 2.0650148258027912e-13,
+      "gradient_max_error_tensor": "frontend.backbone.encoder.blocks.3.blocks.0.channel_conv2.normalization.bias",
+      "gradient_tolerance_failures": [],
+      "parameter_gradient_tensors_compared": 134,
+      "parameter_gradient_elements_compared": 1104661,
+      "zero_gradient_tensors": [],
+      "padding_gradient_max": 0.0,
+      "eval_forward_error": {
+        "max_absolute": 7.105427357601002e-15,
+        "l2_relative": 2.4594035657711655e-16
+      }
+    },
+    {
+      "config": {
+        "size": "tiny",
+        "family": "conv",
+        "track": "byte_ctc",
+        "width": 160,
+        "layers": 3,
+        "ff_width": 472,
+        "key_dim": 24,
+        "value_dim": 8,
+        "seed": 6201,
+        "side_dim": 10,
+        "slots": 8,
+        "heads": 4,
+        "horizontal_pool": 1
+      },
+      "dtype": "float32",
+      "status": "PASS_CONSTRUCTED_SOURCE_CORRESPONDENCE",
+      "forward_error": {
+        "max_absolute": 3.337860107421875e-06,
+        "l2_relative": 1.406154410688032e-07
+      },
+      "ctc_loss_absolute_error": 0.0,
+      "gradient_max_absolute_error": 7.581710815429688e-05,
+      "gradient_max_error_tensor": "frontend.backbone.encoder.blocks.3.blocks.0.channel_conv2.normalization.bias",
+      "gradient_tolerance_failures": [],
+      "parameter_gradient_tensors_compared": 134,
+      "parameter_gradient_elements_compared": 1104989,
+      "zero_gradient_tensors": [],
+      "padding_gradient_max": 0.0,
+      "eval_forward_error": {
+        "max_absolute": 3.337860107421875e-06,
+        "l2_relative": 1.406154410688032e-07
+      }
+    },
+    {
+      "config": {
+        "size": "tiny",
+        "family": "conv",
+        "track": "byte_ctc",
+        "width": 160,
+        "layers": 3,
+        "ff_width": 472,
+        "key_dim": 24,
+        "value_dim": 8,
+        "seed": 6201,
+        "side_dim": 10,
+        "slots": 8,
+        "heads": 4,
+        "horizontal_pool": 1
+      },
+      "dtype": "float64",
+      "status": "PASS_CONSTRUCTED_SOURCE_CORRESPONDENCE",
+      "forward_error": {
+        "max_absolute": 8.881784197001252e-15,
+        "l2_relative": 2.658556742187994e-16
+      },
+      "ctc_loss_absolute_error": 0.0,
+      "gradient_max_absolute_error": 8.126832540256146e-14,
+      "gradient_max_error_tensor": "frontend.backbone.encoder.blocks.0.blocks.0.token_squeeze_excitation.convolutions.2.weight",
+      "gradient_tolerance_failures": [],
+      "parameter_gradient_tensors_compared": 134,
+      "parameter_gradient_elements_compared": 1104989,
+      "zero_gradient_tensors": [],
+      "padding_gradient_max": 0.0,
+      "eval_forward_error": {
+        "max_absolute": 8.881784197001252e-15,
+        "l2_relative": 2.658556742187994e-16
+      }
+    },
+    {
+      "config": {
+        "size": "small",
+        "family": "cog",
+        "track": "byte_ctc",
+        "width": 192,
+        "layers": 6,
+        "ff_width": 520,
+        "key_dim": 32,
+        "value_dim": 16,
+        "seed": 6201,
+        "side_dim": 12,
+        "slots": 8,
+        "heads": 4,
+        "horizontal_pool": 1
+      },
+      "dtype": "float32",
+      "status": "PASS_CONSTRUCTED_SOURCE_CORRESPONDENCE",
+      "forward_error": {
+        "max_absolute": 4.76837158203125e-06,
+        "l2_relative": 1.6618334086615505e-07
+      },
+      "ctc_loss_absolute_error": 0.0,
+      "gradient_max_absolute_error": 7.43865966796875e-05,
+      "gradient_max_error_tensor": "frontend.backbone.encoder.blocks.3.blocks.0.channel_conv2.normalization.weight",
+      "gradient_tolerance_failures": [],
+      "parameter_gradient_tensors_compared": 319,
+      "parameter_gradient_elements_compared": 5270403,
+      "zero_gradient_tensors": [],
+      "padding_gradient_max": 0.0,
+      "eval_forward_error": {
+        "max_absolute": 4.76837158203125e-06,
+        "l2_relative": 1.6618334086615505e-07
+      }
+    },
+    {
+      "config": {
+        "size": "small",
+        "family": "cog",
+        "track": "byte_ctc",
+        "width": 192,
+        "layers": 6,
+        "ff_width": 520,
+        "key_dim": 32,
+        "value_dim": 16,
+        "seed": 6201,
+        "side_dim": 12,
+        "slots": 8,
+        "heads": 4,
+        "horizontal_pool": 1
+      },
+      "dtype": "float64",
+      "status": "PASS_CONSTRUCTED_SOURCE_CORRESPONDENCE",
+      "forward_error": {
+        "max_absolute": 9.769962616701378e-15,
+        "l2_relative": 3.258049731081663e-16
+      },
+      "ctc_loss_absolute_error": 0.0,
+      "gradient_max_absolute_error": 1.4921397450962104e-13,
+      "gradient_max_error_tensor": "frontend.backbone.encoder.blocks.3.blocks.0.channel_conv2.normalization.weight",
+      "gradient_tolerance_failures": [],
+      "parameter_gradient_tensors_compared": 319,
+      "parameter_gradient_elements_compared": 5270403,
+      "zero_gradient_tensors": [],
+      "padding_gradient_max": 0.0,
+      "eval_forward_error": {
+        "max_absolute": 9.769962616701378e-15,
+        "l2_relative": 3.258049731081663e-16
+      }
+    },
+    {
+      "config": {
+        "size": "small",
+        "family": "cog_unified",
+        "track": "byte_ctc",
+        "width": 192,
+        "layers": 6,
+        "ff_width": 496,
+        "key_dim": 32,
+        "value_dim": 16,
+        "seed": 6201,
+        "side_dim": 12,
+        "slots": 8,
+        "heads": 4,
+        "horizontal_pool": 1
+      },
+      "dtype": "float32",
+      "status": "PASS_CONSTRUCTED_SOURCE_CORRESPONDENCE",
+      "forward_error": {
+        "max_absolute": 5.7220458984375e-06,
+        "l2_relative": 1.7882298664062546e-07
+      },
+      "ctc_loss_absolute_error": 1.9073486328125e-06,
+      "gradient_max_absolute_error": 8.535385131835938e-05,
+      "gradient_max_error_tensor": "frontend.backbone.encoder.blocks.0.blocks.0.token_conv.weight",
+      "gradient_tolerance_failures": [],
+      "parameter_gradient_tensors_compared": 373,
+      "parameter_gradient_elements_compared": 5276397,
+      "zero_gradient_tensors": [
+        "neck.mixer.sides.0.axes",
+        "neck.mixer.sides.0.initial",
+        "neck.mixer.sides.0.norm.weight",
+        "neck.mixer.sides.0.norm.bias",
+        "neck.mixer.sides.0.inp.weight",
+        "neck.mixer.sides.0.inp.bias",
+        "neck.mixer.sides.0.action.weight",
+        "neck.mixer.sides.0.action.bias",
+        "neck.mixer.sides.1.axes",
+        "neck.mixer.sides.1.initial",
+        "neck.mixer.sides.1.norm.weight",
+        "neck.mixer.sides.1.norm.bias",
+        "neck.mixer.sides.1.inp.weight",
+        "neck.mixer.sides.1.inp.bias",
+        "neck.mixer.sides.1.action.weight",
+        "neck.mixer.sides.1.action.bias",
+        "neck.mixer.sides.2.axes",
+        "neck.mixer.sides.2.initial",
+        "neck.mixer.sides.2.norm.weight",
+        "neck.mixer.sides.2.norm.bias",
+        "neck.mixer.sides.2.inp.weight",
+        "neck.mixer.sides.2.inp.bias",
+        "neck.mixer.sides.2.action.weight",
+        "neck.mixer.sides.2.action.bias",
+        "neck.mixer.sides.3.axes",
+        "neck.mixer.sides.3.initial",
+        "neck.mixer.sides.3.norm.weight",
+        "neck.mixer.sides.3.norm.bias",
+        "neck.mixer.sides.3.inp.weight",
+        "neck.mixer.sides.3.inp.bias",
+        "neck.mixer.sides.3.action.weight",
+        "neck.mixer.sides.3.action.bias",
+        "neck.mixer.sides.4.axes",
+        "neck.mixer.sides.4.initial",
+        "neck.mixer.sides.4.norm.weight",
+        "neck.mixer.sides.4.norm.bias",
+        "neck.mixer.sides.4.inp.weight",
+        "neck.mixer.sides.4.inp.bias",
+        "neck.mixer.sides.4.action.weight",
+        "neck.mixer.sides.4.action.bias",
+        "neck.mixer.sides.5.axes",
+        "neck.mixer.sides.5.initial",
+        "neck.mixer.sides.5.norm.weight",
+        "neck.mixer.sides.5.norm.bias",
+        "neck.mixer.sides.5.inp.weight",
+        "neck.mixer.sides.5.inp.bias",
+        "neck.mixer.sides.5.action.weight",
+        "neck.mixer.sides.5.action.bias"
+      ],
+      "padding_gradient_max": 0.0,
+      "eval_forward_error": {
+        "max_absolute": 5.7220458984375e-06,
+        "l2_relative": 1.7882298664062546e-07
+      }
+    },
+    {
+      "config": {
+        "size": "small",
+        "family": "cog_unified",
+        "track": "byte_ctc",
+        "width": 192,
+        "layers": 6,
+        "ff_width": 496,
+        "key_dim": 32,
+        "value_dim": 16,
+        "seed": 6201,
+        "side_dim": 12,
+        "slots": 8,
+        "heads": 4,
+        "horizontal_pool": 1
+      },
+      "dtype": "float64",
+      "status": "PASS_CONSTRUCTED_SOURCE_CORRESPONDENCE",
+      "forward_error": {
+        "max_absolute": 1.0658141036401503e-14,
+        "l2_relative": 3.436472330784352e-16
+      },
+      "ctc_loss_absolute_error": 0.0,
+      "gradient_max_absolute_error": 1.2256862191861728e-13,
+      "gradient_max_error_tensor": "frontend.backbone.encoder.blocks.3.blocks.0.channel_conv2.normalization.bias",
+      "gradient_tolerance_failures": [],
+      "parameter_gradient_tensors_compared": 373,
+      "parameter_gradient_elements_compared": 5276397,
+      "zero_gradient_tensors": [
+        "neck.mixer.sides.0.axes",
+        "neck.mixer.sides.0.initial",
+        "neck.mixer.sides.0.norm.weight",
+        "neck.mixer.sides.0.norm.bias",
+        "neck.mixer.sides.0.inp.weight",
+        "neck.mixer.sides.0.inp.bias",
+        "neck.mixer.sides.0.action.weight",
+        "neck.mixer.sides.0.action.bias",
+        "neck.mixer.sides.1.axes",
+        "neck.mixer.sides.1.initial",
+        "neck.mixer.sides.1.norm.weight",
+        "neck.mixer.sides.1.norm.bias",
+        "neck.mixer.sides.1.inp.weight",
+        "neck.mixer.sides.1.inp.bias",
+        "neck.mixer.sides.1.action.weight",
+        "neck.mixer.sides.1.action.bias",
+        "neck.mixer.sides.2.axes",
+        "neck.mixer.sides.2.initial",
+        "neck.mixer.sides.2.norm.weight",
+        "neck.mixer.sides.2.norm.bias",
+        "neck.mixer.sides.2.inp.weight",
+        "neck.mixer.sides.2.inp.bias",
+        "neck.mixer.sides.2.action.weight",
+        "neck.mixer.sides.2.action.bias",
+        "neck.mixer.sides.3.axes",
+        "neck.mixer.sides.3.initial",
+        "neck.mixer.sides.3.norm.weight",
+        "neck.mixer.sides.3.norm.bias",
+        "neck.mixer.sides.3.inp.weight",
+        "neck.mixer.sides.3.inp.bias",
+        "neck.mixer.sides.3.action.weight",
+        "neck.mixer.sides.3.action.bias",
+        "neck.mixer.sides.4.axes",
+        "neck.mixer.sides.4.initial",
+        "neck.mixer.sides.4.norm.weight",
+        "neck.mixer.sides.4.norm.bias",
+        "neck.mixer.sides.4.inp.weight",
+        "neck.mixer.sides.4.inp.bias",
+        "neck.mixer.sides.4.action.weight",
+        "neck.mixer.sides.4.action.bias",
+        "neck.mixer.sides.5.axes",
+        "neck.mixer.sides.5.initial",
+        "neck.mixer.sides.5.norm.weight",
+        "neck.mixer.sides.5.norm.bias",
+        "neck.mixer.sides.5.inp.weight",
+        "neck.mixer.sides.5.inp.bias",
+        "neck.mixer.sides.5.action.weight",
+        "neck.mixer.sides.5.action.bias"
+      ],
+      "padding_gradient_max": 0.0,
+      "eval_forward_error": {
+        "max_absolute": 1.0658141036401503e-14,
+        "l2_relative": 3.436472330784352e-16
+      }
+    },
+    {
+      "config": {
+        "size": "small",
+        "family": "tac",
+        "track": "byte_ctc",
+        "width": 192,
+        "layers": 4,
+        "ff_width": 496,
+        "key_dim": 24,
+        "value_dim": 24,
+        "seed": 6201,
+        "side_dim": 12,
+        "slots": 8,
+        "heads": 4,
+        "horizontal_pool": 1
+      },
+      "dtype": "float32",
+      "status": "PASS_CONSTRUCTED_SOURCE_CORRESPONDENCE",
+      "forward_error": {
+        "max_absolute": 5.7220458984375e-06,
+        "l2_relative": 1.629979635708878e-07
+      },
+      "ctc_loss_absolute_error": 0.0,
+      "gradient_max_absolute_error": 0.00010776519775390625,
+      "gradient_max_error_tensor": "frontend.backbone.encoder.blocks.2.blocks.0.channel_conv2.normalization.bias",
+      "gradient_tolerance_failures": [],
+      "parameter_gradient_tensors_compared": 263,
+      "parameter_gradient_elements_compared": 5269105,
+      "zero_gradient_tensors": [],
+      "padding_gradient_max": 0.0,
+      "eval_forward_error": {
+        "max_absolute": 5.7220458984375e-06,
+        "l2_relative": 1.629979635708878e-07
+      }
+    },
+    {
+      "config": {
+        "size": "small",
+        "family": "tac",
+        "track": "byte_ctc",
+        "width": 192,
+        "layers": 4,
+        "ff_width": 496,
+        "key_dim": 24,
+        "value_dim": 24,
+        "seed": 6201,
+        "side_dim": 12,
+        "slots": 8,
+        "heads": 4,
+        "horizontal_pool": 1
+      },
+      "dtype": "float64",
+      "status": "PASS_CONSTRUCTED_SOURCE_CORRESPONDENCE",
+      "forward_error": {
+        "max_absolute": 1.4210854715202004e-14,
+        "l2_relative": 3.4027762664827143e-16
+      },
+      "ctc_loss_absolute_error": 3.552713678800501e-15,
+      "gradient_max_absolute_error": 1.1013412404281553e-13,
+      "gradient_max_error_tensor": "frontend.backbone.encoder.blocks.3.blocks.0.channel_conv2.normalization.weight",
+      "gradient_tolerance_failures": [],
+      "parameter_gradient_tensors_compared": 263,
+      "parameter_gradient_elements_compared": 5269105,
+      "zero_gradient_tensors": [],
+      "padding_gradient_max": 0.0,
+      "eval_forward_error": {
+        "max_absolute": 1.4210854715202004e-14,
+        "l2_relative": 3.4027762664827143e-16
+      }
+    },
+    {
+      "config": {
+        "size": "small",
+        "family": "bigru",
+        "track": "byte_ctc",
+        "width": 256,
+        "layers": 3,
+        "ff_width": 872,
+        "key_dim": 32,
+        "value_dim": 16,
+        "seed": 6201,
+        "side_dim": 16,
+        "slots": 8,
+        "heads": 4,
+        "horizontal_pool": 1
+      },
+      "dtype": "float32",
+      "status": "PASS_CONSTRUCTED_SOURCE_CORRESPONDENCE",
+      "forward_error": {
+        "max_absolute": 4.291534423828125e-06,
+        "l2_relative": 1.6635699751077482e-07
+      },
+      "ctc_loss_absolute_error": 0.0,
+      "gradient_max_absolute_error": 7.724761962890625e-05,
+      "gradient_max_error_tensor": "frontend.backbone.encoder.blocks.2.blocks.0.channel_conv2.normalization.bias",
+      "gradient_tolerance_failures": [],
+      "parameter_gradient_tensors_compared": 201,
+      "parameter_gradient_elements_compared": 5277529,
+      "zero_gradient_tensors": [],
+      "padding_gradient_max": 0.0,
+      "eval_forward_error": {
+        "max_absolute": 4.291534423828125e-06,
+        "l2_relative": 1.6635699751077482e-07
+      }
+    },
+    {
+      "config": {
+        "size": "small",
+        "family": "bigru",
+        "track": "byte_ctc",
+        "width": 256,
+        "layers": 3,
+        "ff_width": 872,
+        "key_dim": 32,
+        "value_dim": 16,
+        "seed": 6201,
+        "side_dim": 16,
+        "slots": 8,
+        "heads": 4,
+        "horizontal_pool": 1
+      },
+      "dtype": "float64",
+      "status": "PASS_CONSTRUCTED_SOURCE_CORRESPONDENCE",
+      "forward_error": {
+        "max_absolute": 1.4210854715202004e-14,
+        "l2_relative": 3.778234471891781e-16
+      },
+      "ctc_loss_absolute_error": 0.0,
+      "gradient_max_absolute_error": 1.056932319443149e-13,
+      "gradient_max_error_tensor": "frontend.backbone.encoder.blocks.2.blocks.0.channel_conv2.normalization.bias",
+      "gradient_tolerance_failures": [],
+      "parameter_gradient_tensors_compared": 201,
+      "parameter_gradient_elements_compared": 5277529,
+      "zero_gradient_tensors": [],
+      "padding_gradient_max": 0.0,
+      "eval_forward_error": {
+        "max_absolute": 1.4210854715202004e-14,
+        "l2_relative": 3.778234471891781e-16
+      }
+    },
+    {
+      "config": {
+        "size": "small",
+        "family": "attention",
+        "track": "byte_ctc",
+        "width": 256,
+        "layers": 4,
+        "ff_width": 672,
+        "key_dim": 32,
+        "value_dim": 16,
+        "seed": 6201,
+        "side_dim": 16,
+        "slots": 8,
+        "heads": 4,
+        "horizontal_pool": 1
+      },
+      "dtype": "float32",
+      "status": "PASS_CONSTRUCTED_SOURCE_CORRESPONDENCE",
+      "forward_error": {
+        "max_absolute": 4.291534423828125e-06,
+        "l2_relative": 1.4379335766534496e-07
+      },
+      "ctc_loss_absolute_error": 0.0,
+      "gradient_max_absolute_error": 0.0001125335693359375,
+      "gradient_max_error_tensor": "frontend.backbone.encoder.blocks.2.blocks.0.channel_conv2.normalization.bias",
+      "gradient_tolerance_failures": [],
+      "parameter_gradient_tensors_compared": 195,
+      "parameter_gradient_elements_compared": 5281697,
+      "zero_gradient_tensors": [],
+      "padding_gradient_max": 0.0,
+      "eval_forward_error": {
+        "max_absolute": 4.291534423828125e-06,
+        "l2_relative": 1.4379335766534496e-07
+      }
+    },
+    {
+      "config": {
+        "size": "small",
+        "family": "attention",
+        "track": "byte_ctc",
+        "width": 256,
+        "layers": 4,
+        "ff_width": 672,
+        "key_dim": 32,
+        "value_dim": 16,
+        "seed": 6201,
+        "side_dim": 16,
+        "slots": 8,
+        "heads": 4,
+        "horizontal_pool": 1
+      },
+      "dtype": "float64",
+      "status": "PASS_CONSTRUCTED_SOURCE_CORRESPONDENCE",
+      "forward_error": {
+        "max_absolute": 8.881784197001252e-15,
+        "l2_relative": 3.385525633405932e-16
+      },
+      "ctc_loss_absolute_error": 0.0,
+      "gradient_max_absolute_error": 4.547473508864641e-13,
+      "gradient_max_error_tensor": "frontend.backbone.encoder.blocks.3.blocks.0.channel_conv2.normalization.bias",
+      "gradient_tolerance_failures": [],
+      "parameter_gradient_tensors_compared": 195,
+      "parameter_gradient_elements_compared": 5281697,
+      "zero_gradient_tensors": [],
+      "padding_gradient_max": 0.0,
+      "eval_forward_error": {
+        "max_absolute": 8.881784197001252e-15,
+        "l2_relative": 3.385525633405932e-16
+      }
+    },
+    {
+      "config": {
+        "size": "small",
+        "family": "conv",
+        "track": "byte_ctc",
+        "width": 256,
+        "layers": 5,
+        "ff_width": 816,
+        "key_dim": 32,
+        "value_dim": 16,
+        "seed": 6201,
+        "side_dim": 16,
+        "slots": 8,
+        "heads": 4,
+        "horizontal_pool": 1
+      },
+      "dtype": "float32",
+      "status": "PASS_CONSTRUCTED_SOURCE_CORRESPONDENCE",
+      "forward_error": {
+        "max_absolute": 4.76837158203125e-06,
+        "l2_relative": 1.6219479448409402e-07
+      },
+      "ctc_loss_absolute_error": 1.9073486328125e-06,
+      "gradient_max_absolute_error": 0.0001201629638671875,
+      "gradient_max_error_tensor": "frontend.backbone.encoder.blocks.2.blocks.0.channel_conv2.normalization.bias",
+      "gradient_tolerance_failures": [],
+      "parameter_gradient_tensors_compared": 207,
+      "parameter_gradient_elements_compared": 5283601,
+      "zero_gradient_tensors": [],
+      "padding_gradient_max": 0.0,
+      "eval_forward_error": {
+        "max_absolute": 4.76837158203125e-06,
+        "l2_relative": 1.6219479448409402e-07
+      }
+    },
+    {
+      "config": {
+        "size": "small",
+        "family": "conv",
+        "track": "byte_ctc",
+        "width": 256,
+        "layers": 5,
+        "ff_width": 816,
+        "key_dim": 32,
+        "value_dim": 16,
+        "seed": 6201,
+        "side_dim": 16,
+        "slots": 8,
+        "heads": 4,
+        "horizontal_pool": 1
+      },
+      "dtype": "float64",
+      "status": "PASS_CONSTRUCTED_SOURCE_CORRESPONDENCE",
+      "forward_error": {
+        "max_absolute": 9.769962616701378e-15,
+        "l2_relative": 3.5275763043794695e-16
+      },
+      "ctc_loss_absolute_error": 3.552713678800501e-15,
+      "gradient_max_absolute_error": 1.4876988529977098e-13,
+      "gradient_max_error_tensor": "frontend.backbone.encoder.blocks.3.blocks.0.channel_conv2.normalization.bias",
+      "gradient_tolerance_failures": [],
+      "parameter_gradient_tensors_compared": 207,
+      "parameter_gradient_elements_compared": 5283601,
+      "zero_gradient_tensors": [],
+      "padding_gradient_max": 0.0,
+      "eval_forward_error": {
+        "max_absolute": 9.769962616701378e-15,
+        "l2_relative": 3.5275763043794695e-16
+      }
+    }
+  ],
+  "elapsed_seconds": 20.34771463700008
+}

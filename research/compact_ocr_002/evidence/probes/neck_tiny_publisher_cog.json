@@ -1,0 +1,1300 @@
+{
+  "schema": "compact-ocr-002/source-owned-probe-integration-v1",
+  "status": "INCONCLUSIVE",
+  "scope": "neck_fixture_only",
+  "source_owned_report": {
+    "schema": "tac-osm-observatory/model-agnostic-report-v1",
+    "adapter": "COMPACT-OCR-002/neck_fixture/stateless-valid-crop-v1",
+    "architecture": {
+      "schema": "tac-osm-observatory/architecture-v1",
+      "module_type": "NeckProbeFixture",
+      "total_trainable": 597864,
+      "total_deployed_learned": 597864,
+      "component_parameters": {
+        "classifier": {
+          "trainable": 559386,
+          "deployed_learned": 559386,
+          "tensors": 2
+        },
+        "neck": {
+          "trainable": 38478,
+          "deployed_learned": 38478,
+          "tensors": 72
+        }
+      },
+      "module_types": {
+        "": "NeckProbeFixture",
+        "neck": "RecognitionNeck",
+        "neck.input_projection": "Linear",
+        "neck.mixer": "ScaledCogVisualMixer",
+        "neck.mixer.local": "ScaledVisualLocal",
+        "neck.mixer.local.trunk": "Sequential",
+        "neck.mixer.local.trunk.0": "Linear",
+        "neck.mixer.local.trunk.1": "GELU",
+        "neck.mixer.local.trunk.2": "LayerNorm",
+        "neck.mixer.local.key": "Linear",
+        "neck.mixer.local.val": "Linear",
+        "neck.mixer.local.typ": "Linear",
+        "neck.mixer.local.keyhead": "Linear",
+        "neck.mixer.local.valhead": "Linear",
+        "neck.mixer.local.out": "Linear",
+        "neck.mixer.blocks": "ModuleList",
+        "neck.mixer.blocks.0": "ScaledCogLayer",
+        "neck.mixer.blocks.0.norm": "LayerNorm",
+        "neck.mixer.blocks.0.inp": "Linear",
+        "neck.mixer.blocks.0.address": "Linear",
+        "neck.mixer.blocks.0.readaddr": "Linear",
+        "neck.mixer.blocks.0.payload": "Linear",
+        "neck.mixer.blocks.0.write": "Linear",
+        "neck.mixer.blocks.0.direct": "Linear",
+        "neck.mixer.blocks.0.combine": "Linear",
+        "neck.mixer.blocks.0.out": "Linear",
+        "neck.mixer.blocks.0.norm2": "LayerNorm",
+        "neck.mixer.blocks.0.ff": "Sequential",
+        "neck.mixer.blocks.0.ff.0": "Linear",
+        "neck.mixer.blocks.0.ff.1": "GELU",
+        "neck.mixer.blocks.0.ff.2": "Linear",
+        "neck.mixer.blocks.1": "ScaledCogLayer",
+        "neck.mixer.blocks.1.norm": "LayerNorm",
+        "neck.mixer.blocks.1.inp": "Linear",
+        "neck.mixer.blocks.1.address": "Linear",
+        "neck.mixer.blocks.1.readaddr": "Linear",
+        "neck.mixer.blocks.1.payload": "Linear",
+        "neck.mixer.blocks.1.write": "Linear",
+        "neck.mixer.blocks.1.direct": "Linear",
+        "neck.mixer.blocks.1.combine": "Linear",
+        "neck.mixer.blocks.1.out": "Linear",
+        "neck.mixer.blocks.1.norm2": "LayerNorm",
+        "neck.mixer.blocks.1.ff": "Sequential",
+        "neck.mixer.blocks.1.ff.0": "Linear",
+        "neck.mixer.blocks.1.ff.1": "GELU",
+        "neck.mixer.blocks.1.ff.2": "Linear",
+        "neck.mixer.payload_map": "ModuleList",
+        "neck.mixer.payload_map.0": "Linear",
+        "neck.mixer.payload_map.1": "Linear",
+        "neck.mixer.norm": "LayerNorm",
+        "neck.mixer.fusion": "Linear",
+        "neck.output_projection": "Linear",
+        "classifier": "Linear"
+      },
+      "phases": {
+        "replay_and_forecast": {
+          "ordered_leaf_calls": [
+            {
+              "module": "neck.input_projection",
+              "output_tensors": [
+                {
+                  "shape": [
+                    3,
+                    9,
+                    32
+                  ],
+                  "finite": true
+                }
+              ]
+            },
+            {
+              "module": "neck.mixer.local.trunk.0",
+              "output_tensors": [
+                {
+                  "shape": [
+                    3,
+                    9,
+                    24
+                  ],
+                  "finite": true
+                }
+              ]
+            },
+            {
+              "module": "neck.mixer.local.trunk.1",
+              "output_tensors": [
+                {
+                  "shape": [
+                    3,
+                    9,
+                    24
+                  ],
+                  "finite": true
+                }
+              ]
+            },
+            {
+              "module": "neck.mixer.local.trunk.2",
+              "output_tensors": [
+                {
+                  "shape": [
+                    3,
+                    9,
+                    24
+                  ],
+                  "finite": true
+                }
+              ]
+            },
+            {
+              "module": "neck.mixer.local.key",
+              "output_tensors": [
+                {
+                  "shape": [
+                    3,
+                    9,
+                    8
+                  ],
+                  "finite": true
+                }
+              ]
+            },
+            {
+              "module": "neck.mixer.local.val",
+              "output_tensors": [
+                {
+                  "shape": [
+                    3,
+                    9,
+                    8
+                  ],
+                  "finite": true
+                }
+              ]
+            },
+            {
+              "module": "neck.mixer.local.typ",
+              "output_tensors": [
+                {
+                  "shape": [
+                    3,
+                    9,
+                    4
+                  ],
+                  "finite": true
+                }
+              ]
+            },
+            {
+              "module": "neck.mixer.local.out",
+              "output_tensors": [
+                {
+                  "shape": [
+                    3,
+                    9,
+                    32
+                  ],
+                  "finite": true
+                }
+              ]
+            },
+            {
+              "module": "neck.mixer.local.keyhead",
+              "output_tensors": [
+                {
+                  "shape": [
+                    3,
+                    9,
+                    8
+                  ],
+                  "finite": true
+                }
+              ]
+            },
+            {
+              "module": "neck.mixer.local.valhead",
+              "output_tensors": [
+                {
+                  "shape": [
+                    3,
+                    9,
+                    8
+                  ],
+                  "finite": true
+                }
+              ]
+            },
+            {
+              "module": "neck.mixer.blocks.0.norm",
+              "output_tensors": [
+                {
+                  "shape": [
+                    3,
+                    9,
+                    32
+                  ],
+                  "finite": true
+                }
+              ]
+            },
+            {
+              "module": "neck.mixer.blocks.0.inp",
+              "output_tensors": [
+                {
+                  "shape": [
+                    3,
+                    9,
+                    64
+                  ],
+                  "finite": true
+                }
+              ]
+            },
+            {
+              "module": "neck.mixer.payload_map.0",
+              "output_tensors": [
+                {
+                  "shape": [
+                    3,
+                    9,
+                    8
+                  ],
+                  "finite": true
+                }
+              ]
+            },
+            {
+              "module": "neck.mixer.blocks.0.address",
+              "output_tensors": [
+                {
+                  "shape": [
+                    3,
+                    9,
+                    8
+                  ],
+                  "finite": true
+                }
+              ]
+            },
+            {
+              "module": "neck.mixer.blocks.0.readaddr",
+              "output_tensors": [
+                {
+                  "shape": [
+                    3,
+                    9,
+                    8
+                  ],
+                  "finite": true
+                }
+              ]
+            },
+            {
+              "module": "neck.mixer.blocks.0.payload",
+              "output_tensors": [
+                {
+                  "shape": [
+                    3,
+                    9,
+                    8
+                  ],
+                  "finite": true
+                }
+              ]
+            },
+            {
+              "module": "neck.mixer.blocks.0.write",
+              "output_tensors": [
+                {
+                  "shape": [
+                    3,
+                    9,
+                    1
+                  ],
+                  "finite": true
+                }
+              ]
+            },
+            {
+              "module": "neck.mixer.blocks.0.combine",
+              "output_tensors": [
+                {
+                  "shape": [
+                    3,
+                    9,
+                    32
+                  ],
+                  "finite": true
+                }
+              ]
+            },
+            {
+              "module": "neck.mixer.blocks.0.direct",
+              "output_tensors": [
+                {
+                  "shape": [
+                    3,
+                    9,
+                    32
+                  ],
+                  "finite": true
+                }
+              ]
+            },
+            {
+              "module": "neck.mixer.blocks.0.out",
+              "output_tensors": [
+                {
+                  "shape": [
+                    3,
+                    9,
+                    32
+                  ],
+                  "finite": true
+                }
+              ]
+            },
+            {
+              "module": "neck.mixer.blocks.0.norm2",
+              "output_tensors": [
+                {
+                  "shape": [
+                    3,
+                    9,
+                    32
+                  ],
+                  "finite": true
+                }
+              ]
+            },
+            {
+              "module": "neck.mixer.blocks.0.ff.0",
+              "output_tensors": [
+                {
+                  "shape": [
+                    3,
+                    9,
+                    96
+                  ],
+                  "finite": true
+                }
+              ]
+            },
+            {
+              "module": "neck.mixer.blocks.0.ff.1",
+              "output_tensors": [
+                {
+                  "shape": [
+                    3,
+                    9,
+                    96
+                  ],
+                  "finite": true
+                }
+              ]
+            },
+            {
+              "module": "neck.mixer.blocks.0.ff.2",
+              "output_tensors": [
+                {
+                  "shape": [
+                    3,
+                    9,
+                    32
+                  ],
+                  "finite": true
+                }
+              ]
+            },
+            {
+              "module": "neck.mixer.blocks.1.norm",
+              "output_tensors": [
+                {
+                  "shape": [
+                    3,
+                    9,
+                    32
+                  ],
+                  "finite": true
+                }
+              ]
+            },
+            {
+              "module": "neck.mixer.blocks.1.inp",
+              "output_tensors": [
+                {
+                  "shape": [
+                    3,
+                    9,
+                    64
+                  ],
+                  "finite": true
+                }
+              ]
+            },
+            {
+              "module": "neck.mixer.payload_map.1",
+              "output_tensors": [
+                {
+                  "shape": [
+                    3,
+                    9,
+                    8
+                  ],
+                  "finite": true
+                }
+              ]
+            },
+            {
+              "module": "neck.mixer.blocks.1.address",
+              "output_tensors": [
+                {
+                  "shape": [
+                    3,
+                    9,
+                    8
+                  ],
+                  "finite": true
+                }
+              ]
+            },
+            {
+              "module": "neck.mixer.blocks.1.readaddr",
+              "output_tensors": [
+                {
+                  "shape": [
+                    3,
+                    9,
+                    8
+                  ],
+                  "finite": true
+                }
+              ]
+            },
+            {
+              "module": "neck.mixer.blocks.1.payload",
+              "output_tensors": [
+                {
+                  "shape": [
+                    3,
+                    9,
+                    8
+                  ],
+                  "finite": true
+                }
+              ]
+            },
+            {
+              "module": "neck.mixer.blocks.1.write",
+              "output_tensors": [
+                {
+                  "shape": [
+                    3,
+                    9,
+                    1
+                  ],
+                  "finite": true
+                }
+              ]
+            },
+            {
+              "module": "neck.mixer.blocks.1.combine",
+              "output_tensors": [
+                {
+                  "shape": [
+                    3,
+                    9,
+                    32
+                  ],
+                  "finite": true
+                }
+              ]
+            },
+            {
+              "module": "neck.mixer.blocks.1.direct",
+              "output_tensors": [
+                {
+                  "shape": [
+                    3,
+                    9,
+                    32
+                  ],
+                  "finite": true
+                }
+              ]
+            },
+            {
+              "module": "neck.mixer.blocks.1.out",
+              "output_tensors": [
+                {
+                  "shape": [
+                    3,
+                    9,
+                    32
+                  ],
+                  "finite": true
+                }
+              ]
+            },
+            {
+              "module": "neck.mixer.blocks.1.norm2",
+              "output_tensors": [
+                {
+                  "shape": [
+                    3,
+                    9,
+                    32
+                  ],
+                  "finite": true
+                }
+              ]
+            },
+            {
+              "module": "neck.mixer.blocks.1.ff.0",
+              "output_tensors": [
+                {
+                  "shape": [
+                    3,
+                    9,
+                    96
+                  ],
+                  "finite": true
+                }
+              ]
+            },
+            {
+              "module": "neck.mixer.blocks.1.ff.1",
+              "output_tensors": [
+                {
+                  "shape": [
+                    3,
+                    9,
+                    96
+                  ],
+                  "finite": true
+                }
+              ]
+            },
+            {
+              "module": "neck.mixer.blocks.1.ff.2",
+              "output_tensors": [
+                {
+                  "shape": [
+                    3,
+                    9,
+                    32
+                  ],
+                  "finite": true
+                }
+              ]
+            },
+            {
+              "module": "neck.mixer.norm",
+              "output_tensors": [
+                {
+                  "shape": [
+                    3,
+                    9,
+                    32
+                  ],
+                  "finite": true
+                }
+              ]
+            },
+            {
+              "module": "neck.mixer.local.trunk.0",
+              "output_tensors": [
+                {
+                  "shape": [
+                    3,
+                    9,
+                    24
+                  ],
+                  "finite": true
+                }
+              ]
+            },
+            {
+              "module": "neck.mixer.local.trunk.1",
+              "output_tensors": [
+                {
+                  "shape": [
+                    3,
+                    9,
+                    24
+                  ],
+                  "finite": true
+                }
+              ]
+            },
+            {
+              "module": "neck.mixer.local.trunk.2",
+              "output_tensors": [
+                {
+                  "shape": [
+                    3,
+                    9,
+                    24
+                  ],
+                  "finite": true
+                }
+              ]
+            },
+            {
+              "module": "neck.mixer.local.key",
+              "output_tensors": [
+                {
+                  "shape": [
+                    3,
+                    9,
+                    8
+                  ],
+                  "finite": true
+                }
+              ]
+            },
+            {
+              "module": "neck.mixer.local.val",
+              "output_tensors": [
+                {
+                  "shape": [
+                    3,
+                    9,
+                    8
+                  ],
+                  "finite": true
+                }
+              ]
+            },
+            {
+              "module": "neck.mixer.local.typ",
+              "output_tensors": [
+                {
+                  "shape": [
+                    3,
+                    9,
+                    4
+                  ],
+                  "finite": true
+                }
+              ]
+            },
+            {
+              "module": "neck.mixer.local.out",
+              "output_tensors": [
+                {
+                  "shape": [
+                    3,
+                    9,
+                    32
+                  ],
+                  "finite": true
+                }
+              ]
+            },
+            {
+              "module": "neck.mixer.local.keyhead",
+              "output_tensors": [
+                {
+                  "shape": [
+                    3,
+                    9,
+                    8
+                  ],
+                  "finite": true
+                }
+              ]
+            },
+            {
+              "module": "neck.mixer.local.valhead",
+              "output_tensors": [
+                {
+                  "shape": [
+                    3,
+                    9,
+                    8
+                  ],
+                  "finite": true
+                }
+              ]
+            },
+            {
+              "module": "neck.mixer.blocks.0.norm",
+              "output_tensors": [
+                {
+                  "shape": [
+                    3,
+                    9,
+                    32
+                  ],
+                  "finite": true
+                }
+              ]
+            },
+            {
+              "module": "neck.mixer.blocks.0.inp",
+              "output_tensors": [
+                {
+                  "shape": [
+                    3,
+                    9,
+                    64
+                  ],
+                  "finite": true
+                }
+              ]
+            },
+            {
+              "module": "neck.mixer.payload_map.0",
+              "output_tensors": [
+                {
+                  "shape": [
+                    3,
+                    9,
+                    8
+                  ],
+                  "finite": true
+                }
+              ]
+            },
+            {
+              "module": "neck.mixer.blocks.0.address",
+              "output_tensors": [
+                {
+                  "shape": [
+                    3,
+                    9,
+                    8
+                  ],
+                  "finite": true
+                }
+              ]
+            },
+            {
+              "module": "neck.mixer.blocks.0.readaddr",
+              "output_tensors": [
+                {
+                  "shape": [
+                    3,
+                    9,
+                    8
+                  ],
+                  "finite": true
+                }
+              ]
+            },
+            {
+              "module": "neck.mixer.blocks.0.payload",
+              "output_tensors": [
+                {
+                  "shape": [
+                    3,
+                    9,
+                    8
+                  ],
+                  "finite": true
+                }
+              ]
+            },
+            {
+              "module": "neck.mixer.blocks.0.write",
+              "output_tensors": [
+                {
+                  "shape": [
+                    3,
+                    9,
+                    1
+                  ],
+                  "finite": true
+                }
+              ]
+            },
+            {
+              "module": "neck.mixer.blocks.0.combine",
+              "output_tensors": [
+                {
+                  "shape": [
+                    3,
+                    9,
+                    32
+                  ],
+                  "finite": true
+                }
+              ]
+            },
+            {
+              "module": "neck.mixer.blocks.0.direct",
+              "output_tensors": [
+                {
+                  "shape": [
+                    3,
+                    9,
+                    32
+                  ],
+                  "finite": true
+                }
+              ]
+            },
+            {
+              "module": "neck.mixer.blocks.0.out",
+              "output_tensors": [
+                {
+                  "shape": [
+                    3,
+                    9,
+                    32
+                  ],
+                  "finite": true
+                }
+              ]
+            },
+            {
+              "module": "neck.mixer.blocks.0.norm2",
+              "output_tensors": [
+                {
+                  "shape": [
+                    3,
+                    9,
+                    32
+                  ],
+                  "finite": true
+                }
+              ]
+            },
+            {
+              "module": "neck.mixer.blocks.0.ff.0",
+              "output_tensors": [
+                {
+                  "shape": [
+                    3,
+                    9,
+                    96
+                  ],
+                  "finite": true
+                }
+              ]
+            },
+            {
+              "module": "neck.mixer.blocks.0.ff.1",
+              "output_tensors": [
+                {
+                  "shape": [
+                    3,
+                    9,
+                    96
+                  ],
+                  "finite": true
+                }
+              ]
+            },
+            {
+              "module": "neck.mixer.blocks.0.ff.2",
+              "output_tensors": [
+                {
+                  "shape": [
+                    3,
+                    9,
+                    32
+                  ],
+                  "finite": true
+                }
+              ]
+            },
+            {
+              "module": "neck.mixer.blocks.1.norm",
+              "output_tensors": [
+                {
+                  "shape": [
+                    3,
+                    9,
+                    32
+                  ],
+                  "finite": true
+                }
+              ]
+            },
+            {
+              "module": "neck.mixer.blocks.1.inp",
+              "output_tensors": [
+                {
+                  "shape": [
+                    3,
+                    9,
+                    64
+                  ],
+                  "finite": true
+                }
+              ]
+            },
+            {
+              "module": "neck.mixer.payload_map.1",
+              "output_tensors": [
+                {
+                  "shape": [
+                    3,
+                    9,
+                    8
+                  ],
+                  "finite": true
+                }
+              ]
+            },
+            {
+              "module": "neck.mixer.blocks.1.address",
+              "output_tensors": [
+                {
+                  "shape": [
+                    3,
+                    9,
+                    8
+                  ],
+                  "finite": true
+                }
+              ]
+            },
+            {
+              "module": "neck.mixer.blocks.1.readaddr",
+              "output_tensors": [
+                {
+                  "shape": [
+                    3,
+                    9,
+                    8
+                  ],
+                  "finite": true
+                }
+              ]
+            },
+            {
+              "module": "neck.mixer.blocks.1.payload",
+              "output_tensors": [
+                {
+                  "shape": [
+                    3,
+                    9,
+                    8
+                  ],
+                  "finite": true
+                }
+              ]
+            },
+            {
+              "module": "neck.mixer.blocks.1.write",
+              "output_tensors": [
+                {
+                  "shape": [
+                    3,
+                    9,
+                    1
+                  ],
+                  "finite": true
+                }
+              ]
+            },
+            {
+              "module": "neck.mixer.blocks.1.combine",
+              "output_tensors": [
+                {
+                  "shape": [
+                    3,
+                    9,
+                    32
+                  ],
+                  "finite": true
+                }
+              ]
+            },
+            {
+              "module": "neck.mixer.blocks.1.direct",
+              "output_tensors": [
+                {
+                  "shape": [
+                    3,
+                    9,
+                    32
+                  ],
+                  "finite": true
+                }
+              ]
+            },
+            {
+              "module": "neck.mixer.blocks.1.out",
+              "output_tensors": [
+                {
+                  "shape": [
+                    3,
+                    9,
+                    32
+                  ],
+                  "finite": true
+                }
+              ]
+            },
+            {
+              "module": "neck.mixer.blocks.1.norm2",
+              "output_tensors": [
+                {
+                  "shape": [
+                    3,
+                    9,
+                    32
+                  ],
+                  "finite": true
+                }
+              ]
+            },
+            {
+              "module": "neck.mixer.blocks.1.ff.0",
+              "output_tensors": [
+                {
+                  "shape": [
+                    3,
+                    9,
+                    96
+                  ],
+                  "finite": true
+                }
+              ]
+            },
+            {
+              "module": "neck.mixer.blocks.1.ff.1",
+              "output_tensors": [
+                {
+                  "shape": [
+                    3,
+                    9,
+                    96
+                  ],
+                  "finite": true
+                }
+              ]
+            },
+            {
+              "module": "neck.mixer.blocks.1.ff.2",
+              "output_tensors": [
+                {
+                  "shape": [
+                    3,
+                    9,
+                    32
+                  ],
+                  "finite": true
+                }
+              ]
+            },
+            {
+              "module": "neck.mixer.norm",
+              "output_tensors": [
+                {
+                  "shape": [
+                    3,
+                    9,
+                    32
+                  ],
+                  "finite": true
+                }
+              ]
+            },
+            {
+              "module": "neck.mixer.fusion",
+              "output_tensors": [
+                {
+                  "shape": [
+                    3,
+                    9,
+                    32
+                  ],
+                  "finite": true
+                }
+              ]
+            },
+            {
+              "module": "neck.output_projection",
+              "output_tensors": [
+                {
+                  "shape": [
+                    3,
+                    9,
+                    80
+                  ],
+                  "finite": true
+                }
+              ]
+            },
+            {
+              "module": "classifier",
+              "output_tensors": [
+                {
+                  "shape": [
+                    3,
+                    9,
+                    6906
+                  ],
+                  "finite": true
+                }
+              ]
+            }
+          ],
+          "meaning": "runtime call order only; not a computational DAG",
+          "unobserved_modules": [
+            "neck",
+            "neck.mixer",
+            "neck.mixer.blocks",
+            "neck.mixer.blocks.0",
+            "neck.mixer.blocks.0.ff",
+            "neck.mixer.blocks.1",
+            "neck.mixer.blocks.1.ff",
+            "neck.mixer.local",
+            "neck.mixer.local.trunk",
+            "neck.mixer.payload_map"
+          ]
+        }
+      },
+      "qualification": "inspection_only_not_trained_or_proven"
+    },
+    "memory": {
+      "schema": "tac-osm-observatory/model-agnostic-memory-v1",
+      "adapter": "COMPACT-OCR-002/neck_fixture/stateless-valid-crop-v1",
+      "batch": 3,
+      "events": 0,
+      "state_components": [],
+      "timeline": [],
+      "interventions": {
+        "<reset_all>": {
+          "head_mean_absolute_change": {
+            "neck_features": 0.0,
+            "ctc_log_probs": 0.0,
+            "metadata.feature_lengths": 0.0
+          },
+          "intervention": "state_reset_no_history"
+        }
+      },
+      "query_does_not_write_state": true,
+      "candidate_permutation": {
+        "status": "INCONCLUSIVE_NOT_DECLARED"
+      },
+      "coverage": "stateless_model",
+      "qualification": "local_no_fit_diagnostics_not_capability_evidence"
+    },
+    "dependencies": {
+      "schema": "tac-osm-observatory/model-agnostic-dependency-v1",
+      "status": "MEASURED",
+      "adapter": "COMPACT-OCR-002/neck_fixture/stateless-valid-crop-v1",
+      "heads": {
+        "actual.neck_features": {
+          "input_features": {
+            "connected": true,
+            "finite": true,
+            "gradient_l2": 24.91611099243164
+          },
+          "neck_feature_leaf": {
+            "connected": false,
+            "finite": null,
+            "gradient_l2": null
+          }
+        },
+        "actual.ctc_log_probs": {
+          "input_features": {
+            "connected": true,
+            "finite": true,
+            "gradient_l2": 447.689453125
+          },
+          "neck_feature_leaf": {
+            "connected": false,
+            "finite": null,
+            "gradient_l2": null
+          }
+        },
+        "actual.metadata.feature_lengths": {
+          "input_features": {
+            "connected": false,
+            "finite": null,
+            "gradient_l2": null
+          },
+          "neck_feature_leaf": {
+            "connected": false,
+            "finite": null,
+            "gradient_l2": null
+          }
+        },
+        "classifier_replay.ctc_log_probs": {
+          "input_features": {
+            "connected": false,
+            "finite": null,
+            "gradient_l2": null
+          },
+          "neck_feature_leaf": {
+            "connected": true,
+            "finite": true,
+            "gradient_l2": 689.7672729492188
+          }
+        }
+      },
+      "qualification": "local_gradient_not_global_data_flow_proof"
+    },
+    "entity_isolation": {
+      "status": "INCONCLUSIVE_NOT_REQUESTED"
+    },
+    "runtime": {
+      "status": "INCONCLUSIVE_NOT_REQUESTED"
+    },
+    "qualification": "no_fit_model_local_engineering_only",
+    "coverage": {
+      "memory_probe": "MEASURED",
+      "dependency_probe": "MEASURED",
+      "entity_isolation": "INCONCLUSIVE_NOT_REQUESTED",
+      "candidate_permutation": "INCONCLUSIVE_NOT_DECLARED",
+      "prediction_state_purity": "PASS",
+      "runtime": "INCONCLUSIVE_NOT_REQUESTED"
+    },
+    "interpretation": {
+      "schema": "tac-osm-observatory/interpretation-v1",
+      "alerts": [],
+      "rule": "hypotheses only; corroborate on authentic FIT/DEV trajectories"
+    },
+    "integrity_status": "INCONCLUSIVE"
+  },
+  "source_owned_entity_isolation": {
+    "schema": "tac-osm-observatory/model-agnostic-isolation-v1",
+    "adapter": "COMPACT-OCR-002/neck_fixture/stateless-valid-crop-v1",
+    "status": "PASS",
+    "entities": 3,
+    "max_absolute_difference": 9.5367431640625e-07,
+    "tolerance": 1e-05,
+    "within_tolerance": true,
+    "qualification": "model_batch_isolation_not_source_identity_authentication"
+  },
+  "source_contract": {
+    "repository": "FPC-effortless/TAC-OSM",
+    "commit": "5f288776f87be1423ec607f5077b96400654ffdc",
+    "verified_files_sha256": {
+      "research_probe.py": "ff37643ec203373266667dfa4cbdefa0c5f5c6d60cea455807d82253721d42ac",
+      "research_torch_basics.py": "28f25c2a247520b7143cae152f699b37faf460b2a702217fbd23b8a7430a583a",
+      "research_interpretation.py": "b374e78488f6699cc9e20e007012885e0af1adb5fea7d128e1f21e5b910234ed"
+    }
+  },
+  "model_source_evidence": {
+    "status": "INCONCLUSIVE_COMPLETE_SOURCE_NOT_ATTESTED",
+    "observed_local_module_source_sha256": {
+      "/workspace/scratch/a8afdf33fe2e/ocr_v2_cog/probe_adapter.py": "81ab3f19642a364189147b72f5455eac3df0d5794f020fd9fde109105ccc6927",
+      "/workspace/scratch/a8afdf33fe2e/ocr_compact_002/compact_ocr_v2/models.py": "4a539133779faccd9cc6b98a0bdb1715164c103dbe2c0c48d2bfc1ca5f21f2a3",
+      "/workspace/scratch/a8afdf33fe2e/ocr_compact_002/compact_ocr_v2/cog/scaled_cog.py": "a180900ccc523a5748b48a4a02c17b472c1e9949a6707749f9f741f61a9ec6b0"
+    },
+    "classes_without_local_source": [],
+    "reason": "Local module files do not establish complete functional dependency, checkpoint, data, or formal evidence closure."
+  },
+  "ownership": {
+    "owners": [
+      "neck-a",
+      "neck-b",
+      "neck-c"
+    ],
+    "duplicate_owners_rejected": true,
+    "owner_order_checked_before_forecast": true,
+    "not_source_identity_authentication": true
+  },
+  "public_state_contract": "stateless full-crop API; transient internal states are not exposed or lesioned",
+  "unsupported": {
+    "candidate_permutation": "INCONCLUSIVE_NOT_DECLARED",
+    "internal_memory_interventions": "INCONCLUSIVE_NOT_EXPOSED_BY_PUBLIC_FULL_CROP_API",
+    "complete_image_path": "INCONCLUSIVE_NECK_FIXTURE_ONLY"
+  },
+  "input_metadata": {
+    "time_capacity": 9,
+    "widths_or_lengths": [
+      9,
+      9,
+      5
+    ],
+    "integer_width_gradients": "NOT_DEFINED_DISCRETE_SHAPE_METADATA"
+  },
+  "optimizer_steps": 0,
+  "ocr_quality_scoring": false,
+  "qualification": "synthetic/local engineering observations do not establish training, general causal dependence, formal closure, or OCR quality"
+}
