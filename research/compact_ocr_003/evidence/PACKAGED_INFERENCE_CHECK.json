@@ -1,0 +1,977 @@
+{
+  "status": "PASS_CONSTRUCTED_ENGINEERING_ONLY",
+  "scope": "CPU FP32/FP64; unchanged initialized weights; no OCR scores",
+  "default_backend": "separate directions; hoisted routing; compact slot lookup",
+  "experimental_batched_mode": "DISABLED_BY_DEFAULT; changed GEMM rounding can alter near-tie hard routing; no universal equivalence claim",
+  "runtime": {
+    "torch": "2.9.1+cpu",
+    "python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]"
+  },
+  "model_cases": [
+    {
+      "config": {
+        "size": "tiny",
+        "family": "cog",
+        "track": "publisher_alphabet",
+        "width": 32,
+        "layers": 2,
+        "ff_width": 96,
+        "key_dim": 8,
+        "value_dim": 8,
+        "seed": 6201,
+        "side_dim": 8,
+        "slots": 8,
+        "heads": 4,
+        "horizontal_pool": 1
+      },
+      "batch": 1,
+      "time": 1,
+      "valid_lengths": [
+        1
+      ],
+      "errors": {
+        "batch=True,compact=True": 3.5762786865234375e-07,
+        "batch=False,compact=True": 0.0,
+        "batch=True,compact=False": 3.5762786865234375e-07
+      },
+      "parameter_buffer_rng_unchanged": true
+    },
+    {
+      "config": {
+        "size": "tiny",
+        "family": "cog",
+        "track": "publisher_alphabet",
+        "width": 32,
+        "layers": 2,
+        "ff_width": 96,
+        "key_dim": 8,
+        "value_dim": 8,
+        "seed": 6201,
+        "side_dim": 8,
+        "slots": 8,
+        "heads": 4,
+        "horizontal_pool": 1
+      },
+      "batch": 1,
+      "time": 80,
+      "valid_lengths": [
+        80
+      ],
+      "errors": {
+        "batch=True,compact=True": 1.1920928955078125e-07,
+        "batch=False,compact=True": 0.0,
+        "batch=True,compact=False": 1.1920928955078125e-07
+      },
+      "parameter_buffer_rng_unchanged": true
+    },
+    {
+      "config": {
+        "size": "tiny",
+        "family": "cog",
+        "track": "publisher_alphabet",
+        "width": 32,
+        "layers": 2,
+        "ff_width": 96,
+        "key_dim": 8,
+        "value_dim": 8,
+        "seed": 6201,
+        "side_dim": 8,
+        "slots": 8,
+        "heads": 4,
+        "horizontal_pool": 1
+      },
+      "batch": 2,
+      "time": 65,
+      "valid_lengths": [
+        31,
+        65
+      ],
+      "errors": {
+        "batch=True,compact=True": 0.0,
+        "batch=False,compact=True": 0.0,
+        "batch=True,compact=False": 0.0
+      },
+      "parameter_buffer_rng_unchanged": true
+    },
+    {
+      "config": {
+        "size": "tiny",
+        "family": "cog",
+        "track": "publisher_alphabet",
+        "width": 32,
+        "layers": 2,
+        "ff_width": 96,
+        "key_dim": 8,
+        "value_dim": 8,
+        "seed": 6201,
+        "side_dim": 8,
+        "slots": 8,
+        "heads": 4,
+        "horizontal_pool": 1
+      },
+      "batch": 1,
+      "time": 256,
+      "valid_lengths": [
+        256
+      ],
+      "errors": {
+        "batch=True,compact=True": 0.0,
+        "batch=False,compact=True": 0.0,
+        "batch=True,compact=False": 0.0
+      },
+      "parameter_buffer_rng_unchanged": true
+    },
+    {
+      "config": {
+        "size": "tiny",
+        "family": "cog_unified",
+        "track": "publisher_alphabet",
+        "width": 32,
+        "layers": 2,
+        "ff_width": 96,
+        "key_dim": 8,
+        "value_dim": 8,
+        "seed": 6201,
+        "side_dim": 8,
+        "slots": 8,
+        "heads": 4,
+        "horizontal_pool": 1
+      },
+      "batch": 1,
+      "time": 1,
+      "valid_lengths": [
+        1
+      ],
+      "errors": {
+        "batch=True,compact=True": 4.76837158203125e-07,
+        "batch=False,compact=True": 0.0,
+        "batch=True,compact=False": 4.76837158203125e-07
+      },
+      "parameter_buffer_rng_unchanged": true
+    },
+    {
+      "config": {
+        "size": "tiny",
+        "family": "cog_unified",
+        "track": "publisher_alphabet",
+        "width": 32,
+        "layers": 2,
+        "ff_width": 96,
+        "key_dim": 8,
+        "value_dim": 8,
+        "seed": 6201,
+        "side_dim": 8,
+        "slots": 8,
+        "heads": 4,
+        "horizontal_pool": 1
+      },
+      "batch": 1,
+      "time": 80,
+      "valid_lengths": [
+        80
+      ],
+      "errors": {
+        "batch=True,compact=True": 2.384185791015625e-07,
+        "batch=False,compact=True": 0.0,
+        "batch=True,compact=False": 2.384185791015625e-07
+      },
+      "parameter_buffer_rng_unchanged": true
+    },
+    {
+      "config": {
+        "size": "tiny",
+        "family": "cog_unified",
+        "track": "publisher_alphabet",
+        "width": 32,
+        "layers": 2,
+        "ff_width": 96,
+        "key_dim": 8,
+        "value_dim": 8,
+        "seed": 6201,
+        "side_dim": 8,
+        "slots": 8,
+        "heads": 4,
+        "horizontal_pool": 1
+      },
+      "batch": 2,
+      "time": 65,
+      "valid_lengths": [
+        31,
+        65
+      ],
+      "errors": {
+        "batch=True,compact=True": 2.384185791015625e-07,
+        "batch=False,compact=True": 0.0,
+        "batch=True,compact=False": 2.384185791015625e-07
+      },
+      "parameter_buffer_rng_unchanged": true
+    },
+    {
+      "config": {
+        "size": "tiny",
+        "family": "cog_unified",
+        "track": "publisher_alphabet",
+        "width": 32,
+        "layers": 2,
+        "ff_width": 96,
+        "key_dim": 8,
+        "value_dim": 8,
+        "seed": 6201,
+        "side_dim": 8,
+        "slots": 8,
+        "heads": 4,
+        "horizontal_pool": 1
+      },
+      "batch": 1,
+      "time": 256,
+      "valid_lengths": [
+        256
+      ],
+      "errors": {
+        "batch=True,compact=True": 0.0,
+        "batch=False,compact=True": 0.0,
+        "batch=True,compact=False": 0.0
+      },
+      "parameter_buffer_rng_unchanged": true
+    },
+    {
+      "config": {
+        "size": "small",
+        "family": "cog",
+        "track": "publisher_alphabet",
+        "width": 96,
+        "layers": 2,
+        "ff_width": 288,
+        "key_dim": 24,
+        "value_dim": 16,
+        "seed": 6201,
+        "side_dim": 8,
+        "slots": 8,
+        "heads": 4,
+        "horizontal_pool": 1
+      },
+      "batch": 1,
+      "time": 1,
+      "valid_lengths": [
+        1
+      ],
+      "errors": {
+        "batch=True,compact=True": 4.76837158203125e-07,
+        "batch=False,compact=True": 0.0,
+        "batch=True,compact=False": 4.76837158203125e-07
+      },
+      "parameter_buffer_rng_unchanged": true
+    },
+    {
+      "config": {
+        "size": "small",
+        "family": "cog",
+        "track": "publisher_alphabet",
+        "width": 96,
+        "layers": 2,
+        "ff_width": 288,
+        "key_dim": 24,
+        "value_dim": 16,
+        "seed": 6201,
+        "side_dim": 8,
+        "slots": 8,
+        "heads": 4,
+        "horizontal_pool": 1
+      },
+      "batch": 1,
+      "time": 80,
+      "valid_lengths": [
+        80
+      ],
+      "errors": {
+        "batch=True,compact=True": 2.384185791015625e-07,
+        "batch=False,compact=True": 0.0,
+        "batch=True,compact=False": 2.384185791015625e-07
+      },
+      "parameter_buffer_rng_unchanged": true
+    },
+    {
+      "config": {
+        "size": "small",
+        "family": "cog",
+        "track": "publisher_alphabet",
+        "width": 96,
+        "layers": 2,
+        "ff_width": 288,
+        "key_dim": 24,
+        "value_dim": 16,
+        "seed": 6201,
+        "side_dim": 8,
+        "slots": 8,
+        "heads": 4,
+        "horizontal_pool": 1
+      },
+      "batch": 2,
+      "time": 65,
+      "valid_lengths": [
+        31,
+        65
+      ],
+      "errors": {
+        "batch=True,compact=True": 2.384185791015625e-07,
+        "batch=False,compact=True": 0.0,
+        "batch=True,compact=False": 2.384185791015625e-07
+      },
+      "parameter_buffer_rng_unchanged": true
+    },
+    {
+      "config": {
+        "size": "small",
+        "family": "cog",
+        "track": "publisher_alphabet",
+        "width": 96,
+        "layers": 2,
+        "ff_width": 288,
+        "key_dim": 24,
+        "value_dim": 16,
+        "seed": 6201,
+        "side_dim": 8,
+        "slots": 8,
+        "heads": 4,
+        "horizontal_pool": 1
+      },
+      "batch": 1,
+      "time": 256,
+      "valid_lengths": [
+        256
+      ],
+      "errors": {
+        "batch=True,compact=True": 0.0,
+        "batch=False,compact=True": 0.0,
+        "batch=True,compact=False": 0.0
+      },
+      "parameter_buffer_rng_unchanged": true
+    },
+    {
+      "config": {
+        "size": "small",
+        "family": "cog_unified",
+        "track": "publisher_alphabet",
+        "width": 96,
+        "layers": 2,
+        "ff_width": 288,
+        "key_dim": 24,
+        "value_dim": 16,
+        "seed": 6201,
+        "side_dim": 8,
+        "slots": 8,
+        "heads": 4,
+        "horizontal_pool": 1
+      },
+      "batch": 1,
+      "time": 1,
+      "valid_lengths": [
+        1
+      ],
+      "errors": {
+        "batch=True,compact=True": 4.76837158203125e-07,
+        "batch=False,compact=True": 0.0,
+        "batch=True,compact=False": 4.76837158203125e-07
+      },
+      "parameter_buffer_rng_unchanged": true
+    },
+    {
+      "config": {
+        "size": "small",
+        "family": "cog_unified",
+        "track": "publisher_alphabet",
+        "width": 96,
+        "layers": 2,
+        "ff_width": 288,
+        "key_dim": 24,
+        "value_dim": 16,
+        "seed": 6201,
+        "side_dim": 8,
+        "slots": 8,
+        "heads": 4,
+        "horizontal_pool": 1
+      },
+      "batch": 1,
+      "time": 80,
+      "valid_lengths": [
+        80
+      ],
+      "errors": {
+        "batch=True,compact=True": 2.384185791015625e-07,
+        "batch=False,compact=True": 0.0,
+        "batch=True,compact=False": 2.384185791015625e-07
+      },
+      "parameter_buffer_rng_unchanged": true
+    },
+    {
+      "config": {
+        "size": "small",
+        "family": "cog_unified",
+        "track": "publisher_alphabet",
+        "width": 96,
+        "layers": 2,
+        "ff_width": 288,
+        "key_dim": 24,
+        "value_dim": 16,
+        "seed": 6201,
+        "side_dim": 8,
+        "slots": 8,
+        "heads": 4,
+        "horizontal_pool": 1
+      },
+      "batch": 2,
+      "time": 65,
+      "valid_lengths": [
+        31,
+        65
+      ],
+      "errors": {
+        "batch=True,compact=True": 0.0,
+        "batch=False,compact=True": 0.0,
+        "batch=True,compact=False": 0.0
+      },
+      "parameter_buffer_rng_unchanged": true
+    },
+    {
+      "config": {
+        "size": "small",
+        "family": "cog_unified",
+        "track": "publisher_alphabet",
+        "width": 96,
+        "layers": 2,
+        "ff_width": 288,
+        "key_dim": 24,
+        "value_dim": 16,
+        "seed": 6201,
+        "side_dim": 8,
+        "slots": 8,
+        "heads": 4,
+        "horizontal_pool": 1
+      },
+      "batch": 1,
+      "time": 256,
+      "valid_lengths": [
+        256
+      ],
+      "errors": {
+        "batch=True,compact=True": 0.0,
+        "batch=False,compact=True": 0.0,
+        "batch=True,compact=False": 0.0
+      },
+      "parameter_buffer_rng_unchanged": true
+    },
+    {
+      "config": {
+        "size": "tiny",
+        "family": "cog",
+        "track": "byte_ctc",
+        "width": 128,
+        "layers": 3,
+        "ff_width": 280,
+        "key_dim": 16,
+        "value_dim": 8,
+        "seed": 6201,
+        "side_dim": 8,
+        "slots": 8,
+        "heads": 4,
+        "horizontal_pool": 1
+      },
+      "batch": 1,
+      "time": 1,
+      "valid_lengths": [
+        1
+      ],
+      "errors": {
+        "batch=True,compact=True": 3.5762786865234375e-07,
+        "batch=False,compact=True": 0.0,
+        "batch=True,compact=False": 3.5762786865234375e-07
+      },
+      "parameter_buffer_rng_unchanged": true
+    },
+    {
+      "config": {
+        "size": "tiny",
+        "family": "cog",
+        "track": "byte_ctc",
+        "width": 128,
+        "layers": 3,
+        "ff_width": 280,
+        "key_dim": 16,
+        "value_dim": 8,
+        "seed": 6201,
+        "side_dim": 8,
+        "slots": 8,
+        "heads": 4,
+        "horizontal_pool": 1
+      },
+      "batch": 1,
+      "time": 80,
+      "valid_lengths": [
+        80
+      ],
+      "errors": {
+        "batch=True,compact=True": 2.384185791015625e-07,
+        "batch=False,compact=True": 0.0,
+        "batch=True,compact=False": 2.384185791015625e-07
+      },
+      "parameter_buffer_rng_unchanged": true
+    },
+    {
+      "config": {
+        "size": "tiny",
+        "family": "cog",
+        "track": "byte_ctc",
+        "width": 128,
+        "layers": 3,
+        "ff_width": 280,
+        "key_dim": 16,
+        "value_dim": 8,
+        "seed": 6201,
+        "side_dim": 8,
+        "slots": 8,
+        "heads": 4,
+        "horizontal_pool": 1
+      },
+      "batch": 2,
+      "time": 65,
+      "valid_lengths": [
+        31,
+        65
+      ],
+      "errors": {
+        "batch=True,compact=True": 4.76837158203125e-07,
+        "batch=False,compact=True": 0.0,
+        "batch=True,compact=False": 4.76837158203125e-07
+      },
+      "parameter_buffer_rng_unchanged": true
+    },
+    {
+      "config": {
+        "size": "tiny",
+        "family": "cog",
+        "track": "byte_ctc",
+        "width": 128,
+        "layers": 3,
+        "ff_width": 280,
+        "key_dim": 16,
+        "value_dim": 8,
+        "seed": 6201,
+        "side_dim": 8,
+        "slots": 8,
+        "heads": 4,
+        "horizontal_pool": 1
+      },
+      "batch": 1,
+      "time": 256,
+      "valid_lengths": [
+        256
+      ],
+      "errors": {
+        "batch=True,compact=True": 0.0,
+        "batch=False,compact=True": 0.0,
+        "batch=True,compact=False": 0.0
+      },
+      "parameter_buffer_rng_unchanged": true
+    },
+    {
+      "config": {
+        "size": "tiny",
+        "family": "cog_unified",
+        "track": "byte_ctc",
+        "width": 128,
+        "layers": 3,
+        "ff_width": 264,
+        "key_dim": 16,
+        "value_dim": 8,
+        "seed": 6201,
+        "side_dim": 8,
+        "slots": 8,
+        "heads": 4,
+        "horizontal_pool": 1
+      },
+      "batch": 1,
+      "time": 1,
+      "valid_lengths": [
+        1
+      ],
+      "errors": {
+        "batch=True,compact=True": 4.76837158203125e-07,
+        "batch=False,compact=True": 0.0,
+        "batch=True,compact=False": 4.76837158203125e-07
+      },
+      "parameter_buffer_rng_unchanged": true
+    },
+    {
+      "config": {
+        "size": "tiny",
+        "family": "cog_unified",
+        "track": "byte_ctc",
+        "width": 128,
+        "layers": 3,
+        "ff_width": 264,
+        "key_dim": 16,
+        "value_dim": 8,
+        "seed": 6201,
+        "side_dim": 8,
+        "slots": 8,
+        "heads": 4,
+        "horizontal_pool": 1
+      },
+      "batch": 1,
+      "time": 80,
+      "valid_lengths": [
+        80
+      ],
+      "errors": {
+        "batch=True,compact=True": 0.0,
+        "batch=False,compact=True": 0.0,
+        "batch=True,compact=False": 0.0
+      },
+      "parameter_buffer_rng_unchanged": true
+    },
+    {
+      "config": {
+        "size": "tiny",
+        "family": "cog_unified",
+        "track": "byte_ctc",
+        "width": 128,
+        "layers": 3,
+        "ff_width": 264,
+        "key_dim": 16,
+        "value_dim": 8,
+        "seed": 6201,
+        "side_dim": 8,
+        "slots": 8,
+        "heads": 4,
+        "horizontal_pool": 1
+      },
+      "batch": 2,
+      "time": 65,
+      "valid_lengths": [
+        31,
+        65
+      ],
+      "errors": {
+        "batch=True,compact=True": 2.980232238769531e-07,
+        "batch=False,compact=True": 0.0,
+        "batch=True,compact=False": 2.980232238769531e-07
+      },
+      "parameter_buffer_rng_unchanged": true
+    },
+    {
+      "config": {
+        "size": "tiny",
+        "family": "cog_unified",
+        "track": "byte_ctc",
+        "width": 128,
+        "layers": 3,
+        "ff_width": 264,
+        "key_dim": 16,
+        "value_dim": 8,
+        "seed": 6201,
+        "side_dim": 8,
+        "slots": 8,
+        "heads": 4,
+        "horizontal_pool": 1
+      },
+      "batch": 1,
+      "time": 256,
+      "valid_lengths": [
+        256
+      ],
+      "errors": {
+        "batch=True,compact=True": 0.0,
+        "batch=False,compact=True": 0.0,
+        "batch=True,compact=False": 0.0
+      },
+      "parameter_buffer_rng_unchanged": true
+    },
+    {
+      "config": {
+        "size": "small",
+        "family": "cog",
+        "track": "byte_ctc",
+        "width": 192,
+        "layers": 6,
+        "ff_width": 520,
+        "key_dim": 32,
+        "value_dim": 16,
+        "seed": 6201,
+        "side_dim": 12,
+        "slots": 8,
+        "heads": 4,
+        "horizontal_pool": 1
+      },
+      "batch": 1,
+      "time": 1,
+      "valid_lengths": [
+        1
+      ],
+      "errors": {
+        "batch=True,compact=True": 4.76837158203125e-07,
+        "batch=False,compact=True": 0.0,
+        "batch=True,compact=False": 4.76837158203125e-07
+      },
+      "parameter_buffer_rng_unchanged": true
+    },
+    {
+      "config": {
+        "size": "small",
+        "family": "cog",
+        "track": "byte_ctc",
+        "width": 192,
+        "layers": 6,
+        "ff_width": 520,
+        "key_dim": 32,
+        "value_dim": 16,
+        "seed": 6201,
+        "side_dim": 12,
+        "slots": 8,
+        "heads": 4,
+        "horizontal_pool": 1
+      },
+      "batch": 1,
+      "time": 80,
+      "valid_lengths": [
+        80
+      ],
+      "errors": {
+        "batch=True,compact=True": 0.0,
+        "batch=False,compact=True": 0.0,
+        "batch=True,compact=False": 0.0
+      },
+      "parameter_buffer_rng_unchanged": true
+    },
+    {
+      "config": {
+        "size": "small",
+        "family": "cog",
+        "track": "byte_ctc",
+        "width": 192,
+        "layers": 6,
+        "ff_width": 520,
+        "key_dim": 32,
+        "value_dim": 16,
+        "seed": 6201,
+        "side_dim": 12,
+        "slots": 8,
+        "heads": 4,
+        "horizontal_pool": 1
+      },
+      "batch": 2,
+      "time": 65,
+      "valid_lengths": [
+        31,
+        65
+      ],
+      "errors": {
+        "batch=True,compact=True": 2.384185791015625e-07,
+        "batch=False,compact=True": 0.0,
+        "batch=True,compact=False": 2.384185791015625e-07
+      },
+      "parameter_buffer_rng_unchanged": true
+    },
+    {
+      "config": {
+        "size": "small",
+        "family": "cog",
+        "track": "byte_ctc",
+        "width": 192,
+        "layers": 6,
+        "ff_width": 520,
+        "key_dim": 32,
+        "value_dim": 16,
+        "seed": 6201,
+        "side_dim": 12,
+        "slots": 8,
+        "heads": 4,
+        "horizontal_pool": 1
+      },
+      "batch": 1,
+      "time": 256,
+      "valid_lengths": [
+        256
+      ],
+      "errors": {
+        "batch=True,compact=True": 0.0,
+        "batch=False,compact=True": 0.0,
+        "batch=True,compact=False": 0.0
+      },
+      "parameter_buffer_rng_unchanged": true
+    },
+    {
+      "config": {
+        "size": "small",
+        "family": "cog_unified",
+        "track": "byte_ctc",
+        "width": 192,
+        "layers": 6,
+        "ff_width": 496,
+        "key_dim": 32,
+        "value_dim": 16,
+        "seed": 6201,
+        "side_dim": 12,
+        "slots": 8,
+        "heads": 4,
+        "horizontal_pool": 1
+      },
+      "batch": 1,
+      "time": 1,
+      "valid_lengths": [
+        1
+      ],
+      "errors": {
+        "batch=True,compact=True": 4.76837158203125e-07,
+        "batch=False,compact=True": 0.0,
+        "batch=True,compact=False": 4.76837158203125e-07
+      },
+      "parameter_buffer_rng_unchanged": true
+    },
+    {
+      "config": {
+        "size": "small",
+        "family": "cog_unified",
+        "track": "byte_ctc",
+        "width": 192,
+        "layers": 6,
+        "ff_width": 496,
+        "key_dim": 32,
+        "value_dim": 16,
+        "seed": 6201,
+        "side_dim": 12,
+        "slots": 8,
+        "heads": 4,
+        "horizontal_pool": 1
+      },
+      "batch": 1,
+      "time": 80,
+      "valid_lengths": [
+        80
+      ],
+      "errors": {
+        "batch=True,compact=True": 2.384185791015625e-07,
+        "batch=False,compact=True": 0.0,
+        "batch=True,compact=False": 2.384185791015625e-07
+      },
+      "parameter_buffer_rng_unchanged": true
+    },
+    {
+      "config": {
+        "size": "small",
+        "family": "cog_unified",
+        "track": "byte_ctc",
+        "width": 192,
+        "layers": 6,
+        "ff_width": 496,
+        "key_dim": 32,
+        "value_dim": 16,
+        "seed": 6201,
+        "side_dim": 12,
+        "slots": 8,
+        "heads": 4,
+        "horizontal_pool": 1
+      },
+      "batch": 2,
+      "time": 65,
+      "valid_lengths": [
+        31,
+        65
+      ],
+      "errors": {
+        "batch=True,compact=True": 0.0,
+        "batch=False,compact=True": 0.0,
+        "batch=True,compact=False": 0.0
+      },
+      "parameter_buffer_rng_unchanged": true
+    },
+    {
+      "config": {
+        "size": "small",
+        "family": "cog_unified",
+        "track": "byte_ctc",
+        "width": 192,
+        "layers": 6,
+        "ff_width": 496,
+        "key_dim": 32,
+        "value_dim": 16,
+        "seed": 6201,
+        "side_dim": 12,
+        "slots": 8,
+        "heads": 4,
+        "horizontal_pool": 1
+      },
+      "batch": 1,
+      "time": 256,
+      "valid_lengths": [
+        256
+      ],
+      "errors": {
+        "batch=True,compact=True": 0.0,
+        "batch=False,compact=True": 0.0,
+        "batch=True,compact=False": 0.0
+      },
+      "parameter_buffer_rng_unchanged": true
+    }
+  ],
+  "slot_checks": [
+    {
+      "dtype": "torch.float32",
+      "independent_write_read_erase_cold_read_overwrite": true,
+      "max_error": 0.0
+    },
+    {
+      "dtype": "torch.float64",
+      "independent_write_read_erase_cold_read_overwrite": true,
+      "max_error": 0.0
+    }
+  ],
+  "active_unified_side_fp64_max_error": 0.0,
+  "refusal_checks": [
+    {
+      "case": "grad_enabled",
+      "exception": "RuntimeError",
+      "reason": "COG inference backend requires torch.inference_mode(); training is unchanged"
+    },
+    {
+      "case": "no_grad_not_inference_mode",
+      "exception": "RuntimeError",
+      "reason": "COG inference backend requires torch.inference_mode(); training is unchanged"
+    },
+    {
+      "case": "training_mode",
+      "exception": "RuntimeError",
+      "reason": "COG inference backend requires every module in eval mode"
+    },
+    {
+      "case": "nested_module_training",
+      "exception": "RuntimeError",
+      "reason": "COG inference backend requires every module in eval mode"
+    },
+    {
+      "case": "nonbool_option",
+      "exception": "TypeError",
+      "reason": "backend options must be bool"
+    },
+    {
+      "case": "autocast",
+      "exception": "RuntimeError",
+      "reason": "COG inference backend does not support autocast"
+    },
+    {
+      "case": "unsupported_precision",
+      "exception": "ValueError",
+      "reason": "COG inference backend is qualified only for CPU float32/float64"
+    },
+    {
+      "case": "causal_streaming",
+      "exception": "ValueError",
+      "reason": "COG inference backend supports stateless bidirectional crops only"
+    }
+  ],
+  "new_optimizer_steps": 0,
+  "real_ocr_samples_read": 0,
+  "source_sha256": {
+    "backend": "294c0529e484ee098b5961c1d58a8241c4a1472d6b875effeacc571fe9a242b0",
+    "baseline": "a180900ccc523a5748b48a4a02c17b472c1e9949a6707749f9f741f61a9ec6b0"
+  }
+}

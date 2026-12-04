@@ -1,0 +1,42 @@
+{
+  "schema": "compact-ocr-canonical-negative-check.v1",
+  "pinned_source_sha256": {
+    "scripts/run_qualified_research.py": "72b02167af1160c27d5aec7fe75a528b50933f79785edc4aaa0ebf72aecc9d03",
+    "scripts/validate_research_parity.py": "2ee7f27b01b1196f9c0caa29a4136e318e1aea705102af95a183939d71199f29"
+  },
+  "canonical_negative_cases": [
+    {
+      "size": "tiny",
+      "exit_code": 2,
+      "actual_canonical_report": {
+        "status": "BLOCKED",
+        "reason": "ParityError",
+        "qualification": "no_training_or_promotion_claim"
+      },
+      "sentinel_started": false,
+      "expected_refusal_passed": true,
+      "manifest_sha256": "80aea3009dffed29b51d3967c9a755b1d63c0e10727c178adad582d4d9454637"
+    },
+    {
+      "size": "small",
+      "exit_code": 2,
+      "actual_canonical_report": {
+        "status": "BLOCKED",
+        "reason": "ParityError",
+        "qualification": "no_training_or_promotion_claim"
+      },
+      "sentinel_started": false,
+      "expected_refusal_passed": true,
+      "manifest_sha256": "ae06b4971153204f5d868b22998a3c3b4384b200c97bae45275fc8c2f03df5c9"
+    }
+  ],
+  "ocr_phone_draft_refused": true,
+  "phone_draft_reason": "unknown family or research kind",
+  "phone_source_sha256": "e1c469a6b9803e037d03a5f91771bfa38c9462b6f458d1fd7a5040f46fe853e2",
+  "passed": true,
+  "new_fits": 0,
+  "optimizer_steps": 0,
+  "real_data_reads": 0,
+  "gpu_jobs": 0,
+  "independent_signed_positive_gate_tested": false
+}

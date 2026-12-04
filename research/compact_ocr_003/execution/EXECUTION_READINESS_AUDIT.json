@@ -1,0 +1,112 @@
+{
+  "schema": "compact-ocr-execution-readiness-audit.v1",
+  "as_of": "2026-12-04",
+  "scope": "Read-only source and operational audit; offline adapter implementation",
+  "pinned_ocr_implementation": "0c52d9e5a968ef304a59f4fb4996a47e063771c6",
+  "dispatch": {
+    "state": "active",
+    "workflow_id": 397903858,
+    "url": "https://github.com/FPC-effortless/TAC-OSM/actions/workflows/phone-kaggle-dispatch.yml",
+    "live_gpu_execution_verified": false
+  },
+  "credential_context": {
+    "status": "HISTORICALLY_WORKING_NOT_CURRENTLY_PROBED",
+    "source": "https://github.com/FPC-effortless/TAC-OSM/issues/473#issuecomment-6493133671",
+    "user_setup_requested": false,
+    "secret_values_accessed": false
+  },
+  "concrete_integration_findings": [
+    {
+      "id": "CLI_MISMATCH",
+      "generic": "--seed --device --output",
+      "ocr": "--gpu --manifest --evidence",
+      "resolution": "Dedicated coordinator uses actual OCR CLI."
+    },
+    {
+      "id": "VISIBILITY_MISMATCH",
+      "generic": "Masks each child to one visible GPU",
+      "ocr": "Requires exactly two visible T4s before selecting explicit GPU 0 or 1",
+      "resolution": "Both OCR workers preserve CUDA_VISIBLE_DEVICES=0,1."
+    },
+    {
+      "id": "PACKAGE_CLOSURE_MISSING",
+      "generic": "Stages workload.py, entrypoint.py and config only",
+      "resolution": "Explicit role-based SHA256 inventory for repository, original assets, data, runtime and evidence; no implicit files or upload."
+    },
+    {
+      "id": "OCR_QUEUE_ABSENT",
+      "facts": "Current master and pinned OCR branch phone_queue each contain only kaggle-dual-t4-smoke.json and phone-lab-diagnostics.json.",
+      "resolution": "Honest draft outside auto-scanned queue; current six-family enum rejects TAC_OCR; no false family label."
+    },
+    {
+      "id": "INDEPENDENT_POSTFIT_ROUTE_OPEN",
+      "facts": "Signed final artifact and actor/evaluator access boundary not provisioned by this adapter.",
+      "resolution": "Existing outer final gate remains mandatory; absent evidence leaves completed files unqualified."
+    }
+  ],
+  "checks": {
+    "new_model_fits": 0,
+    "optimizer_steps": 0,
+    "model_quality_evaluations": 0,
+    "gpu_jobs": 0,
+    "remote_mutations": 0,
+    "offline_unittest_methods": 18,
+    "positive_signed_preflight": false,
+    "actual_gpu_path_tested": false,
+    "actual_canonical_negative_cases": 2,
+    "actual_phone_planner_rejection": true
+  },
+  "remaining": [
+    "Actual source/math and complete compute qualification",
+    "Independent prefit signer and evaluator access boundary for exact OCR family/seed matrix",
+    "Exact offline CUDA runtime/dependency closure and compatible two-T4 measurement",
+    "Reviewed OCR-specific queue registration, runtime limits and protected quota authorization",
+    "Private source-authorized Kaggle data/bundle mount and actual independent postfit delivery",
+    "Provider/session cap including startup, installation, independent evaluator and teardown; local process deadline covers only managed child window"
+  ],
+  "sources": [
+    {
+      "path": ".github/workflows/phone-kaggle-dispatch.yml",
+      "git_blob_sha": "a08a992593647a11a7f9c41808bc184861aa0f70",
+      "url": "https://github.com/FPC-effortless/TAC-OSM/blob/master/.github/workflows/phone-kaggle-dispatch.yml"
+    },
+    {
+      "path": "scripts/kaggle_dual_t4_entry.py",
+      "git_blob_sha": "cf9cb109418f70da4e7c345b2634a6f803393c33",
+      "url": "https://github.com/FPC-effortless/TAC-OSM/blob/master/scripts/kaggle_dual_t4_entry.py"
+    },
+    {
+      "path": "scripts/stage_kaggle_research.py",
+      "git_blob_sha": "ece3931364637b3369118bbeff33b0be7d28f02c",
+      "url": "https://github.com/FPC-effortless/TAC-OSM/blob/master/scripts/stage_kaggle_research.py"
+    },
+    {
+      "path": "src/tac_osm/phone_research_ops.py",
+      "git_blob_sha": "0d20ae2c086e8d8e4990de0e534773e98e2a5443",
+      "url": "https://github.com/FPC-effortless/TAC-OSM/blob/master/src/tac_osm/phone_research_ops.py"
+    },
+    {
+      "path": "research/compact_ocr_002/compact_ocr_v2/training_v2.py",
+      "git_blob_sha": "c0cc64bec93e96fe9f6322f8758b6c26f5948a26",
+      "url": "https://github.com/FPC-effortless/TAC-OSM/blob/0c52d9e5a968ef304a59f4fb4996a47e063771c6/research/compact_ocr_002/compact_ocr_v2/training_v2.py"
+    }
+  ],
+  "independent_review_repairs": [
+    "Bound actual saved checkpoints to the externally signed final manifest and reverified current signed evidence",
+    "Converted caller-relative paths to absolute paths before nested cwd changes",
+    "Added signed full-prefit-manifest and acyclic complete-bundle-payload digests",
+    "Waited within frozen deadlines for atomic independent postfit delivery",
+    "Clarified managed process deadline versus complete provider allocation cap"
+  ],
+  "independent_review": {
+    "reviewer": "/root/ocr_cog_dec4",
+    "status": "PASS_OFFLINE_ENGINEERING_SCOPE",
+    "coordinator_source_sha256": "9935cbaaa7bad69f24000bcc3cc6cd8b445301d07923b61ba2afbfb6b40690a4",
+    "live_gpu_or_signed_positive_qualification": false,
+    "remaining_external_boundaries": [
+      "actual ACL/evaluator separation",
+      "protected whole-provider/session cap",
+      "offline installed runtime/dependency closure"
+    ]
+  }
+}
